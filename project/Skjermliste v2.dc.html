@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Matarena-panelet v2 – skjermliste og manus</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f0ece5;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#2b2722;font-size:17px;line-height:1.45}a{color:#c4643f;text-decoration:none}a:hover{text-decoration:underline}*{box-sizing:border-box}</style>
+</helmet>
+<div style="max-width:1080px;margin:0 auto;padding:36px 28px 72px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <div style="display:flex;align-items:center;gap:3px;font-size:14px;letter-spacing:.32em;font-weight:500;margin-bottom:16px"><span>MAT</span><span style="display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #2b2722;margin:0 2px 2px"></span><span>ARENA</span></div>
+    <h1 style="font-size:32px;font-weight:500;margin:0 0 8px;letter-spacing:-.01em;font-family:'Source Serif 4',Georgia,serif">Matarena-panelet v2 – skjermliste og manus</h1>
+    <div style="color:#5d564f;max-width:760px;text-wrap:pretty">Strategi 2027–29: ti grener i fire typer, medlemsmodul, styrerapport og måling av tid og kvalitet. Klikkbar prototype, klokke 21. sep. 2026. Alt er testdata; ingenting sendes. <a href="Matarena-panelet.dc.html">Åpne prototypen →</a> · <a href="Skjermliste.dc.html">Skjermliste v1 (oppfølging 1–3)</a></div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+    <div style="padding:12px 18px;border-bottom:1px solid #eee9e0;font-weight:600">Ti grener</div>
+    <sc-for list="{{ branches }}" as="b" hint-placeholder-count="10">
+      <div style="display:grid;grid-template-columns:20px 1.4fr 130px 1.6fr 1.6fr;gap:14px;padding:10px 18px;border-bottom:1px solid #f0ece4;align-items:center;font-size:16px">
+        <span style="width:10px;height:10px;border-radius:3px;background:{{ b.color }}"></span>
+        <span style="font-weight:500">{{ b.name }}</span>
+        <span style="color:#5d564f">{{ b.type }}</span>
+        <span style="color:#4b463f">{{ b.edition }}</span>
+        <span style="color:#5d564f;font-size:15px">{{ b.data }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-for list="{{ types }}" as="t" hint-placeholder-count="5">
+    <div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">{{ t.title }}</span><span style="color:#5d564f;font-size:15px">{{ t.sub }}</span></div>
+      <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+        <sc-for list="{{ t.rows }}" as="r" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:230px 1fr 200px;gap:16px;padding:11px 18px;border-bottom:1px solid #f0ece4;font-size:16px;line-height:1.5">
+            <span style="font-weight:500">{{ r.name }}</span>
+            <span style="color:#4b463f">{{ r.what }}</span>
+            <span style="color:#6b645c;font-size:15px">{{ r.where }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Assistenten – manus 1–15</span><span style="color:#5d564f;font-size:15px">hvor de utløses, og hva de gir</span></div>
+    <div style="background:#fff;border:1px solid #d9d2ee;border-radius:14px;overflow:hidden">
+      <sc-for list="{{ scripts }}" as="m" hint-placeholder-count="15">
+        <div style="display:grid;grid-template-columns:36px 1.3fr 1.6fr 1fr;gap:14px;padding:11px 18px;border-bottom:1px solid #f0ece4;font-size:16px;line-height:1.5;align-items:start">
+          <span style="color:#6b5ca5;font-weight:600">{{ m.n }}</span>
+          <span><span style="display:block;font-weight:500">{{ m.title }}</span><span style="display:block;font-size:15px;color:#6b645c">«{{ m.ask }}»</span></span>
+          <span style="color:#4b463f">{{ m.result }}</span>
+          <span style="color:#6b645c;font-size:15px">{{ m.where }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <div style="padding:12px 18px;border-bottom:1px solid #eee9e0;font-weight:600">Roller å vise med bytt bruker</div>
+      <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><div style="padding:10px 18px;border-bottom:1px solid #f0ece4;font-size:16px"><span style="font-weight:500">{{ r.name }}</span> <span style="color:#5d564f">· {{ r.what }}</span></div></sc-for>
+    </div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <div style="padding:12px 18px;border-bottom:1px solid #eee9e0;font-weight:600">Tilstander som finnes</div>
+      <sc-for list="{{ states }}" as="st" hint-placeholder-count="8"><div style="padding:8px 18px;border-bottom:1px solid #f0ece4;font-size:16px;display:flex;gap:10px"><span style="color:#2e7d4f;font-weight:600">✓</span><span>{{ st }}</span></div></sc-for>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;padding:16px 18px;font-size:16px;color:#4b463f;line-height:1.55">
+    <span style="font-weight:600;color:#2b2722">Lesbarhetsregler som gjelder overalt:</span> 17 px grunntekst, 18 px radtitler, 15 px sekundær, kontrast 4,5:1, rader ≥ 60 px, trykkflater ≥ 44 px, maks fem kolonner, ferdige oppgaver skjult, én primærknapp per skjerm, rødt bare for det kritiske. Assistenten er alltid lilla med ✦ og skilt fra systemregler.
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (name, what, where) => ({ name, what, where });
+    const M = (n, title, ask, result, where) => ({ n, title, ask, result, where });
+    const B = (name, type, color, edition, data) => ({ name, type, color, edition, data });
+    return {
+      branches: [
+        B('Bergen Matfestival', 'Festival', '#c4643f', '2026 (2.–4. okt.) og 2027', '98 oppgaver i 14 områder · 25 utstillere · 6 kurs · 30 forespørsler · 4 undersøkelser'),
+        B('Oslo Sjømatfestival', 'Festival', '#1f3f6e', 'januar 2027 · Mathallen', '10 oppgaver · 8 sjømatutstillere · 2 partnere · ingen kurs · forespørsler fra februar'),
+        B('Norsk Siderfestival', 'Festival', '#7d8a3a', '2027', '10 oppgaver · 3 utstillere'),
+        B('Bergen Sjømatfestival', 'Festival', '#2c5d8f', '2027 (3.–5. sep.)', '98 oppgaver kopiert fra BMF 2026, 8 områder, alt «ikke startet» · «Gå gjennom»-tilstand'),
+        B('One Ocean Week', 'Festival', '#1a8a86', '2027 (12.–16. apr.)', '6 oppgaver · 4 partnere, 3 delt med Bergen Sjømatfestival'),
+        B('Sjømatspire', 'Skoleprogram', '#2f7f8f', '2026/27', '40 skolebesøk · 5 kokker · 10 skoler'),
+        B('Smak av kysten', 'Nettverk', '#8a5a2b', '2027', '60 medlemmer (22/18/9/5/6) · 6 regioner · 8 inaktive · 4 avsluttet · 4 samlinger · undersøkelse 71 % · 3 partneravtaler'),
+        B('Smak fra Vest', 'Nettverk', '#5b7a2e', '2027', '45 medlemmer (31/9/5) · Vestland · 5 inaktive · 2 samlinger · undersøkelse under innsamling'),
+        B('Lokalmat 2.0 Møre og Romsdal', 'Prosjekt', '#a8631a', '2027–29', '6 milepæler (1 forfalt) · 12 oppgaver · 14 rekrutterte medlemmer · 2 rapporter'),
+        B('Møteplass Mat', 'Prosjekt', '#6b645c', 'ikke opprettet', 'Tomtilstand · «Opprett gren» for administrator starter veiviseren med type Prosjekt'),
+      ],
+      types: [
+        { title: 'Felles', sub: 'alle grener', rows: [
+          R('Grenvelger', 'Gruppert på type med typeikon og grenens farge: Festivaler (5) · Skoleprogram (1) · Nettverk (2) · Prosjekter (2). Statuslinje per gren. Søk. Viser bare grener brukeren er medlem av.', 'Venstre sidebar'),
+          R('Venstremeny per type', 'Festival: Oversikt · Arbeidsplan · Forespørsler · Aktører · Kurs og råvarer · Faser og ansvar · Evaluering · Utkast · Dokumenter · Innstillinger. Skoleprogram bytter Kurs med Skolebesøk. Nettverk og prosjekt har egne menyer under.', 'Venstre sidebar'),
+          R('Tomtilstander', 'Bergen Sjømatfestival: «Arbeidsplanen er kopiert … Gå gjennom 98 oppgaver». Møteplass Mat: «Vurderes årlig av styret» med «Opprett gren» kun for administrator. Oslo: «Innhenting fra eksterne kommer i februar 2027». Nyopprettet nettverk: egne kort uten lånte data.', 'Første møte med grenen'),
+          R('Tidsbruk-undersøkelsen', 'Kort øverst på «I dag» annenhver mandag: «To minutter: hvor mye tid brukte du forrige uke?» → fem felt med −/+ og «omtrent», én Send-knapp, kan utsettes én gang («Minner deg på fredag»). Også på mobil.', 'Oversikt · Mobil 390'),
+          R('Systemaktivitet', 'Kort «Systemaktivitet denne måneden» nederst i Evaluering i hver gren og samlet på På tvers, alltid med «Forklarer tidsbruk-tallene, erstatter dem ikke».', 'Evaluering · På tvers'),
+        ] },
+        { title: 'Festival', sub: 'fem grener, samme skjermer, ulik konfigurasjon', rows: [
+          R('Oversikt («I dag»)', 'Dager til festival, tre kort valgt av Assistenten med Ferdig/Utsett/Deleger/Åpne, gjennomgangsmodus for resten, oppsummeringslinjer, områder.', 'Oversikt'),
+          R('Arbeidsplan', 'Fem kolonner, per område/ansvarlig/uke/forfalt/mine, drag-to-move i ukevisning. Området «Kommunikasjon og presse» er merket «fra mal» og har samme oppgavetitler i Oslo, Bergen og One Ocean Week.', 'Arbeidsplan'),
+          R('Forespørsler · Aktører · Kurs og råvarer · Faser og ansvar · Evaluering · Utkast · Dokumenter · Innstillinger', 'Uendret fra oppfølging 1–3. Aktørskuffen viser deltakelse på tvers (Lerøy: One Ocean Week + Bergen Sjømatfestival). Utkast-innboksen er nå per gren.', 'Som før'),
+        ] },
+        { title: 'Skoleprogram', sub: 'Sjømatspire', rows: [
+          R('Oversikt · Arbeidsplan · Forespørsler · Aktører · Skolebesøk · Faser og ansvar · Evaluering · Utkast · Dokumenter · Innstillinger', 'Uendret. «Faser og ansvar» er beholdt selv om typetabellen i prompten ikke lister den.', 'Sjømatspire'),
+        ] },
+        { title: 'Nettverk', sub: 'Smak av kysten · Smak fra Vest', rows: [
+          R('Oversikt (nettverk)', 'Fremdriftslinje «60 medlemmer · 48 aktive siste 12 mnd», tre kort valgt av Assistenten (inaktive, samling med ubesvarte, undersøkelse), oppsummeringslinjer for samlinger, forespørsler og oppgaver.', 'Oversikt'),
+          R('Medlemmer', 'Gruppert på kategori. Fem kolonner: Medlem (kontaktperson under) · Region · Medlem siden · Engasjement 2026 (tall + prikker) · Siste aktivitet. Filtrer (kategori, region, inaktive), «Vis avsluttede (4)». Fane «Inaktive» sortert på lengst siden med «✦ Lag oppfølgingsutkast».', 'Medlemmer'),
+          R('Medlemsdetalj (skuff)', 'Navn, kategori, region, kontakt med Ring og Kopier e-post, status, medlem siden. Tidslinje år for år. Festivaldeltakelser på tvers av grener. Svar på undersøkelsen. «Hva Matarena gjorde med dere i 2026» → Legg i Utkast.', 'Medlemmer → rad'),
+          R('Samlinger og aktiviteter', 'Dato, sted, påmeldte, deltok, koblet forespørsel, status. «Registrer deltakelse» åpner avkrysningsliste som skriver engasjement på medlemmene; angre. CSV-import. Samling uten påmeldte vises rolig.', 'Samlinger og aktiviteter'),
+          R('Partnere', 'Ett kort per avtale: partner, omfang, periode, leveranser, status. Lenke til partneroversikten på organisasjonsnivå.', 'Partnere'),
+          R('Evaluering (nettverk)', 'Låste kjernespørsmål (verdi 1–5, anbefale 0–10, fornye), svarprosent, temaanalyse av fritekst, systemaktivitet og nøkkeltall år for år (kategori, region, engasjement per medlem, score, fornyelser).', 'Evaluering'),
+          R('Arbeidsplan · Forespørsler · Utkast · Dokumenter · Innstillinger', 'Samme mekanismer som festivalene; forespørsler bruker nettverksmaler og medlemslisten som mottakere.', 'Som før'),
+        ] },
+        { title: 'Prosjekt', sub: 'Lokalmat 2.0 Møre og Romsdal · Møteplass Mat', rows: [
+          R('Oversikt (prosjekt)', 'Som festival, men «Neste milepæl» ligger alltid øverst med dato, ansvarlig og koblede oppgaver.', 'Oversikt'),
+          R('Milepæler', 'Tidslinje 2027–29 med punkter og dagens dato, liste med dato, ansvarlig, status og antall koblede oppgaver. Klikk filtrerer arbeidsplanen. Forfalt milepæl er den eneste røde.', 'Milepæler'),
+          R('Koblede nettverk', '«Medlemmer rekruttert gjennom prosjektet: 14 (9 Smak fra Vest, 5 Smak av kysten)» med navn og nettverk når brukeren er medlem der; bare tall når ikke. «Detaljer finnes i nettverkets gren».', 'Koblede nettverk'),
+          R('Rapportering', 'Kort per rapport til tilskuddsgiver: frist, status, ansvarlig, «✦ Lag utkast» bygget på milepæler, oppgaver og nøkkeltall.', 'Rapportering'),
+        ] },
+        { title: 'Organisasjonsnivå', sub: 'Administrasjon · ser på tvers, viser kun aggregater', rows: [
+          R('Styrerapport', 'Periodevelger (H1 2027 · H2 2027 · År 2027), én tabell med fem kolonner (område og indikator · startverdi Q1 2027 · nå · endring · kilde), rader foldes ut til søylepar. Etikett «Eksempeldata – startverdier settes 1. kvartal 2027». Kvalitetskriterier. Eksporter PDF/CSV, «✦ Lag utkast til styrenotat» (ikke for leser). Bunntekst «Ansvarlig: Alexandra · Digitaliseringsansvarlig».', 'Administrasjon → Styrerapport'),
+          R('På tvers av grener', 'Fem aggregatkort (produsenter nådd, medlemmer, deltakere, tilfredshet per festival, forfalte oppgaver) – klikkbare bare der brukeren er medlem. Systemaktivitet samlet, tidsbruk-undersøkelsens svarstatus, tabell per gren.', 'Administrasjon → På tvers'),
+          R('Partneroversikt', 'Sju avtaler gruppert på partner (Lerøy én gang med tre avtaler under): omfang, periode, leveranser, status.', 'Administrasjon → Partneroversikt'),
+          R('Aktørregister', 'Skuffen har «Hva Matarena gjorde med dere i år» på tvers av grener med «Legg i Utkast».', 'Administrasjon → Aktørregister'),
+          R('Brukere og roller · KI-innstillinger', 'Alexandra merket Digitaliseringsansvarlig (vises ved navnet og i styrerapporten). KI-endringer ber om godkjenning fra henne. Kvalitetskriterier med verdi per kvartal, redigerbare av administrator.', 'Administrasjon'),
+          R('Ny gren (veiviser)', 'Åtte trinn: navn og type (Festival · Skoleprogram · Nettverk · Prosjekt) → medlemmer og roller → første utgave (kalenderår / periode med første milepæl) → maler for typen → aktører (CSV-import av medlemsliste / koble nettverk) → oppsett for typen → KI-utkasttyper → isolasjonssjekk. Bekreftelse: «… er opprettet · 38 medlemmer importert · 3 maler i bruk · Ingen andre grener kan se denne».', 'Administrasjon → Grener → Ny gren · Møteplass Mat → Opprett gren'),
+        ] },
+      ],
+      scripts: [
+        M(1, 'Hva forfaller denne uken', 'Hva forfaller denne uken?', 'Liste per område med kildelenker → kort «Lag sammendrag til mandagsmøtet» (utkast)', 'Bergen Matfestival · Oversikt'),
+        M(2, 'Sammenlign med i fjor', 'Sammenlign med i fjor', 'Nøkkeltall 2025 mot 2026 med kildelenker', 'Bergen Matfestival · Evaluering'),
+        M(3, 'Blokkert i Beredskap', 'Hva er blokkert i Beredskap?', 'Oppgaver → kort «Eskaler til Matthijs» (direkte, angre)', 'Bergen Matfestival · Oversikt'),
+        M(4, 'Purreutkast', 'Lag purreutkast til utstillere som ikke har levert utstillerinfo', 'Tabell med 7 utstillere → kort «Lag purreutkast» → Åpne i Utkast', 'Bergen Matfestival · Forespørsler'),
+        M(5, 'Omfordeling', 'Foreslå omfordeling av forfalte oppgaver', 'Forfalt per ansvarlig → kort «Flytt oppgaver» (direkte, angre)', 'Bergen Matfestival · Arbeidsplan'),
+        M(6, 'Maxprint', 'Hva må skje med Maxprint-bestillingen?', 'Frist og avhengighet med kilde → kort «Sett frist til 23. sep.»', 'Bergen Matfestival · Oversikt'),
+        M(7, 'Om oppgaven', 'Om oppgaven: …', 'Vurdering av én oppgave med forslag til frist eller ansvarlig', 'Arbeidsplan · skuff'),
+        M(8, 'Om forespørselen', 'Om forespørselen: …', 'Vurdering av én forespørsel (ring i stedet for å purre)', 'Forespørsler · detalj'),
+        M(9, 'Endret siden fredag', 'Hva har endret seg siden fredag?', 'Utdrag fra revisjonsloggen med kildelenker', 'Bergen Matfestival · Oversikt'),
+        M(10, 'Notater til oppgaver', 'Foreslå oppgaver fra møtenotatet', 'Forslag til oppgaver med avhuking → Utkast', 'Utkast (KI) · Notater'),
+        M(11, 'Inaktive medlemmer', 'Hvem har vært inaktive i 12 måneder?', 'Tabell med 8 medlemmer, siste aktivitet og kildelenker → kort «Lag oppfølgingsutkast til 8 medlemmer» → Åpne i Utkast', 'Smak av kysten · Medlemmer'),
+        M(12, 'Registrer deltakelse', 'Registrer deltakelse fra listen', 'Kort med 19 av 23 påmeldte avkrysset → «Registrer 19 deltakelser» → engasjement oppdateres → angre', 'Smak av kysten · Samlinger'),
+        M(13, 'Neste milepæl', 'Hva må skje før neste milepæl?', '5 åpne oppgaver og 2 ubesvarte forespørsler med kildelenker → kort «Flytt 2 frister til før 15. mars»', 'Lokalmat 2.0 · Milepæler'),
+        M(14, 'Styrenotat', 'Lag utkast til styrenotat', 'Kort av typen utkast med første avsnitt, alle tall lenket til styrerapportens rader → Åpne i Utkast', 'Administrasjon · Styrerapport (Alexandra)'),
+        M(15, 'Leser i styrerapport', 'Hvilke medlemmer er inaktive?', '«Det har jeg ikke tilgang til fra din bruker. Styrerapporten viser antall aktive medlemmer per nettverk.»', 'Administrasjon · Styrerapport (Bjørn)'),
+      ],
+      roles: [
+        { name: 'Alexandra', what: 'administrator og Digitaliseringsansvarlig · eier i alle grener' },
+        { name: 'Ingerid', what: 'koordinator i Bergen Matfestival, Norsk Siderfestival og Smak fra Vest' },
+        { name: 'Marita', what: 'koordinator i alle festivaler · leser i nettverkene' },
+        { name: 'Maria', what: 'eier av Sjømatspire · koordinator i Lokalmat 2.0 (ikke medlem av nettverkene → Koblede nettverk viser bare tall)' },
+        { name: 'Bjørn', what: 'styremedlem (leser) · lander i Styrerapport, ser bare den og På tvers' },
+      ],
+      states: ['Nettverk uten inaktive medlemmer («Alle medlemmer har vært aktive siste 12 måneder») – nyopprettet gren eller filter', 'Samling uten påmeldte ennå (Studietur Nordland, Fagsamling)', 'Prosjekt der neste milepæl er forfalt – eneste røde på skjermen', 'Styrerapport som leser: samme tabell, uten «Lag utkast» og uten lenker inn i grenene', 'Tidsbruk-kortet utsatt («Minner deg på fredag»)', 'Medlem som også er utstiller i to festivaler (Lofthus Gard Sider, Kvam Sider) – vises i skuffen', 'Koblede nettverk uten medlemskap: bare tall (bytt til Maria)', 'Ny festival er oppsett: Oslo, One Ocean Week og Bergen Sjømatfestival bruker festivalskjermene uendret'],
+    };
+  }
+}
+</script>
+</body>
+</html>

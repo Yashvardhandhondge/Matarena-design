@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Matarena-panelet – skjermliste</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f5f4f1;font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;color:#2a2426;font-size:13px}a{color:#b8553a;text-decoration:none}a:hover{text-decoration:underline}*{box-sizing:border-box}</style>
+</helmet>
+<div style="max-width:960px;margin:0 auto;padding:32px 24px 60px;display:flex;flex-direction:column;gap:22px">
+  <div>
+    <div style="display:flex;align-items:center;gap:3px;font-size:13px;letter-spacing:.32em;font-weight:500;margin-bottom:14px"><span>MAT</span><span style="display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #2a2426;margin:0 2px 2px"></span><span>ARENA</span></div>
+    <h1 style="font-size:24px;font-weight:600;margin:0 0 6px">Matarena-panelet – skjermliste</h1>
+    <div style="color:#6f676a;line-height:1.5">Klikkbar prototype, 21. sep. 2026. Desktop 1440 px med mobilrammer 390 px for stab og eksterne skjema. Alt er testdata; ingenting sendes. <a href="Matarena-panelet.dc.html">Åpne prototypen →</a></div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e4e1db;border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:12px">
+    <div><div style="font-weight:600">Grener</div><div style="color:#6f676a;line-height:1.5">Bergen Matfestival 2026 (full) og 2027 · Norsk Siderfestival 2027 · Sjømatspire 2026/27 · Bergen Sjømatfestival (tom) · Nettverk (tom)</div></div>
+    <div><div style="font-weight:600">Brukere</div><div style="color:#6f676a;line-height:1.5">Alexandra (administrator) · Ingerid, Marita, Maria, Matthijs (koordinator) · Sondre (medhjelper) · Bjørn (leser, styret)</div></div>
+    <div><div style="font-weight:600">Testdata BMF 2026</div><div style="color:#6f676a;line-height:1.5">98 oppgaver i 14 områder · 25 utstillere · 6 kurs · 30 forespørsler · 4 undersøkelser · nøkkeltall 2024–2026</div></div>
+    <div><div style="font-weight:600">Profil</div><div style="color:#6f676a;line-height:1.5">Midlertidig nordisk palett med terrakotta-aksent og IBM Plex Sans. Byttes til Matarenas designsystem.</div></div>
+  </div>
+
+  <sc-for list="{{ sections }}" as="s" hint-placeholder-count="5">
+    <div>
+      <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6f676a;font-weight:600;margin-bottom:8px">{{ s.title }}</div>
+      <div style="background:#fff;border:1px solid #e4e1db;border-radius:6px;overflow:hidden">
+        <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:220px 1fr 220px;gap:14px;padding:9px 14px;border-bottom:1px solid #f0eee9;font-size:12.5px;line-height:1.5">
+            <span style="font-weight:600">{{ r.name }}</span>
+            <span style="color:#4a4245">{{ r.what }}</span>
+            <span style="color:#8b8589;font-size:11.5px">{{ r.where }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+
+  <div>
+    <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6f676a;font-weight:600;margin-bottom:8px">De 16 interaksjonene</div>
+    <div style="background:#fff;border:1px solid #e4e1db;border-radius:6px;padding:6px 14px;columns:2;column-gap:28px;font-size:12.5px;line-height:1.6">
+      <sc-for list="{{ interactions }}" as="i" hint-placeholder-count="16"><div style="break-inside:avoid;padding:3px 0;display:flex;gap:8px"><span style="color:#2e7d4f;font-weight:600">✓</span><span>{{ i }}</span></div></sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (name, what, where) => ({ name, what, where });
+    return {
+      sections: [
+        { title: 'Felles', rows: [R('Toppfelt', 'Logo, grenvelger med farge og type, utgavevelger, globalt søk, varsler (forfalt, innsendinger, utkast, bounce), bruker med rolle og brukerbytte, «Bytt til administrasjon» for administrator. Tynn stripe i grenens farge.', 'Alle skjermer'), R('Venstremeny', 'Ti punkter per gren; «Kurs og råvarer» byttes med «Skolebesøk» (skoleprogram) eller «Medlemmer og arrangementer» (nettverk). Filtreres etter rolle.', 'Desktop'), R('Tomtilstander', 'Gren uten utgave («Opprett første utgave»), utgave uten oppgaver, tom liste med forklaring, ingen kurs, ingen utkast.', 'Bergen Sjømatfestival, Nettverk, BMF 2027')] },
+        { title: 'Gren-nivå', rows: [R('Oversikt', 'Fire klikkbare tall (forfalt, denne uken, forespørsler uten svar, ubekreftede bestillingslinjer), mine oppgaver, områder med ansvarlig og fase, forespørsler-miniatyr, KI-statussammendrag med Godta/Rediger/Avvis, siste aktivitet.', 'Oversikt'), R('Arbeidsplan', 'Faner per område / ansvarlig / denne uken / forfalt / mine; filtre som huskes; status direkte i tabellen; skuff med sjekkliste, kommentarlogg, vedlegg, koblet forespørsel og importflagg; flervalg med masseredigering; «Kopier til 2027» med forhåndsvisning; utskrift.', 'Arbeidsplan'), R('Forespørsler', 'Statusfiltre med antall, «Hvem har ikke svart», veiviser i fire steg (mal → mottakere → frist og purreplan → forhåndsvisning), detalj med tidslinje, versjoner side om side, pause purring / send på nytt / besvart på telefon / lukk. Bounce og eskalering.', 'Forespørsler'), R('Aktører', 'Gruppert på type, kategori for utstillere, deltakelser per år, status i utgaven, detalj med historikk på tvers av år, forespørsler og oppgaver, «Slå sammen duplikat».', 'Aktører'), R('Kurs og råvarer', 'Kurs per dag og telt med kapasitet fra Checkin; detalj med retter og råvarelinjer; Bestilling gruppert på leverandør og leveringsdag med statusknapper per linje og eksport; Utstyr per sted og dag.', 'Kurs og råvarer (festival)'), R('Skolebesøk', 'Månedskalender, kokkbelastning per uke, tabell med filtre på kokk og skole, detalj med råvarelinjer, bekreftelse fra skolen og notater, årsrapport.', 'Sjømatspire'), R('Faser og ansvar', 'Område × fase (utvikling, produksjon, drift) med ansvarlig per fase, åpne oppgaver, overlevering med sjekkliste og signering, «Bytt ansvarlig» som flytter alt i ett grep.', 'Faser og ansvar'), R('Dokumenter og innstillinger', 'Dokumentliste per utgave og grenens egne innstillinger (utgave, oppsett for typen, maler i bruk, purring).', 'Dokumenter, Innstillinger for grenen')] },
+        { title: 'Evaluering og KI', rows: [R('Undersøkelser', 'Fire undersøkelser med svarprosent fra Mailchimp, status og fritekst-antall; mal med låste kjernespørsmål og åpne spørsmål; SurveyMonkey-import merket.', 'Evaluering → Undersøkelser'), R('Nøkkeltall år for år', 'Velg nøkkeltall, år, festival og kategori; stolper og tabell med endring i tall og prosent; kildemerke per rad; eksport.', 'Evaluering → Nøkkeltall'), R('Ringvirkninger', 'Redigerbart anslag med synlig formel til venstre, eksterne tall per år til høyre, «Lag ringvirkningsnotat» som KI-utkast.', 'Evaluering → Ringvirkninger'), R('Temaanalyse', 'Tre kolonner med temaer, antall, stemning, gruppe, sitater og endring; godkjenn, endre navn, slå sammen, fjern; filter for ikke gjennomgått.', 'Evaluering → Temaanalyse'), R('Rapportutkast', 'Kapitler med kildelenke på hvert tall (hold over), Godta/Rediger/Avvis øverst.', 'Evaluering → Rapportutkast'), R('Utkast (KI)', 'Innboks med typefilter, kilder til høyre, forslag til oppgaver med avhuking, panel «Notater til oppgaver» som foreslår oppgaver fra møtenotat. Ingen «Send»-knapp.', 'Utkast (KI)')] },
+        { title: 'Mobil 390 px', rows: [R('Mine oppgaver', 'Forfalt øverst, deretter denne uken og senere; trykk for detalj med statusknapper og kommentar.', 'Mobil 390 → Mine oppgaver'), R('Forespørsler uten svar', 'Sortert på frist med ring-knapp til aktørens telefon.', 'Mobil 390 → Uten svar'), R('Eksterne skjema', 'Utstillerinfo, kokkens retter og råvarer (gjentakbare retter og råvarelinjer), publikumsundersøkelse (store trykkflater), bekreftelse og lukket skjema. Ingen innlogging.', 'Eksternt skjema 390')] },
+        { title: 'Administrasjon', rows: [R('Grener', 'Liste med type, farge, ansvarlig, medlemmer, status. «Ny gren» i sju steg: navn og type → medlemmer → første utgave (kopier fra annen gren) → maler → aktører → oppsett for typen → isolasjonssjekk.', 'Administrasjon → Grener'), R('Brukere og roller', 'Organisasjonsrolle og én kolonne per gren. Invitasjon på e-post.', 'Administrasjon → Brukere og roller'), R('Malbibliotek', 'Skjema, forespørsler, purreregler, undersøkelser, sjekklister med versjon, sist endret og hvilke grener som bruker malen. Skjemaredigering med felttyper, obligatorisk, hjelpetekst og mobilforhåndsvisning.', 'Administrasjon → Malbibliotek'), R('Aktørregister', 'Alle aktører med deltakelser på tvers av grener og år, duplikatvarsel.', 'Administrasjon → Aktørregister'), R('På tvers av grener', 'Kun aggregater per gren – det leseren ser.', 'Administrasjon → På tvers'), R('Import og eksport', 'Kort per kilde; Excel-flyt: last opp → kolonnetilordning → prøvekjøring med flagg → gjennomgangskø → bekreft. Eksport av enhver enhet som CSV.', 'Administrasjon → Import og eksport'), R('KI-innstillinger', 'Utkasttyper per gren, godkjenner, bruksoversikt.', 'Administrasjon → KI-innstillinger'), R('Revisjonslogg', 'Tidspunkt, bruker, gren, enhet, felt, gammel og ny verdi; filtre.', 'Administrasjon → Revisjonslogg')] },
+      ],
+      interactions: ['Bytte gren og utgave i toppfeltet', 'Klikke et tall på Oversikt → filtrert Arbeidsplan', 'Åpne oppgave i skuff, endre status, kommentere', 'Flervalg og bytt ansvarlig i masseredigering', '«Kopier til 2027» med forhåndsvisning', 'Ny forespørsel gjennom veiviseren → «Sendt»', 'Tidslinje og «Besvart på telefon»', 'Eksternt skjema: legg til rett, send inn, bekreftelse', 'Bestillingslinje fra bestilt til bekreftet', 'Overlevering med sjekkliste og logg', 'Bytte år i nøkkeltall; endre forutsetning i ringvirkninger', 'Godkjenne og slå sammen temaer', 'Utkast-innboks: godta, avvise, opprette oppgaver', 'Excel-importflyt med rettet flagget rad', 'Opprette ny gren i veiviseren', 'Bytte til Leser – kontakt og fritekst forsvinner'],
+    };
+  }
+}
+</script>
+</body>
+</html>

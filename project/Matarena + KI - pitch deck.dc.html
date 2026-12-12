@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1a363b;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b;-webkit-font-smoothing:antialiased}
+a{color:#ff8272;text-decoration:none}a:hover{text-decoration:underline}
+*{box-sizing:border-box}
+@keyframes ma-fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){[data-deck-active] [data-fade]{animation:ma-fade 1.1s cubic-bezier(.2,.7,.2,1) both}[data-deck-active] [data-fade="2"]{animation-delay:.5s}}
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+  <section data-label="1 · Tittel" data-slide="1" data-speaker-notes="Velkommen. Jeg har lest arbeidsplanen dere sendte i september og brukt de siste ukene på å forstå hvordan uken deres faktisk ser ut. Tittelen sier det viktigste: Mer tid til mat. Ikke mer teknologi. Vi skal snakke om KI – men bare som et middel til å få tilbake tid dere i dag bruker på purring og sammenstilling. Og vi skal se på arbeidspanelet dere selv skal jobbe i, slik det ser ut nå. Ingenting av det er ferdig. Dere former det." style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif">
+    <img src="assets/festival-hero.png" alt="Bergen Matfestival" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(26,54,59,.94) 0%,rgba(26,54,59,.62) 40%,rgba(26,54,59,.12) 100%)"></div>
+    <img src="assets/matarena-logo-hvit.png" alt="Matarena" style="position:absolute;left:84px;top:64px;width:300px;height:auto">
+    <div style="position:absolute;left:100px;right:100px;bottom:110px;display:flex;flex-direction:column;gap:28px">
+      <h1 data-fade="1" style="margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:150px;line-height:1;color:#f3eee6">Mer tid til mat</h1>
+      <p data-fade="2" style="margin:0;font-size:40px;line-height:1.3;color:#c6e2ce;max-width:1300px;text-wrap:pretty">KI i Matarenas arbeidshverdag – og panelet dere skal jobbe i</p>
+    </div>
+  </section>
+
+  <section data-label="2 · Slik ser uken ut i dag" data-slide="2" data-speaker-notes="Dette er arbeidsplanen deres. Rundt hundre rader. Klikk én: purring nummer tre til en utstiller. Klikk to: fristene, mai og juni, samme måned som alt annet. Klikk tre: Ingerid og Matthijs står på halvparten av radene. Klikk fire: 200 skolebesøk i et eget regneark. Klikk fem: evalueringen – SurveyMonkey, Excel, analyse for hånd, hver høst på nytt. Klikk seks: møtereferatet, en time hver gang. Siste klikk: arket vipper. Det er tungt. Spørsmål til salen: Er det noe her som ikke stemmer?" style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1;color:#1a363b">Slik ser uken ut i dag</h2>
+    <p style="position:absolute;right:100px;top:80px;margin:0;font-size:28px;color:#5d7a7c">Arbeidsplanen, ca. 100 rader · september 2026</p>
+    <div style="position:absolute;left:510px;top:150px;width:900px;background:#fff;border:1px solid #cfd8d3;box-shadow:0 30px 70px -30px rgba(26,54,59,.35);transition:transform .9s cubic-bezier(.2,.7,.2,1);transform:{{ s2.tilt }};transform-origin:50% 100%">
+      <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:0 14px;padding:0 18px;height:46px;align-items:center;background:#1a363b;color:#c6e2ce;font-size:24px;font-weight:500;letter-spacing:.04em">
+        <span>Oppgave</span><span>Ansvarlig</span><span>Frist</span><span>Status</span>
+      </div>
+      <div style="display:flex;flex-direction:column;padding:8px 18px 12px">
+        <sc-for list="{{ rows2 }}" as="r" hint-placeholder-count="100">
+          <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:0 14px;height:6px;align-items:center">
+            <span style="display:block;height:3px;width:{{ r.w1 }};background:#9fb0b1;border-radius:2px"></span>
+            <span style="display:block;height:3px;width:{{ r.w2 }};background:{{ r.c2 }};border-radius:2px"></span>
+            <span style="display:block;height:3px;width:{{ r.w3 }};background:#9fb0b1;border-radius:2px"></span>
+            <span style="display:block;height:3px;width:{{ r.w4 }};background:{{ r.c4 }};border-radius:2px"></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:absolute;left:110px;top:230px;transform:{{ s2.a.t }};opacity:{{ s2.a.o }};transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);background:#ff8272;color:#1a363b;padding:22px 30px;font-size:32px;font-weight:500;line-height:1.25;border-radius:6px;box-shadow:0 18px 40px -20px rgba(26,54,59,.5);max-width:400px;text-wrap:balance">Purring nr. 3 til utstiller</div>
+    <div style="position:absolute;left:1460px;top:200px;transform:{{ s2.b.t }};opacity:{{ s2.b.o }};transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);background:#f3ea9c;color:#1a363b;padding:22px 30px;font-size:32px;font-weight:500;line-height:1.25;border-radius:6px;box-shadow:0 18px 40px -20px rgba(26,54,59,.5);max-width:380px;text-wrap:balance">Frist: mai, juni</div>
+    <div style="position:absolute;left:80px;top:520px;transform:{{ s2.c.t }};opacity:{{ s2.c.o }};transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);background:#c6e2ce;color:#1a363b;padding:22px 30px;font-size:32px;font-weight:500;line-height:1.25;border-radius:6px;box-shadow:0 18px 40px -20px rgba(26,54,59,.5);max-width:400px;text-wrap:balance">Ansvarlig: Ingerid og Matthijs</div>
+    <div style="position:absolute;left:1440px;top:480px;transform:{{ s2.d.t }};opacity:{{ s2.d.o }};transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);background:#1a363b;color:#f3eee6;padding:22px 30px;font-size:32px;font-weight:500;line-height:1.25;border-radius:6px;box-shadow:0 18px 40px -20px rgba(26,54,59,.5);max-width:400px;text-wrap:balance">200 skolebesøk i regneark</div>
+    <div style="position:absolute;left:130px;top:820px;transform:{{ s2.e.t }};opacity:{{ s2.e.o }};transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);background:#fff;border:2px solid #1a363b;color:#1a363b;padding:20px 28px;font-size:32px;font-weight:500;line-height:1.25;border-radius:6px;box-shadow:0 18px 40px -20px rgba(26,54,59,.5);max-width:520px;text-wrap:balance">SurveyMonkey → Excel → analyse for hånd</div>
+    <div style="position:absolute;left:1420px;top:800px;transform:{{ s2.f.t }};opacity:{{ s2.f.o }};transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);background:#ff8272;color:#1a363b;padding:22px 30px;font-size:32px;font-weight:500;line-height:1.25;border-radius:6px;box-shadow:0 18px 40px -20px rgba(26,54,59,.5);max-width:400px;text-wrap:balance">Møtereferat: ca. 1 time</div>
+  </section>
+
+  <section data-label="3 · I deres egne ord" data-slide="3" data-speaker-notes="Dette er ikke min diagnose. Dette er dere, i september. Ønsket om ett system der alt samles, og der kokkene melder inn selv. Ønsket om automatisk purring og mindre oppfølging – det stod nesten ordrett i e-posten. Og at omfanget er blitt for stort, og at kunnskap må overføres før noen gir seg. Jeg har tatt bort navn; si fra hvis dere vil ha dem på. Spørsmål til salen: Kjenner dere dere igjen?" style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">I deres egne ord</h2>
+    <div style="position:absolute;left:100px;right:100px;top:220px;display:flex;flex-direction:column;gap:64px">
+      <blockquote style="margin:0;display:grid;grid-template-columns:8px 1fr;gap:36px"><span style="background:#ff8272;border-radius:4px"></span><p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:52px;line-height:1.25;text-wrap:pretty;max-width:1500px">«Ett system der alt samles – og der kokkene melder inn selv.»</p></blockquote>
+      <blockquote style="margin:0;display:grid;grid-template-columns:8px 1fr;gap:36px"><span style="background:#ff8272;border-radius:4px"></span><p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:52px;line-height:1.25;text-wrap:pretty;max-width:1500px">«Automatisk purring. Mindre oppfølging.»</p></blockquote>
+      <blockquote style="margin:0;display:grid;grid-template-columns:8px 1fr;gap:36px"><span style="background:#ff8272;border-radius:4px"></span><p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:52px;line-height:1.25;text-wrap:pretty;max-width:1500px">«Omfanget er blitt for stort. Kunnskapen må overføres.»</p></blockquote>
+    </div>
+    <p style="position:absolute;left:144px;bottom:80px;margin:0;font-size:28px;color:#5d7a7c">Staben i Matarena, september 2026</p>
+  </section>
+
+  <section data-label="4 · KI i en vanlig arbeidsuke" data-slide="4" data-speaker-notes="Hva gjør KI faktisk i en vanlig arbeidsuke? Tre ting, ikke flere. Den skriver utkast – et søknadsutkast bygd på egne tall. Den sorterer og forklarer – finner temaene i utstillernes tilbakemeldinger. Den foreslår neste steg – gjør riggmøtenotatet til fire oppgaver med ansvarlig og frist. Se på eksempelet nederst: notatet til venstre, oppgavene til høyre, tjue sekunder. Så leser dere gjennom og trykker opprett. Ingenting blir til før dere trykker. Og den viktigste linjen i hele decket: dere bestemmer, KI foreslår." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">KI i en vanlig arbeidsuke: tre ting</h2>
+    <div style="position:absolute;left:100px;right:100px;top:190px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 36px;display:flex;flex-direction:column;gap:16px"><span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1">Skriver utkast</span><span style="width:56px;height:5px;background:#ff8272;border-radius:3px"></span><p style="margin:0;font-size:27px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Utkast til søknaden, bygd på egne tall og fjorårets tekst</p></div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 36px;display:flex;flex-direction:column;gap:16px"><span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1">Sorterer og forklarer</span><span style="width:56px;height:5px;background:#ff8272;border-radius:3px"></span><p style="margin:0;font-size:27px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Temaene i utstillernes tilbakemeldinger, uten å lese hundre skjemaer</p></div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 36px;display:flex;flex-direction:column;gap:16px"><span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1">Foreslår neste steg</span><span style="width:56px;height:5px;background:#ff8272;border-radius:3px"></span><p style="margin:0;font-size:27px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Oppgaver med ansvarlig og frist, rett fra et møtenotat</p></div>
+    </div>
+    <span style="position:absolute;left:100px;top:530px;font-size:24px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#5d7a7c">Eksempel · fra møtenotat til oppgaver</span>
+    <div style="position:absolute;left:100px;top:585px;width:800px;background:#fff;border:1px solid #d9e2dc;border-radius:6px;padding:28px 32px;display:flex;flex-direction:column;gap:10px;font-size:25px;line-height:1.35;color:#2b3f42">
+      <span style="font-weight:600">Riggmøte 18. sep. – Ingerid, Matthijs, Marita</span>
+      <span>– Utstillerinfo runde 2: 7 har ikke svart, Ingerid purrer</span>
+      <span>– Maxprint trenger standkart innen onsdag</span>
+      <span>– Strømplan telt B mangler, Matthijs sjekker med Ramirent</span>
+      <span>– Kokkeavtaler barnekurs – Maria følger opp før helgen</span>
+    </div>
+    <span style="position:absolute;left:920px;top:700px;font-size:44px;color:#ff8272">→</span>
+    <div style="position:absolute;left:990px;top:585px;width:830px;display:flex;flex-direction:column;gap:10px">
+      <div style="background:#fff;border:1px solid #ebe5da;border-radius:14px;padding:14px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center"><span style="font-size:25px;font-weight:500">Purre 7 utstillere om utstillerinfo</span><span style="font-size:24px;color:#5d564f">Ingerid · 23. sep.</span></div>
+      <div style="background:#fff;border:1px solid #ebe5da;border-radius:14px;padding:14px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center"><span style="font-size:25px;font-weight:500">Sende standkart til Maxprint</span><span style="font-size:24px;color:#5d564f">Ingerid · 23. sep.</span></div>
+      <div style="background:#fff;border:1px solid #ebe5da;border-radius:14px;padding:14px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center"><span style="font-size:25px;font-weight:500">Avklare strømplan telt B med Ramirent</span><span style="font-size:24px;color:#5d564f">Matthijs · 25. sep.</span></div>
+      <div style="background:#fff;border:1px solid #ebe5da;border-radius:14px;padding:14px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center"><span style="font-size:25px;font-weight:500">Bekrefte kokkeavtaler barnekurs</span><span style="font-size:24px;color:#5d564f">Maria · 26. sep.</span></div>
+    </div>
+    <p style="position:absolute;left:100px;bottom:60px;margin:0;font-family:Jost,sans-serif;font-size:40px">Dere bestemmer. KI foreslår.</p>
+    <p style="position:absolute;right:100px;bottom:70px;margin:0;font-size:26px;color:#5d7a7c">20 sekunder – så leser dere gjennom og trykker opprett</p>
+  </section>
+
+  <section data-label="5 · Men KI kan ikke rydde i spredte regneark" data-slide="5" data-speaker-notes="Her er regnearket igjen. Nå kommer vendepunktet. Klikk én: arket går i oppløsning – enkeltrader som svever. Sånn er det når KI møter spredte regneark: den kan skrive et fint utkast, men den kan ikke rydde i det som ikke henger sammen. Klikk to: radene sorterer seg inn i en grunnstruktur – kontakter, oppgaver, innhenting, nøkkeltall. Klikk tre: grenene vokser opp av den – festivalene, Sjømatspire, nettverkene, Lokalmat. Samme fundament; en ny gren er oppsett, ikke et nytt system. Klikk fire: KI legger seg som et lag over alt. Strategien sier det selv: struktur først." style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#f3eee6">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1;color:#f3eee6">Men KI kan ikke rydde i spredte regneark</h2>
+    <div style="position:absolute;left:560px;top:200px;width:800px;height:540px;background:#fff;border:1px solid #cfd8d3;opacity:{{ s7.frame.o }};transition:opacity .6s ease">
+      <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:0 14px;padding:0 16px;height:40px;align-items:center;background:#0f2427;color:#c6e2ce;font-size:24px;font-weight:500;letter-spacing:.04em"><span>Oppgave</span><span>Ansvarlig</span><span>Frist</span><span>Status</span></div>
+    </div>
+    <div style="position:absolute;left:560px;top:240px;width:800px;display:flex;flex-direction:column;padding:6px 16px 0">
+      <sc-for list="{{ rows7 }}" as="r" hint-placeholder-count="100">
+        <div style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:0 14px;height:5px;align-items:center;transform:{{ r.t }};opacity:{{ r.o }};transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1) {{ r.d }},opacity .8s ease {{ r.d }}">
+          <span style="display:block;height:3px;width:{{ r.w1 }};background:{{ r.c1 }};border-radius:2px"></span>
+          <span style="display:block;height:3px;width:{{ r.w2 }};background:{{ r.c2 }};border-radius:2px"></span>
+          <span style="display:block;height:3px;width:{{ r.w3 }};background:{{ r.c1 }};border-radius:2px"></span>
+          <span style="display:block;height:3px;width:{{ r.w4 }};background:{{ r.c4 }};border-radius:2px"></span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="position:absolute;left:260px;top:780px;width:1400px;height:100px;background:#c6e2ce;color:#1a363b;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:0 28px;font-size:30px;font-weight:500;letter-spacing:.02em;opacity:{{ s7.base.o }};transform:{{ s7.base.t }};transition:opacity .7s ease .5s,transform .8s cubic-bezier(.2,.7,.2,1) .5s">
+      <span style="font-weight:600">Grunnstruktur</span><span style="color:#5d7a7c">–</span><span>kontakter</span><span style="color:#5d7a7c">·</span><span>oppgaver</span><span style="color:#5d7a7c">·</span><span>innhenting</span><span style="color:#5d7a7c">·</span><span>nøkkeltall</span>
+    </div>
+    <div style="position:absolute;left:300px;top:260px;width:1340px;height:520px;display:flex;align-items:flex-end;justify-content:space-between">
+      <sc-for list="{{ branches }}" as="b" hint-placeholder-count="9">
+        <div style="width:128px;height:{{ b.h }};background:{{ b.bg }};color:#1a363b;border-radius:8px 8px 0 0;transform:{{ b.t }};transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1) {{ b.d }};display:flex;align-items:flex-start;justify-content:center;padding-top:22px">
+          <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:26px;font-weight:500;letter-spacing:.02em;white-space:nowrap">{{ b.name }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="position:absolute;left:220px;top:210px;width:1480px;height:700px;border-radius:24px;background:rgba(198,226,206,.10);border:2px solid rgba(198,226,206,.75);box-shadow:0 0 0 12px rgba(198,226,206,.05);opacity:{{ s7.layer.o }};transform:{{ s7.layer.t }};transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)">
+      <span style="position:absolute;right:32px;top:22px;font-size:28px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#c6e2ce">KI-lag</span>
+    </div>
+    <p style="position:absolute;left:260px;top:930px;width:1400px;margin:0;font-size:32px;line-height:1.35;color:#f3eee6;text-wrap:pretty;opacity:{{ s7.text.o }};transform:{{ s7.text.t }};transition:opacity .7s ease .6s,transform .7s cubic-bezier(.2,.7,.2,1) .6s">Struktur først. Så blir KI en forbedring av hele driften – ikke et hjelpemiddel for den enkelte.</p>
+  </section>
+
+  <section data-label="6 · Mandag morgen i panelet" data-slide="6" data-speaker-notes="Dette er panelet, slik det ser ut mandag morgen for Alexandra. Ekte skjermbilde fra prototypen. Elleve dager til festivalen, og hvor langt dere er kommet – én linje, ikke et regneark. Tre saker trenger deg i dag; alt annet håndteres eller venter. Og «Dette trenger deg i dag» – Assistenten har valgt det viktigste, og dere tar det ovenfra og ned. Poenget med hele forsiden: ikke alt som finnes, men det som trenger deg nå." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">Mandag morgen i panelet</h2>
+    <p style="position:absolute;right:100px;top:78px;margin:0;font-size:34px;line-height:1.3;max-width:800px;text-align:right">Ikke alt som finnes. Det som trenger deg nå.</p>
+    <div style="position:absolute;left:160px;top:170px;width:1600px;height:800px;overflow:hidden;border-radius:14px;border:1px solid #cfd8d3;box-shadow:0 40px 80px -40px rgba(26,54,59,.45);background:#efe9df">
+      <img src="assets/panel/idag.png" alt="Panelets forside: I dag" style="width:1600px;height:auto;display:block">
+    </div>
+    <div style="position:absolute;left:500px;top:628px;display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#ff8272;box-shadow:0 0 0 8px rgba(255,130,114,.3)"></span><span style="background:#1a363b;color:#f3eee6;font-size:26px;font-weight:500;padding:12px 20px;border-radius:8px">11 dager til festivalen</span></div>
+    <div style="position:absolute;left:1330px;top:420px;display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#ff8272;box-shadow:0 0 0 8px rgba(255,130,114,.3)"></span><span style="background:#1a363b;color:#f3eee6;font-size:26px;font-weight:500;padding:12px 20px;border-radius:8px">Tre ting som trenger deg nå</span></div>
+    <div style="position:absolute;left:590px;top:945px;display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#ff8272;box-shadow:0 0 0 8px rgba(255,130,114,.3)"></span><span style="background:#1a363b;color:#f3eee6;font-size:26px;font-weight:500;padding:12px 20px;border-radius:8px">Gå gjennom, ovenfra og ned</span></div>
+  </section>
+
+  <section data-label="7 · Deres egen assistent" data-slide="7" data-speaker-notes="Forskjellen på chat i claude.ai og en assistent som ser arbeidsplanen deres, er dette kortet. Alexandra spurte om å omfordele forfalte oppgaver. Assistenten fant tre, foreslo å flytte dem til Sondre og viser før og etter. Ingenting skjer før hun trykker – og etterpå ligger Angre rett ved. Til høyre reglene: det som bare rører deres egne data, kan gjøres rett fra chatten og angres. Alt som går ut av huset – e-post, purringer, rapporter, referat – går alltid via Utkast, og et menneske leser før det sendes. Ikke engang purring nummer tre går automatisk." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">Deres egen assistent</h2>
+    <p style="position:absolute;right:100px;top:78px;margin:0;font-size:34px;line-height:1.3;text-align:right">Den foreslår. Dere trykker. Alt kan angres.</p>
+    <div style="position:absolute;left:100px;top:190px;width:560px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600">Alexandra skriver</span>
+      <span style="align-self:flex-start;background:#1a363b;color:#f3eee6;font-size:28px;padding:16px 24px;border-radius:20px 20px 20px 6px;line-height:1.3">Omfordel oppgaver som er forfalt</span>
+      <span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600;margin-top:18px">Assistenten svarer med et handlingskort</span>
+      <img src="assets/panel/kort-utfort.png" alt="Handlingskort: flyttet 3 oppgaver, med angre" style="width:560px;height:auto;border-radius:18px;box-shadow:0 30px 60px -36px rgba(26,54,59,.5)">
+    </div>
+    <div style="position:absolute;left:740px;right:100px;top:190px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div style="background:#c6e2ce;border-radius:16px;padding:36px 40px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-family:Jost,sans-serif;font-size:38px;line-height:1.1">Direkte fra chatten</span>
+        <span style="font-size:25px;color:#3d5a5d;line-height:1.35">Rører bare deres egne data · alt kan angres</span>
+        <span style="height:2px;background:rgba(26,54,59,.2);margin:6px 0"></span>
+        <span style="font-size:29px">Opprette oppgaver</span><span style="font-size:29px">Flytte frister</span><span style="font-size:29px">Bytte ansvarlig</span><span style="font-size:29px">Registrere deltakelse</span>
+      </div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:36px 40px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-family:Jost,sans-serif;font-size:38px;line-height:1.1">Alltid via Utkast</span>
+        <span style="font-size:25px;color:#5d564f;line-height:1.35">Lages ferdig · legges klart · et menneske sender</span>
+        <span style="height:2px;background:rgba(26,54,59,.15);margin:6px 0"></span>
+        <span style="font-size:29px">E-post til utstillere</span><span style="font-size:29px">Purringer</span><span style="font-size:29px">Rapporter</span><span style="font-size:29px">Møtereferat</span>
+      </div>
+    </div>
+    <p style="position:absolute;left:740px;right:100px;bottom:80px;margin:0;font-family:Jost,sans-serif;font-size:40px;line-height:1.2;color:#1a363b;padding:28px 36px;border-top:3px solid #ff8272">Alt som går ut av huset, leser et menneske først.</p>
+  </section>
+
+  <section data-label="8 · Hva endrer seg i din uke" data-slide="8" data-speaker-notes="Nå blir det personlig, og her vil jeg at dere retter meg. Alexandra – styrerapporten bygges i Excel i dag; med panelet åpner du Styrerapport og legger til tre setninger. Ingerid – du ringer bare de som ikke svarer etter tre automatiske påminnelser. Marita – fire utkast fra én kilde, du velger og retter. Maria – skolebesøkene ut av regnearket. Matthijs – utstyr per telt og dag, generert fra kokkenes innmeldinger. Spørsmål: Stemmer dette for deg, Ingerid? Og for dere andre? Det som ikke stemmer, bytter vi ut." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">Hva endrer seg i din uke</h2>
+    <div style="position:absolute;left:100px;right:100px;top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px">
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:20px;min-height:600px"><span style="font-family:Jost,sans-serif;font-size:40px">Alexandra</span><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600">I dag</span><p style="margin:0;font-size:26px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Bygger styrerapporten i Excel</p><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#ff8272;font-weight:600;margin-top:12px">Med panelet</span><p style="margin:0;font-size:26px;line-height:1.4;text-wrap:pretty">Åpner Styrerapport og legger til tre setninger</p></div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:20px;min-height:600px"><span style="font-family:Jost,sans-serif;font-size:40px">Ingerid</span><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600">I dag</span><p style="margin:0;font-size:26px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Purrer utstillere på telefon</p><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#ff8272;font-weight:600;margin-top:12px">Med panelet</span><p style="margin:0;font-size:26px;line-height:1.4;text-wrap:pretty">Ringer bare de som ikke svarer etter tre automatiske påminnelser</p></div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:20px;min-height:600px"><span style="font-family:Jost,sans-serif;font-size:40px">Marita</span><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600">I dag</span><p style="margin:0;font-size:26px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Skriver samme sak på nytt for hver kanal</p><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#ff8272;font-weight:600;margin-top:12px">Med panelet</span><p style="margin:0;font-size:26px;line-height:1.4;text-wrap:pretty">Velger og retter fire utkast fra én kilde</p></div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:20px;min-height:600px"><span style="font-family:Jost,sans-serif;font-size:40px">Maria</span><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600">I dag</span><p style="margin:0;font-size:26px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Holder 200 skolebesøk i et regneark</p><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#ff8272;font-weight:600;margin-top:12px">Med panelet</span><p style="margin:0;font-size:26px;line-height:1.4;text-wrap:pretty">Ser bookinger per skole og dato, med kokkenes innmeldinger samlet</p></div>
+      <div style="background:#fff;border:1px solid #d9e2dc;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:20px;min-height:600px"><span style="font-family:Jost,sans-serif;font-size:40px">Matthijs</span><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#5d7a7c;font-weight:600">I dag</span><p style="margin:0;font-size:26px;line-height:1.4;color:#3d5a5d;text-wrap:pretty">Samler utstyrsbehov fra e-poster</p><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#ff8272;font-weight:600;margin-top:12px">Med panelet</span><p style="margin:0;font-size:26px;line-height:1.4;text-wrap:pretty">Ser utstyr per telt og dag, generert fra kokkenes innmeldinger</p></div>
+    </div>
+    <p style="position:absolute;left:100px;bottom:70px;margin:0;font-size:28px;color:#5d7a7c">Sjekkes med hver enkelt før fremvisning – det som ikke stemmer, byttes ut.</p>
+  </section>
+
+  <section data-label="9 · Effekt: tid og kvalitet" data-slide="9" data-speaker-notes="Her må jeg være ærlig om tall. Vi har ingen ennå. Strategiens mål er én arbeidsdag per ansatt per uke innen utgangen av 2027, målt mot en startverdi vi tar første kvartal. Derfor har søylene ikke tall: mørk er i dag, korall er anslaget – der purring og sammenstilling går mest ned, fordi det er der systemet gjør jobben. Det som frigjøres, er tid til konsept, medlemmer og mat. Kvalitet er lettere å love, for den handler om struktur: ingen frist oppdages for sent, ingenting skrives to ganger, alle ser det samme bildet, og tjue års erfaring blir dokumentert. Det er feilene som rammer utstillere og kokker som forsvinner først." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">Effekt: tid og kvalitet</h2>
+    <div style="position:absolute;left:100px;top:180px;width:1040px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#5d7a7c">Hva tiden går til</span><span style="display:flex;gap:24px;font-size:24px;color:#3d5a5d"><span style="display:flex;align-items:center;gap:8px"><span style="width:24px;height:12px;background:#1a363b;border-radius:3px"></span><span>I dag</span></span><span style="display:flex;align-items:center;gap:8px"><span style="width:24px;height:12px;background:#ff8272;border-radius:3px"></span><span>Anslag med panelet</span></span></span></div>
+      <div style="display:grid;grid-template-columns:340px 1fr;gap:14px 28px;align-items:center">
+        <span style="font-size:26px">Oppfølging av eksterne</span><div style="display:flex;flex-direction:column;gap:5px"><span style="height:22px;width:82%;background:#1a363b;border-radius:4px"></span><span style="height:22px;width:34%;background:#ff8272;border-radius:4px"></span></div>
+        <span style="font-size:26px">Sammenstilling av lister</span><div style="display:flex;flex-direction:column;gap:5px"><span style="height:22px;width:70%;background:#1a363b;border-radius:4px"></span><span style="height:22px;width:24%;background:#ff8272;border-radius:4px"></span></div>
+        <span style="font-size:26px">Møtereferater</span><div style="display:flex;flex-direction:column;gap:5px"><span style="height:22px;width:44%;background:#1a363b;border-radius:4px"></span><span style="height:22px;width:16%;background:#ff8272;border-radius:4px"></span></div>
+        <span style="font-size:26px">Søknader og rapporter</span><div style="display:flex;flex-direction:column;gap:5px"><span style="height:22px;width:60%;background:#1a363b;border-radius:4px"></span><span style="height:22px;width:36%;background:#ff8272;border-radius:4px"></span></div>
+        <span style="font-size:26px">Evaluering</span><div style="display:flex;flex-direction:column;gap:5px"><span style="height:22px;width:64%;background:#1a363b;border-radius:4px"></span><span style="height:22px;width:22%;background:#ff8272;border-radius:4px"></span></div>
+      </div>
+      <span style="font-size:24px;color:#5d7a7c">Anslag – måles fra 1. kvartal 2027 mot en startverdi. Mål i strategien: én arbeidsdag per ansatt per uke innen utgangen av 2027.</span>
+      <div style="background:#c6e2ce;border-radius:12px;padding:26px;text-align:center;font-family:Jost,sans-serif;font-size:36px">Tid til konsept, medlemmer og mat</div>
+    </div>
+    <div style="position:absolute;left:1220px;right:100px;top:180px;display:flex;flex-direction:column;gap:22px">
+      <span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#5d7a7c">Kvalitet dere kan vise</span>
+      <div style="display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #d9e2dc;border-radius:14px;padding:22px 26px"><span style="width:56px;height:56px;border-radius:50%;background:#ff8272;display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:30px">1</span><span style="font-size:28px;line-height:1.25">Ingen frist oppdages for sent</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #d9e2dc;border-radius:14px;padding:22px 26px"><span style="width:56px;height:56px;border-radius:50%;background:#ff8272;display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:30px">2</span><span style="font-size:28px;line-height:1.25">Ingenting skrives inn to ganger</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #d9e2dc;border-radius:14px;padding:22px 26px"><span style="width:56px;height:56px;border-radius:50%;background:#ff8272;display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:30px">3</span><span style="font-size:28px;line-height:1.25">Alle ser det samme bildet</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #d9e2dc;border-radius:14px;padding:22px 26px"><span style="width:56px;height:56px;border-radius:50%;background:#ff8272;display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:30px">4</span><span style="font-size:28px;line-height:1.25">Tjue års erfaring dokumentert, ikke bare husket</span></div>
+      <p style="margin:6px 0 0;font-size:26px;line-height:1.35;color:#3d5a5d;text-wrap:pretty">Det er feilene som rammer utstillere og kokker som forsvinner først.</p>
+    </div>
+  </section>
+
+  <section data-label="10 · Trygt, og bygget med dere" data-slide="10" data-speaker-notes="Fem løfter jeg kan stå inne for: dere bestemmer, KI foreslår. Ingenting sendes uten at et menneske har lest det. Alt kan angres. Data lagres i EU, og Matarena eier alt – ingenting brukes til å trene modeller. Personopplysninger om utstillere og skoler går aldri lenger enn de må. Og veien dit: kartleggingen er gjort, felles start er nå, så arbeidsplanen i november, innhenting og purring i februar, kurs og Sjømatspire i april, evaluering og Assistenten i juni, nettverkene høsten 2027. Ukentlig KI-kvarter hele veien. Dette er det viktigste løftet i decket – og det gjelder også det i prototypen dere ikke liker." style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#f3eee6">
+    <h2 style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1;color:#f3eee6">Trygt, og bygget med dere</h2>
+    <div style="position:absolute;left:100px;right:100px;top:180px;display:flex;flex-direction:column">
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid rgba(198,226,206,.25);font-size:34px;line-height:1.3">Dere bestemmer, KI foreslår</p>
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid rgba(198,226,206,.25);font-size:34px;line-height:1.3">Ingenting sendes til noen uten at et menneske har lest det</p>
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid rgba(198,226,206,.25);font-size:34px;line-height:1.3">Alt kan angres</p>
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid rgba(198,226,206,.25);font-size:34px;line-height:1.3">Data lagres i EU, og Matarena eier alt</p>
+      <p style="margin:0;padding:20px 0;font-size:34px;line-height:1.3">Personopplysninger om utstillere og skoler går aldri lenger enn de må</p>
+    </div>
+    <div style="position:absolute;left:100px;right:100px;top:700px;background:rgba(198,226,206,.15);border:1px solid rgba(198,226,206,.4);border-radius:12px;padding:16px 30px;display:flex;justify-content:center;gap:0 28px;flex-wrap:wrap;font-size:25px;font-weight:500;color:#c6e2ce"><span>Ukentlig KI-kvarter</span><span>·</span><span>dere tester på egne data</span><span>·</span><span>det vi lærer, former neste fase</span></div>
+    <div style="position:absolute;left:100px;right:100px;top:820px;height:3px;background:rgba(198,226,206,.35)"></div>
+    <div style="position:absolute;left:100px;right:100px;top:800px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px">
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#c6e2ce;border:6px solid #1a363b;box-shadow:0 0 0 2px #c6e2ce"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#c6e2ce;font-weight:600">Sep.</span><span style="font-size:25px;line-height:1.3">Kartlegging</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#ff8272;border:6px solid #1a363b;box-shadow:0 0 0 2px #ff8272"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#ff8272;font-weight:600">Nå</span><span style="font-size:25px;line-height:1.3">Felles start</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#1a363b;border:6px solid #1a363b;box-shadow:0 0 0 2px #c6e2ce"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#c6e2ce;font-weight:600">Nov.</span><span style="font-size:25px;line-height:1.3">Fase 1 · Arbeidsplan</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#1a363b;border:6px solid #1a363b;box-shadow:0 0 0 2px #c6e2ce"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#c6e2ce;font-weight:600">Feb.</span><span style="font-size:25px;line-height:1.3">Fase 2 · Innhenting og purring</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#1a363b;border:6px solid #1a363b;box-shadow:0 0 0 2px #c6e2ce"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#c6e2ce;font-weight:600">April</span><span style="font-size:25px;line-height:1.3">Fase 3 · Kurs, råvarer, Sjømatspire</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#1a363b;border:6px solid #1a363b;box-shadow:0 0 0 2px #c6e2ce"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#c6e2ce;font-weight:600">Juni</span><span style="font-size:25px;line-height:1.3">Fase 4 · Evaluering og Assistenten</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="width:40px;height:40px;border-radius:50%;background:#1a363b;border:6px solid #1a363b;box-shadow:0 0 0 2px #c6e2ce"></span><span style="font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#c6e2ce;font-weight:600">Høst 2027</span><span style="font-size:25px;line-height:1.3">Fase 5 · Nettverkene</span></div>
+    </div>
+  </section>
+
+  <section data-label="11 · Det vi ber om av dere" data-slide="11" data-speaker-notes="Tre ting vi ber om. Ta med én oppgave du vil bli kvitt – bare én. Test på egne data, og si fra når noe ikke virker; det er slik prototypen blir deres. Fortell oss hva som tar tid, så vi måler det riktige fra første kvartal. Og så tilbake til der vi startet: mer tid til mat, mindre tid på purring. Det er hele poenget. Skal vi starte? Spørsmål til salen: Hvilken oppgave vil du bli kvitt først?" style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#f3eee6">
+    <img src="assets/festival-hero.png" alt="Bergen Matfestival" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(26,54,59,.96) 0%,rgba(26,54,59,.88) 55%,rgba(26,54,59,.3) 100%)"></div>
+    <img src="assets/matarena-logo-hvit.png" alt="Matarena" style="position:absolute;left:84px;top:64px;width:300px;height:auto">
+    <div style="position:absolute;left:100px;top:210px;width:1000px;display:flex;flex-direction:column;gap:22px">
+      <span style="font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#c6e2ce;font-weight:600">Det vi ber om av dere</span>
+      <div style="display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:center"><span style="font-family:Jost,sans-serif;font-size:56px;color:#ff8272">1</span><span style="font-size:34px;line-height:1.25">Ta med én oppgave du vil bli kvitt</span></div>
+      <div style="display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:center"><span style="font-family:Jost,sans-serif;font-size:56px;color:#ff8272">2</span><span style="font-size:34px;line-height:1.25">Test på egne data, og si fra når noe ikke virker</span></div>
+      <div style="display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:center"><span style="font-family:Jost,sans-serif;font-size:56px;color:#ff8272">3</span><span style="font-size:34px;line-height:1.25">Fortell oss hva som tar tid</span></div>
+    </div>
+    <div style="position:absolute;left:100px;right:100px;bottom:100px;display:flex;flex-direction:column;gap:30px">
+      <p style="margin:0;font-family:Jost,sans-serif;font-weight:300;font-size:96px;line-height:1.05;color:#f3eee6;text-wrap:balance;max-width:1500px">Mer tid til mat, mindre tid på purring.</p>
+      <p style="margin:0;font-size:48px;color:#ff8272;font-family:Jost,sans-serif">Skal vi starte?</p>
+    </div>
+  </section>
+
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { steps: {} };
+  MAX = { 2: 7, 5: 4 };
+
+  stage() { return document.querySelector('deck-stage'); }
+  cur() {
+    const st = this.stage(); if (!st) return null;
+    const s = st.querySelectorAll('section[data-slide]')[st.index];
+    return s ? +s.dataset.slide : null;
+  }
+  setStep(n, v) { this.setState(s => ({ steps: { ...s.steps, [n]: v } })); }
+
+  componentDidMount() {
+    this._key = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const n = this.cur(); if (n == null) return;
+      const st = this.state.steps[n] || 0, max = this.MAX[n] || 0;
+      const fwd = ['ArrowRight', 'ArrowDown', ' ', 'Enter', 'PageDown'].includes(e.key);
+      const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
+      if (fwd && st < max) { this.setStep(n, st + 1); e.preventDefault(); e.stopImmediatePropagation(); }
+      else if (back && st > 0) { this.setStep(n, st - 1); e.preventDefault(); e.stopImmediatePropagation(); }
+    };
+    this._click = (e) => {
+      const sec = e.target && e.target.closest && e.target.closest('section[data-slide]');
+      if (!sec) return;
+      const n = +sec.dataset.slide, st = this.state.steps[n] || 0, max = this.MAX[n] || 0;
+      if (st < max) { this.setStep(n, st + 1); e.stopImmediatePropagation(); e.preventDefault(); }
+    };
+    this._change = (e) => {
+      const d = e.detail || {}; const secs = this.stage().querySelectorAll('section[data-slide]');
+      const s = secs[d.index]; if (!s) return; const n = +s.dataset.slide;
+      if (!this.MAX[n]) return;
+      this.setStep(n, d.previousIndex > d.index ? this.MAX[n] : 0);
+    };
+    this._print = () => this.setState({ steps: { ...this.MAX } });
+    window.addEventListener('keydown', this._key, true);
+    window.addEventListener('click', this._click, true);
+    window.addEventListener('beforeprint', this._print);
+    const bind = () => { const st = this.stage(); if (st) st.addEventListener('slidechange', this._change); else setTimeout(bind, 200); };
+    bind();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this._key, true);
+    window.removeEventListener('click', this._click, true);
+    window.removeEventListener('beforeprint', this._print);
+    const st = this.stage(); if (st) st.removeEventListener('slidechange', this._change);
+  }
+
+  h(i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+
+  renderVals() {
+    const steps = this.state.steps;
+    const hid = { o: 0, t: 'translateY(26px) scale(.96)' }, vis = { o: 1, t: 'none' };
+    const s2step = steps[2] || 0, s7 = steps[5] || 0;
+    const frag = (k) => (s2step >= k ? vis : hid);
+    const s2 = { a: frag(1), b: frag(2), c: frag(3), d: frag(4), e: frag(5), f: frag(6), tilt: s2step >= 7 ? 'rotate(-2.5deg) translateY(14px)' : 'none' };
+
+    const rows2 = [], rows7 = [];
+    for (let i = 0; i < 100; i++) {
+      const w = (k, lo, hi) => Math.round(lo + this.h(i, k) * (hi - lo)) + '%';
+      const heavy = this.h(i, 9) < 0.5, late = this.h(i, 8) < 0.18;
+      const base = { w1: w(1, 45, 95), w2: w(2, 40, 80), w3: w(3, 50, 70), w4: w(4, 30, 60), c2: heavy ? '#1a363b' : '#9fb0b1', c4: late ? '#ff8272' : '#c6e2ce' };
+      rows2.push(base);
+      let t = 'none', o = 1, d = '0ms';
+      if (s7 === 1) {
+        t = `translate(${Math.round((this.h(i, 5) - .5) * 560)}px,${Math.round((this.h(i, 6) - .5) * 420)}px) rotate(${((this.h(i, 7) - .5) * 26).toFixed(1)}deg)`;
+        o = .9; d = (i * 4) + 'ms';
+      } else if (s7 >= 2) {
+        const col = Math.floor(i / 12), row = i % 12;
+        t = `translate(${(280 + col * 150) - 560}px,${Math.round((792 + row * 6.5) - (246 + i * 5))}px) scaleX(.16)`;
+        o = 0; d = (i * 3) + 'ms';
+      }
+      rows7.push({ ...base, c1: s7 >= 1 ? '#c6e2ce' : '#9fb0b1', c2: s7 >= 1 ? (heavy ? '#f3eee6' : '#c6e2ce') : base.c2, t, o, d });
+    }
+
+    const names = ['Bergen Matfestival', 'Norsk Siderfestival', 'Bergen Sjømatfestival', 'Oslo Sjømatfestival', 'One Ocean Week', 'Sjømatspire', 'Smak av kysten', 'Smak fra Vest', 'Lokalmat 2.0'];
+    const hs = [500, 420, 440, 400, 380, 440, 420, 400, 360];
+    const bgs = ['#ff8272', '#ff8272', '#ff8272', '#ff8272', '#ff8272', '#f3ea9c', '#c6e2ce', '#c6e2ce', '#7fb0b3'];
+    const branches = names.map((name, i) => ({ name, h: hs[i] + 'px', bg: bgs[i], t: s7 >= 3 ? 'scaleY(1)' : 'scaleY(0)', d: (i * 70) + 'ms' }));
+
+    return {
+      rows2, rows7, s2, branches,
+      s7: {
+        frame: { o: s7 >= 1 ? 0 : 1 },
+        base: s7 >= 2 ? vis : { o: 0, t: 'translateY(30px)' },
+        layer: s7 >= 4 ? { o: 1, t: 'none' } : { o: 0, t: 'scale(1.02)' },
+        text: s7 >= 4 ? vis : hid,
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

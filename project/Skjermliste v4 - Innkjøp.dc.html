@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Matarena-panelet v5 – oppfølging 10: skjermliste, manus 72–79 og katalogens felt</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f0ece5;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#2b2722;font-size:17px;line-height:1.45}a{color:#c4643f;text-decoration:none}a:hover{text-decoration:underline}*{box-sizing:border-box}</style>
+</helmet>
+<div style="max-width:1080px;margin:0 auto;padding:36px 28px 72px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <div style="display:flex;align-items:center;gap:3px;font-size:14px;letter-spacing:.32em;font-weight:500;margin-bottom:16px"><span>MAT</span><span style="display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #2b2722;margin:0 2px 2px"></span><span>ARENA</span></div>
+    <h1 style="font-size:32px;font-weight:500;margin:0 0 8px;letter-spacing:-.01em;font-family:'Source Serif 4',Georgia,serif">Oppfølging 10 – Innkjøp av råvarer til kurs</h1>
+    <div style="color:#5d564f;max-width:800px;text-wrap:pretty">Egen seksjon «Innkjøp» i Bergen Matfestival og Sjømatspire. Kokkenes lister kommer inn fra regneark og skjema, Sammenstilleren guider importen, alt er redigerbart, og bestillingene lages per leverandør og leveringsdag. Panelet eier dataene her – i motsetning til Checkin-flyten. <a href="Matarena-panelet v5.dc.html">Åpne prototypen →</a> · <a href="Skjermliste v3 - Utstillere og behov.dc.html">Skjermliste v3</a> · <a href="Skjermliste v2.dc.html">v2</a> · <a href="Skjermliste.dc.html">v1</a></div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Flyten – seks steg</span><span style="color:#5d564f;font-size:15px">flytlinjen øverst i seksjonen</span></div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <sc-for list="{{ flow }}" as="f" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:32px 1.1fr 1.3fr 1.6fr 1.3fr;gap:14px;padding:11px 18px;border-bottom:1px solid #f0ece4;align-items:start;font-size:16px;line-height:1.45">
+          <span style="width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:{{ f.color }}">{{ f.n }}</span>
+          <span style="font-weight:500">{{ f.step }}</span><span style="color:#4b463f">{{ f.who }}</span><span style="color:#4b463f;font-size:15px">{{ f.what }}</span><span style="color:#5d564f;font-size:15px">{{ f.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Skjermer i «Innkjøp»</span><span style="color:#5d564f;font-size:15px">ny inngang etter Utstillere og behov (festival) og Skolebesøk (Sjømatspire)</span></div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <sc-for list="{{ screens }}" as="s" hint-placeholder-count="10">
+        <div style="display:grid;grid-template-columns:220px 1fr 220px;gap:16px;padding:11px 18px;border-bottom:1px solid #f0ece4;font-size:16px;line-height:1.5">
+          <span style="font-weight:500">{{ s.name }}</span><span style="color:#4b463f;text-wrap:pretty">{{ s.what }}</span><span style="color:#5d564f;font-size:15px">{{ s.states }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Manus 72–79</span><span style="color:#5d564f;font-size:15px">manus 1–71 står i skjermliste v1–v3 og arbeidsøkt-dekket</span></div>
+    <div style="background:#fff;border:1px solid #d9d2ee;border-radius:14px;overflow:hidden">
+      <sc-for list="{{ scripts }}" as="m" hint-placeholder-count="8">
+        <div style="display:grid;grid-template-columns:44px 200px 1fr;gap:16px;padding:12px 18px;border-bottom:1px solid #f0ece4;font-size:16px;line-height:1.5">
+          <span style="font-weight:600;color:#6b5ca5">{{ m.n }}</span>
+          <span style="font-weight:500">{{ m.title }}<span style="display:block;font-size:14px;color:#8a837b;font-weight:400">{{ m.who }}</span></span>
+          <span style="color:#4b463f;text-wrap:pretty">{{ m.steps }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Råvarekatalogen – feltene</span><span style="color:#5d564f;font-size:15px">til Maria for å fylle første versjon (60 råvarer, sju kategorier)</span></div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:170px 1.2fr 1.4fr 110px;gap:14px;padding:10px 18px;border-bottom:1px solid #eee9e0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8a837b;font-weight:600"><span>Felt</span><span>Eksempel</span><span>Brukes til</span><span>Påkrevd</span></div>
+      <sc-for list="{{ fields }}" as="f" hint-placeholder-count="9">
+        <div style="display:grid;grid-template-columns:170px 1.2fr 1.4fr 110px;gap:14px;padding:10px 18px;border-bottom:1px solid #f0ece4;font-size:15px;line-height:1.45;align-items:start">
+          <span style="font-weight:500">{{ f.name }}</span><span style="color:#4b463f">{{ f.ex }}</span><span style="color:#5d564f">{{ f.use }}</span><span style="font-weight:600;color:{{ f.color }}">{{ f.req }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:10px;padding:12px 16px;border-radius:12px;background:#fbf3e4;border:1px solid #e8d8b0;font-size:15px;color:#5a4610;line-height:1.5"><b>Slik fylles den:</b> start med de 20–30 råvarene som går igjen hvert år (torsk, poteter, fløte, smør, egg, løk). Standardnavn og leverandør er nok til å komme i gang – pakning og «andre navn» lærer katalogen selv ved import. Leverandørenes bestillingsfrist (Domstein 5 dager, Gulen Gartneri 4) legges på leverandøren i aktørregisteret.</div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Tilstander som er bygd</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px">
+      <sc-for list="{{ states }}" as="s" hint-placeholder-count="12">
+        <div style="background:#fff;border:1px solid #ebe6dd;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.45"><span style="font-weight:500;display:block">{{ s.name }}</span><span style="color:#5d564f">{{ s.where }}</span></div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const flow = [['Lister inn', 'Kokkene via skjema; Maria via import', 'Råvarelinjer per rett og kurs kommer inn', 'Levert per kurs · Mangler fra n kokker', '#c4643f'], ['Katalog og enheter', 'Sammenstilleren foreslår, Maria godkjenner', 'Navn normaliseres, enheter regnes om, leverandør foreslås', 'Flagg som må avklares', '#c4643f'], ['Samlet innkjøp', 'Sammenstilleren', 'Samme råvare slås sammen på tvers av kurs, pakning og margin legges på', 'Linjer klare · Uten leverandør', '#c4643f'], ['Bestilling', 'Sammenstilleren lager; Maria sender', 'Ett kort per leverandør og leveringsdag', 'Ikke sendt · Sendt · Bekreftet · Endringer siden', '#c4643f'], ['Mottak', 'Maria eller Matthijs på mobil', 'Avkrysning ved levering, mangler meldes', 'Levert · Mangler', '#8a837b'], ['Etterpå', 'Maria; Evaluereren', 'Rest og svinn registreres, tall til neste år', 'Registrert', '#8a837b']].map((f, i) => ({ n: String(i + 1), step: f[0], who: f[1], what: f[2], status: f[3], color: f[4] }));
+    const screens = [['Flytlinjen', 'Seks steg med status for utgaven. Klikk går til fanen.', 'grønn · gul · grå'], ['Lister inn', 'Ett kort per kurs: kokk, dato, status, antall linjer, «Importer regneark», «Legg inn selv», «Purr kokken». «Importer en samlet liste» nederst.', 'Mangler · flagg · uten leverandør'], ['Guidet import', 'Sju trinn i Sammenstillerens stemme: kolonnebrikker, kurs, enheter, navn, leverandør, allergener og sesong, forhåndsvisning. Alt redigerbart. «Lærer til neste gang».', 'Antall → Mengde · «1 boks» · lofotlam → Villsau · makrell utenfor sesong · kjent oppsett · engelsk fil · bilde'], ['Sammenstillerens panel', 'Åpent i høyre kolonne på Lister inn, Råvarer og under import. Én setning, handlingskort med «Hvorfor?», Marias faste spørsmål. Legger seg under listen på smale skjermer.', ''], ['Råvarer (samlet)', 'Linjer slått sammen på tvers av kurs; gruppert på leverandør, kurs eller dag. Behov → bestill (forslag med pakning og margin), kurs-brikker, leverandør, leveringsdag, «Del på leveringsdag». Masseredigering. Skuff med kildelinjer og omregning.', 'uten leverandør · overstyrt mengde · delt linje'], ['Bestillinger', 'Ett kort per leverandør og dag med frist, status, avvik, endringer, «Se» (redigerbar), «Send» (e-post + PDF/regneark + bekreftelseslenke), «Oppdater».', 'bekreftet med avvik · ikke bekreftet · endringer siden sendt · uten e-post · frist i morgen · frist passert'], ['Mottak (mobil)', 'Linjer som store rader: trykk = levert, «Mangler» / «annen mengde». Følgeseddel som bilde → Innhenteren foreslår avkrysning. Mangler gir «Ring» og Sammenstillerens omfordeling.', 'delvis levert · mangler · følgeseddel stemmer ikke'], ['Rest og svinn', 'Forhåndsutfylt med bestilt, rest skrives inn, svinn regnes, «neste år»-forslag. Evaluereren sammenligner med i fjor.', 'ikke registrert'], ['Rapport', 'Bestilt per kategori, leveringspresisjon, svinn, nøkkeltall til Evaluering – alle med «vs. i fjor».', ''], ['Katalog', 'Gruppert på kategori, søk, «Ny råvare», «Slå sammen» duplikater, «Nye siden sist – sjekk». Skuff med alle felt redigerbare.', 'uten leverandør · duplikat · utenfor sesong'], ['Sjømatspire-varianten', 'Samme seksjon med skolebesøk per uke i stedet for kurs, bestilling per uke, mottak hos kokken. Katalogen deles.', ''], ['Evaluering', 'Fire nøkkeltall med kilde Innkjøp (sjømat bestilt, svinn) ved siden av Checkin-radene.', '']].map(s => ({ name: s[0], what: s[1], states: s[2] }));
+    const scripts = [['72', 'Guidet import', 'Maria', 'Lister inn → Skalldyr → «Importer regneark» → «Skalldyr råvarer.xlsx» fra Drive → kolonnebrikker: rett «Antall» til Mengde → «Ja, stemmer» → kurs Skalldyr → enheter: «1 boks» → skriv 400 g → navn: torskerygg → Torsk (rygg), lofotlam → «Hører denne til Villsau?» Ja, flytt → leverandører → makrell «utenfor sesong – behold» → «Slik blir det» → rett en celle → «Importer 14 linjer» → angre-linje → kortet viser linjene.'], ['73', 'Andre gang fra samme kokk', 'Maria', 'Lister inn → Fiskekaker → «Importer regneark» → «Fiskekaker liste.xlsx» merket «Kjent oppsett» → «Samme oppsett som sist – importer 12 linjer?» → Ja → ferdig i ett trinn.'], ['74', 'Samlet innkjøp', 'Maria', 'Råvarer → Torsk (rygg) 11 kg fra tre kurs → klikk → skuffen med kildelinjer og omregning → forslag 15 kg (3 × 5 kg) → skriv 14 i bestill-feltet (forslaget står i oransje ved siden av) → «Del på leveringsdag» → to linjer → panelet: «Hva mangler leverandør?» → tre linjer valgt → «Sett leverandør: Gulen Gartneri».'], ['75', 'Bestilling og bekreftelse', 'Maria', 'Bestillinger → Domstein fredag «Bekreftet 23. sep. · 1 avvik» → Se → Send → e-post med PDF, regneark og bekreftelseslenke → «Åpne i e-postprogrammet» → «Ja, jeg sendte den» → avvikskortet «Godta hyse i stedet for sei?» → Ja → linjen oppdatert.'], ['76', 'Endring etter sending', 'Maria', 'Bestillinger → Meieriet «2 endringer siden sendt» (Fløte 3 → 4 l, Egg 12 → 24) → «Oppdater» → v2 med endrede rader markert → Innhenteren: «Lag utkast» → Send → «Ja, jeg sendte den».'], ['77', 'Frist', 'Maria', 'Fitjar Lam «Frist for å sende: i morgen» i gult → «oppgave i Mitt» → Arbeidsplan viser «Bestilling til Fitjar Lam · Haster» → tilbake → Send → grønn.'], ['78', 'Mottak', 'Matthijs, mobil', 'Mottak → Domstein-leveransen → trykk 9 av 10 → torsk: trykk igjen → «Mangler» → status «Mangler 1» → kortet «Ring Domstein» → Sammenstilleren: «flytt 4 kg fra Fiskekaker?» → Ja → bilde av følgeseddel → Innhenteren foreslår avkrysning → «Kryss av».'], ['79', 'Etterpå', 'Maria / Alexandra', 'Rest og svinn → torsk bestilt 15, rest 3 → brukt 12, svinn 20 % → Evaluereren: «I fjor 42 kg, i år 15, brukt 12 – neste år 13 kg» → «Registrer» → «Rapport for utgaven» med vs. i fjor → Evaluering viser Innkjøp-radene.']].map(m => ({ n: m[0], title: m[1], who: m[2], steps: m[3] }));
+    const fields = [['Standardnavn', 'Torsk (rygg)', 'Sammenslåing på tvers av kurs og år', 'Ja', '#c4643f'], ['Andre navn', 'torskerygg, torskefilet, cod loin', 'Gjenkjenning ved import – læres automatisk', 'Nei', '#8a837b'], ['Kategori', 'Sjømat · Kjøtt · Grønt · Meieri · Tørrvare · Drikke · Annet', 'Gruppering og leverandørforslag', 'Ja', '#c4643f'], ['Enhet', 'kg · l · stk · pk · bunt · fl', 'Omregning og sum', 'Ja', '#c4643f'], ['Pakning', '5 kg kasse', 'Avrunding ved bestilling', 'Anbefalt', '#8a6a1c'], ['Standardleverandør', 'Domstein', 'Forslag ved import; linjer uten kan ikke bestilles', 'Anbefalt', '#8a6a1c'], ['Allergener', 'Fisk · Skalldyr · Melk · Gluten · Egg · Sulfitt', 'Kursbeskrivelse og merking', 'Nei', '#8a837b'], ['Sesong', 'jan.–apr., sep.–des.', 'Merknad ved import (fra sesongkalenderen)', 'Nei', '#8a837b'], ['Sist bestilt / brukt', '2026: 42 kg · brukt 33', '«I fjor»-referanse og forslag neste år – fylles av Rest og svinn', 'Automatisk', '#2e7d4f'], ['Bestillingsfrist (på leverandøren)', 'Domstein: 5 dager før levering', 'Frist på bestillingskortet og oppgave i Mitt', 'Anbefalt', '#8a6a1c']].map(f => ({ name: f[0], ex: f[1], use: f[2], req: f[3], color: f[4] }));
+    const states = [['Regneark uten overskrifter / to overskriftsrader', 'Import trinn 1 – rader gråstilles'], ['Fil på engelsk', 'Import → «Shellfish course – ingredients.xlsx»'], ['Bilde av håndskrevet liste', 'Import → «Bilde av liste» – usikre linjer flagges'], ['Kjent oppsett fra samme kokk', 'Import → Fiskekaker liste.xlsx – ett trinn'], ['Enhet ukjent («1 boks»)', 'Import trinn 3 · Sammenstillerens kort'], ['Rad hører til annet kurs (lofotlam)', 'Import trinn 4'], ['Råvare utenfor sesong (makrell)', 'Import trinn 6 · Katalog · Råvarer'], ['Linje uten leverandør', 'Råvarer øverst i gult · Katalog (Tang, Ramsløk)'], ['Mengde overstyrt manuelt', 'Råvarer – forslaget står ved siden av'], ['Kildelinje endret etter sending', 'Bestillinger → Meieriet «2 endringer»'], ['Bekreftet med avvik', 'Bestillinger → Domstein (sei → hyse)'], ['Ikke bekreftet på to dager', 'Bestillinger → Gulen Gartneri – Innhenteren foreslår purring'], ['Leverandør uten e-post', 'Bestillinger → Tørrvarehuset'], ['Frist i morgen / frist passert', 'Bestillinger → Fitjar Lam (gul) · Tørrvarehuset (rød)'], ['Delvis levert / mangler', 'Mottak → Domstein'], ['Følgeseddel stemmer ikke', 'Mottak → bilde → Innhenteren'], ['Rest ikke registrert', 'Rest og svinn – påminnelse etter tre dager'], ['Duplikater i katalogen', 'Katalog → «Slå sammen 3 → Torsk (rygg)»']].map(s => ({ name: s[0], where: s[1] }));
+    return { flow, screens, scripts, fields, states };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1a363b;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b;-webkit-font-smoothing:antialiased}
+a{color:#ff8272;text-decoration:none}a:hover{text-decoration:underline}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+  <section data-label="01 · Tittel og formål" data-screen-label="01" data-slide="1" data-speaker-notes="Velkommen, og takk for at dere tar dere tid. Dette er et informasjons- og kartleggingsmøte. Jeg vil vise hvor KI står nå, vise et eksempel på hvordan et felles arbeidsverktøy for Matarena kan se ut, og lære mer om hvordan dere jobber i dag. Klikk én: hvor KI står nå – hvor fort det går, og hva som har endret seg det siste halvåret. Klikk to: et eksempel på et felles arbeidsverktøy, vist i en prototype med fiktive data. Klikk tre: hvordan dere jobber i dag – det er den viktigste delen, og der vil jeg mest lytte. To ganger underveis stopper jeg og stiller åpne spørsmål, og jeg noterer det dere sier. Ingen beslutninger skal tas i dag. Avbryt gjerne når som helst; det er samtalen som er poenget." style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif">
+    <div data-in="clipt" data-in-dur="1100" style="position:absolute;left:0;top:0;width:1920px;height:480px" aria-hidden="true">
+      <svg viewBox="0 0 1920 480" style="display:block;width:1920px;height:480px"><path d="M0 0 H1920 V420 C 1560 470, 1280 380, 960 420 C 640 460, 360 380, 0 430 Z" fill="#f3eee6"></path></svg>
+    </div>
+    <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none" aria-hidden="true"><path data-in="draw" data-in-d="500" data-in-dur="2000" pathLength="1" stroke-dasharray="1 1.1" d="M0 468 C 360 418, 640 498, 960 458 C 1280 418, 1560 508, 1920 458" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round"></path></svg>
+    <div style="position:absolute;left:100px;right:100px;top:40px;height:360px;display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr) 2px minmax(0,1fr);align-items:center;justify-items:center">
+      <img data-in="rise" data-in-d="450" src="assets/matarena-logo-teal-hq.png" alt="Matarena" style="width:380px;height:auto;display:block">
+      <span data-in="drawy" data-in-d="600" style="width:2px;height:160px;background:#d6cec1;transform-origin:center"></span>
+      <img data-in="rise" data-in-d="600" src="assets/logo-bergen-matfestival.png" alt="Bergen Matfestival" style="height:250px;width:auto;display:block">
+      <span data-in="drawy" data-in-d="750" style="width:2px;height:160px;background:#d6cec1;transform-origin:center"></span>
+      <img data-in="rise" data-in-d="750" src="assets/logo-smak-av-kysten-hq.png" alt="Smak av kysten" style="height:220px;width:auto;display:block">
+    </div>
+    <div style="position:absolute;left:100px;right:100px;bottom:72px;display:flex;flex-direction:column">
+      <h1 data-in="title" data-in-d="700" style="margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:128px;line-height:1;color:#f3eee6">Matarena-panelet</h1>
+      <p data-in="rise" data-in-d="950" style="margin:24px 0 0;font-size:44px;line-height:1.25;color:#c6e2ce;max-width:1400px;text-wrap:balance">KI i rask utvikling – og hvordan et felles arbeidsverktøy kan se ut</p>
+      <div style="margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px">
+        <div style="display:flex;flex-direction:column;gap:16px;opacity:{{ s1.a.o }};transform:{{ s1.a.t }};filter:{{ s1.a.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">
+          <svg viewBox="0 0 200 12" preserveAspectRatio="none" style="width:96px;height:12px" aria-hidden="true"><path d="M2 8 C 40 3, 90 10, 198 5" pathLength="1" stroke-dasharray="1 1.1" style="stroke-dashoffset:{{ s1.a.dash }};transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) .15s" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round"></path></svg>
+          <span style="font-size:34px;line-height:1.3;color:#f3eee6">Hvor KI står nå</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;opacity:{{ s1.b.o }};transform:{{ s1.b.t }};filter:{{ s1.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">
+          <svg viewBox="0 0 200 12" preserveAspectRatio="none" style="width:96px;height:12px" aria-hidden="true"><path d="M2 6 C 50 10, 100 2, 198 7" pathLength="1" stroke-dasharray="1 1.1" style="stroke-dashoffset:{{ s1.b.dash }};transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) .15s" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round"></path></svg>
+          <span style="font-size:34px;line-height:1.3;color:#f3eee6;text-wrap:balance">Et eksempel på et felles arbeidsverktøy</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;opacity:{{ s1.c.o }};transform:{{ s1.c.t }};filter:{{ s1.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">
+          <svg viewBox="0 0 200 12" preserveAspectRatio="none" style="width:96px;height:12px" aria-hidden="true"><path d="M2 7 C 60 2, 120 11, 198 4" pathLength="1" stroke-dasharray="1 1.1" style="stroke-dashoffset:{{ s1.c.dash }};transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) .15s" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round"></path></svg>
+          <span style="font-size:34px;line-height:1.3;color:#f3eee6">Hvordan dere jobber i dag</span>
+        </div>
+      </div>
+      <p data-in="rise" data-in-d="1200" style="margin:48px 0 0;font-size:30px;line-height:1.3;color:#c6e2ce">Informasjon og kartlegging – ingen beslutninger i dag.</p>
+    </div>
+  </section>
+
+  <section data-label="02 · Det går fort" data-screen-label="02" data-slide="2" data-speaker-notes="Dette er bakgrunnen for alt det andre. Tidslinjen går fra 2023 til i dag, og hver prikk er en ny KI-lansering fra et av de største selskapene – en illustrasjon av tempoet, ikke en liste. Klikk én: chat. Man stiller spørsmål og får svar, for eksempel «skriv et svar til utstilleren». Klikk to: assistent. KI hjelper med tekst og oppsummeringer – «oppsummer disse ti e-postene». Klikk tre: agent, fra Q1 2026. KI utfører oppgaver i flere steg og bruker verktøy – «send skjema til alle utstillerne, purr de som ikke svarer, og gi meg en liste på fredag». Klikk fire til seks: de tre linjene. Jeg jobber med dette hver dag, og selv da går det fort. Det som var nytt i Q1 2026, er hverdag nå. Det sier mest om hvor vanskelig det er å følge med ved siden av en full jobb." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:64px;width:1500px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:62px;line-height:1.1;text-wrap:balance">Siden Q1 2026 har KI gått fra å svare på spørsmål til å gjøre jobben</h2>
+    <div style="position:absolute;left:136px;top:236px;width:414px;height:454px;border-radius:14px 14px 0 0;background:#ebe4d8;opacity:{{ ph.a.hl }};transition:opacity .8s ease"></div>
+    <div style="position:absolute;left:536px;top:236px;width:804px;height:454px;border-radius:14px 14px 0 0;background:#ebe4d8;opacity:{{ ph.b.hl }};transition:opacity .8s ease"></div>
+    <div style="position:absolute;left:1336px;top:236px;width:444px;height:454px;border-radius:14px 14px 0 0;background:#fbe4dd;opacity:{{ ph.c.hl }};transition:opacity .8s ease"></div>
+    <div style="position:absolute;left:160px;top:262px;width:366px;height:4px;border-radius:2px;background:{{ ph.a.c }};transform-origin:left center;transform:{{ ph.a.s }};transition:transform 1s cubic-bezier(.65,0,.35,1),background .6s ease"></div>
+    <span data-in="rise" data-in-d="250" style="position:absolute;left:160px;top:290px;font-family:Jost,sans-serif;font-size:48px;line-height:1.1;color:#1a363b">Chat</span>
+    <p style="position:absolute;left:160px;top:352px;width:366px;margin:0;font-size:28px;line-height:1.3;color:#3d5a5d;text-wrap:balance;opacity:{{ ph.a.o }};transform:{{ ph.a.t }};filter:{{ ph.a.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Man stiller spørsmål</p>
+    <div style="position:absolute;left:560px;top:262px;width:756px;height:4px;border-radius:2px;background:{{ ph.b.c }};transform-origin:left center;transform:{{ ph.b.s }};transition:transform 1s cubic-bezier(.65,0,.35,1),background .6s ease"></div>
+    <span data-in="rise" data-in-d="350" style="position:absolute;left:560px;top:290px;font-family:Jost,sans-serif;font-size:48px;line-height:1.1;color:#1a363b">Assistent</span>
+    <p style="position:absolute;left:560px;top:352px;width:756px;margin:0;font-size:28px;line-height:1.3;color:#3d5a5d;text-wrap:balance;opacity:{{ ph.b.o }};transform:{{ ph.b.t }};filter:{{ ph.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">KI hjelper med tekst og oppsummeringer</p>
+    <div style="position:absolute;left:1360px;top:262px;width:396px;height:4px;border-radius:2px;background:{{ ph.c.c }};transform-origin:left center;transform:{{ ph.c.s }};transition:transform 1s cubic-bezier(.65,0,.35,1),background .6s ease"></div>
+    <span data-in="rise" data-in-d="450" style="position:absolute;left:1360px;top:290px;font-family:Jost,sans-serif;font-size:48px;line-height:1.1;color:#1a363b">Agent</span>
+    <p style="position:absolute;left:1360px;top:352px;width:396px;margin:0;font-size:28px;line-height:1.3;color:#3d5a5d;text-wrap:balance;opacity:{{ ph.c.o }};transform:{{ ph.c.t }};filter:{{ ph.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">KI utfører oppgaver i flere steg, med verktøy</p>
+    <div data-in="clipl" data-in-d="500" data-in-dur="1700" style="position:absolute;left:160px;top:520px;width:1600px;height:170px" aria-hidden="true">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="0">
+        <span style="position:absolute;left:{{ d.x }}px;bottom:{{ d.b }}px;width:18px;height:18px;border-radius:50%;background:{{ d.c }};opacity:{{ d.o }};transform:{{ d.t }};transition:opacity .35s ease {{ d.d }}s,transform .7s cubic-bezier(.34,1.56,.64,1) {{ d.d }}s"></span>
+      </sc-for>
+    </div>
+    <div data-in="drawx" data-in-d="250" data-in-dur="1500" style="position:absolute;left:160px;top:690px;width:1600px;height:3px;background:#1a363b;border-radius:2px;transform-origin:left center"></div>
+    <div data-in="fade" data-in-d="1100" style="position:absolute;left:1339px;top:690px;width:3px;height:18px;background:#1a363b"></div>
+    <span data-in="fade" data-in-d="1200" style="position:absolute;left:1352px;top:706px;font-size:28px;color:#3d5a5d">Q1 2026</span>
+    <span data-in="fade" data-in-d="1400" style="position:absolute;right:160px;top:706px;font-size:28px;color:#3d5a5d">I dag</span>
+    <div style="position:absolute;left:100px;right:100px;top:800px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px">
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ s2.a.o }};transform:{{ s2.a.t }};filter:{{ s2.a.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">De største teknologiselskapene i verden konkurrerer om å lage den beste KI-en – nye modeller kommer nå med uker og måneders mellomrom.</p>
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ s2.b.o }};transform:{{ s2.b.t }};filter:{{ s2.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Bare siden Q1 2026 har måten man bruker KI på endret seg mer enn de foregående årene: fra å spørre til å la KI-agenter gjøre jobben.</p>
+      <p style="margin:0;border-top:2px solid #ff8272;padding-top:20px;font-family:Jost,sans-serif;font-size:40px;line-height:1.2;text-wrap:balance;opacity:{{ s2.c.o }};transform:{{ s2.c.t }};filter:{{ s2.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Å holde følge krever at man jobber med det hver dag.</p>
+    </div>
+  </section>
+
+  <section data-label="03 · Hva er en KI-agent?" data-screen-label="03" data-slide="agent" data-speaker-notes="Tidslinjen endte på «agent». Her er forskjellen, med en oppgave dere kjenner. Klikk én til seks: chatvinduet. Jeg spør, den skriver e-posten – og resten gjør jeg selv: sender, følger med, purrer og samler. Kjenner dere dere igjen? Klikk sju til tolv: medhjelperen. Jeg gir et oppdrag; den sender, ser hvem som har svart, purrer etter planen og samler svarene. Jeg får listen og bestemmer. Klikk tretten til femten: de tre linjene. Begge deler er KI. Forskjellen er at medhjelperen får et oppdrag, ikke et spørsmål – og at den ser det samme som dere i panelet. Dere bestemmer fortsatt hva som skjer med resultatet. Hvis strøm ikke treffer: råvarelister fra seks kokker. Chatten kan rydde én liste av gangen; medhjelperen samler alle seks og lager bestillingen." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:56px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:60px;line-height:1.1">Chatten svarer. Medhjelperen gjør jobben.</h2>
+    <div data-in="rise" data-in-d="150" style="position:absolute;left:100px;right:100px;top:158px;display:flex;align-items:baseline;gap:22px">
+      <span style="font-size:28px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#c4523f">Oppgaven</span>
+      <span style="font-family:Jost,sans-serif;font-size:36px;line-height:1.2">Få inn strømbehovet fra 25 utstillere før 10. oktober.</span>
+    </div>
+    <div data-in="rise" data-in-d="300" style="position:absolute;left:100px;top:236px;width:840px;height:590px;background:#fff;border:1.5px solid #cfd8d3;border-radius:10px;padding:24px 32px;opacity:{{ sA.dim }};transition:opacity .7s ease">
+      <div data-in="drawx" data-in-d="600" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:86px;height:1.5px;background:#e3e8e4;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="670" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:166px;height:1.5px;background:#e3e8e4;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="740" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:246px;height:1.5px;background:#e3e8e4;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="810" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:326px;height:1.5px;background:#e3e8e4;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="880" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:406px;height:1.5px;background:#e3e8e4;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="950" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:486px;height:1.5px;background:#e3e8e4;transform-origin:left center"></div>
+      <div style="height:48px;margin-bottom:14px;display:flex;align-items:baseline;gap:12px"><span style="font-family:Jost,sans-serif;font-size:38px;line-height:1">Chatvinduet</span><span style="font-size:28px;line-height:1.2;color:#3d5a5d">– slik dere kjenner det fra ChatGPT</span></div>
+      <div style="display:flex;flex-direction:column">
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.l1.o }};transform:{{ sA.l1.t }};filter:{{ sA.l1.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #1a363b;display:flex;align-items:center;justify-content:center;transform:{{ sA.l1.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#1a363b" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#1a363b;text-wrap:pretty"><b style="font-weight:600">Du spør:</b> «Skriv en e-post som ber om strømbehov.»</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.l2.o }};transform:{{ sA.l2.t }};filter:{{ sA.l2.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;background:#c6e2ce;display:flex;align-items:center;justify-content:center;transform:{{ sA.l2.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#1a363b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9 H33 V27 H18 L10 34 V27 H7 Z"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#1a363b;text-wrap:pretty">Den skriver e-posten.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.l3.o }};transform:{{ sA.l3.t }};filter:{{ sA.l3.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #1a363b;display:flex;align-items:center;justify-content:center;transform:{{ sA.l3.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#1a363b" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#1a363b;text-wrap:pretty">Du sender den 25 ganger.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.l4.o }};transform:{{ sA.l4.t }};filter:{{ sA.l4.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #1a363b;display:flex;align-items:center;justify-content:center;transform:{{ sA.l4.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#1a363b" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#1a363b;text-wrap:pretty">Du følger med på hvem som har svart.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.l5.o }};transform:{{ sA.l5.t }};filter:{{ sA.l5.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #1a363b;display:flex;align-items:center;justify-content:center;transform:{{ sA.l5.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#1a363b" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#1a363b;text-wrap:pretty">Du purrer de som ikke har svart.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.l6.o }};transform:{{ sA.l6.t }};filter:{{ sA.l6.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #1a363b;display:flex;align-items:center;justify-content:center;transform:{{ sA.l6.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#1a363b" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#1a363b;text-wrap:pretty">Du samler svarene i et regneark.</span></div>
+      </div>
+    </div>
+    <div data-in="rise" data-in-d="420" style="position:absolute;left:980px;top:236px;width:840px;height:590px;background:#1a363b;border-radius:10px;padding:24px 32px;color:#f3eee6;z-index:0">
+      <div data-in="drawx" data-in-d="720" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:86px;height:1.5px;background:#2f5156;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="790" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:166px;height:1.5px;background:#2f5156;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="860" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:246px;height:1.5px;background:#2f5156;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="930" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:326px;height:1.5px;background:#2f5156;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="1000" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:406px;height:1.5px;background:#2f5156;transform-origin:left center"></div>
+      <div data-in="drawx" data-in-d="1070" data-in-dur="900" style="position:absolute;left:32px;right:32px;top:486px;height:1.5px;background:#2f5156;transform-origin:left center"></div>
+      <div style="position:absolute;left:53px;top:207px;width:3px;height:240px;background:#ff8272;border-radius:2px;z-index:-1;transform-origin:center top;transform:{{ sA.rail }};transition:transform .8s cubic-bezier(.16,1,.3,1)"></div>
+      <div style="height:48px;margin-bottom:14px;display:flex;align-items:baseline;gap:12px"><span style="font-family:Jost,sans-serif;font-size:38px;line-height:1">En agent</span><span style="font-size:28px;line-height:1.2;color:#c6e2ce">– en medhjelper i panelet</span></div>
+      <div style="display:flex;flex-direction:column">
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.r1.o }};transform:{{ sA.r1.t }};filter:{{ sA.r1.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #f3eee6;display:flex;align-items:center;justify-content:center;transform:{{ sA.r1.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#f3eee6" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#f3eee6;text-wrap:pretty"><b style="font-weight:600">Du gir et oppdrag:</b> «Hent inn strømbehovet fra alle utstillerne innen 10. oktober.»</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.r2.o }};transform:{{ sA.r2.t }};filter:{{ sA.r2.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;background:#ff8272;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transform:{{ sA.r2.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s">⇣</span><span style="font-size:28px;line-height:1.3;color:#f3eee6;text-wrap:pretty">Den sender skjemaet til alle 25.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.r3.o }};transform:{{ sA.r3.t }};filter:{{ sA.r3.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;background:#ff8272;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transform:{{ sA.r3.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s">⇣</span><span style="font-size:28px;line-height:1.3;color:#f3eee6;text-wrap:pretty">Den ser selv hvem som har svart.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.r4.o }};transform:{{ sA.r4.t }};filter:{{ sA.r4.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;background:#ff8272;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transform:{{ sA.r4.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s">⇣</span><span style="font-size:28px;line-height:1.3;color:#f3eee6;text-wrap:pretty">Den purrer etter planen du har satt.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.r5.o }};transform:{{ sA.r5.t }};filter:{{ sA.r5.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;background:#ff8272;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transform:{{ sA.r5.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s">⇣</span><span style="font-size:28px;line-height:1.3;color:#f3eee6;text-wrap:pretty">Den samler svarene i panelet.</span></div>
+        <div style="height:80px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:center;opacity:{{ sA.r6.o }};transform:{{ sA.r6.t }};filter:{{ sA.r6.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:44px;height:44px;border-radius:50%;border:2px solid #f3eee6;display:flex;align-items:center;justify-content:center;transform:{{ sA.r6.ic }};transition:transform .7s cubic-bezier(.34,1.56,.64,1) .12s"><svg viewBox="0 0 40 40" style="width:24px;height:24px" fill="none" stroke="#f3eee6" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg></span><span style="font-size:28px;line-height:1.3;color:#f3eee6;text-wrap:pretty">Du får listen over hvem som mangler, og <b style="font-weight:600">bestemmer</b> hva som skjer videre.</span></div>
+      </div>
+    </div>
+    <div style="position:absolute;left:100px;right:100px;top:866px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px">
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ sA.d1.o }};transform:{{ sA.d1.t }};filter:{{ sA.d1.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">En chat svarer på spørsmål. Du gjør resten selv.</p>
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ sA.d2.o }};transform:{{ sA.d2.t }};filter:{{ sA.d2.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">En agent får et oppdrag, gjør det i flere steg, og bruker verktøy og data underveis.</p>
+      <p style="margin:0;border-top:2px solid #ff8272;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ sA.d3.o }};transform:{{ sA.d3.t }};filter:{{ sA.d3.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">I panelet heter agentene medhjelpere. De gjør det mekaniske – du bestemmer.</p>
+    </div>
+  </section>
+
+  <section data-label="04 · Arbeidshverdagen i dag" data-screen-label="04" data-slide="3" data-speaker-notes="Først det som fungerer: dere bruker allerede KI, og bruker det godt – til tekster og nyhetsbrev, søknader og rapporter, oppsummeringer, e-post og ideer. Det skal dere fortsette med, i det verktøyet dere liker. Klikk én til fem: det som ofte tar tid. Å følge opp de samme menneskene flere ganger. Å finne ut hvem som har ansvaret. Å samle informasjon fra mange, i mange formater. Å sette sammen tall og tilbakemeldinger etterpå. Å huske hvordan man gjorde det sist. Dette er vanlige utfordringer når mange skal koordineres samtidig – i festivaler, nettverk og prosjekter. Jeg er nysgjerrig på hvilke som stemmer for dere, og hvilke som ikke gjør det. Klikk seks: KI hjelper den enkelte. Men det meste av arbeidet ligger spredt i mange verktøy. Overgang: hold gjerne på tankene – på neste slide viser jeg en måte å samle dette på, og rett etter spør jeg hvordan dere jobber i dag." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <span data-in="fade" style="position:absolute;left:100px;top:100px;font-size:26px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#3d5a5d">Det som fungerer</span>
+    <h2 data-in="rise" data-in-d="100" style="position:absolute;left:100px;top:146px;width:680px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">Dere bruker allerede KI</h2>
+    <div style="position:absolute;left:100px;top:300px;width:660px;display:flex;flex-direction:column">
+      <div data-in="rise" data-in-d="300" style="height:84px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:24px;align-items:center;border-top:1.5px solid #cfd8d3"><span style="width:40px;height:40px;border-radius:50%;background:#c6e2ce;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="#1a363b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:30px;line-height:1.25;color:#1a363b">Tekster og nyhetsbrev</span></div>
+      <div data-in="rise" data-in-d="390" style="height:84px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:24px;align-items:center;border-top:1.5px solid #cfd8d3"><span style="width:40px;height:40px;border-radius:50%;background:#c6e2ce;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="#1a363b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:30px;line-height:1.25;color:#1a363b">Søknader og rapporter</span></div>
+      <div data-in="rise" data-in-d="480" style="height:84px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:24px;align-items:center;border-top:1.5px solid #cfd8d3"><span style="width:40px;height:40px;border-radius:50%;background:#c6e2ce;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="#1a363b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:30px;line-height:1.25;color:#1a363b">Oppsummeringer</span></div>
+      <div data-in="rise" data-in-d="570" style="height:84px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:24px;align-items:center;border-top:1.5px solid #cfd8d3"><span style="width:40px;height:40px;border-radius:50%;background:#c6e2ce;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="#1a363b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:30px;line-height:1.25;color:#1a363b">E-post</span></div>
+      <div data-in="rise" data-in-d="660" style="height:84px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:24px;align-items:center;border-top:1.5px solid #cfd8d3;border-bottom:1.5px solid #cfd8d3"><span style="width:40px;height:40px;border-radius:50%;background:#c6e2ce;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="#1a363b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:30px;line-height:1.25;color:#1a363b">Ideer og konsepter</span></div>
+    </div>
+    <div data-in="drawy" data-in-d="200" data-in-dur="1100" style="position:absolute;left:820px;top:100px;width:1.5px;height:680px;background:#cfd8d3;transform-origin:center top"></div>
+    <span data-in="fade" data-in-d="250" style="position:absolute;left:880px;top:100px;font-size:26px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#c4523f">Det som ofte tar tid</span>
+    <h2 data-in="rise" data-in-d="350" style="position:absolute;left:880px;top:146px;width:940px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:56px;line-height:1.1">Men mye tid går ofte til …</h2>
+    <div style="position:absolute;left:880px;top:300px;width:940px;display:flex;flex-direction:column">
+      <div style="height:96px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-content:center;align-items:center;border-top:1.5px solid #cfd8d3;opacity:{{ s3.a.o }};transform:{{ s3.a.t }};filter:{{ s3.a.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="font-family:Jost,sans-serif;font-size:30px;line-height:1;color:#c4523f">01</span><span style="font-size:30px;line-height:1.2;color:#1a363b">Å følge opp de samme menneskene flere ganger</span><span style="font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid {{ s3.tg.b }};background:{{ s3.tg.bg }};color:#1a363b;transition:background .6s ease 0.00s,border-color .6s ease 0.00s">e-post</span><span style="grid-column:2 / 4;font-size:24px;line-height:1.25;color:#3d5a5d">Påminnelser og purringer, én og én, for hånd.</span></div>
+      <div style="height:96px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-content:center;align-items:center;border-top:1.5px solid #cfd8d3;opacity:{{ s3.b.o }};transform:{{ s3.b.t }};filter:{{ s3.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="font-family:Jost,sans-serif;font-size:30px;line-height:1;color:#c4523f">02</span><span style="font-size:30px;line-height:1.2;color:#1a363b">Å finne ut hvem som har ansvaret</span><span style="font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid {{ s3.tg.b }};background:{{ s3.tg.bg }};color:#1a363b;transition:background .6s ease 0.09s,border-color .6s ease 0.09s">arbeidsplan</span><span style="grid-column:2 / 4;font-size:24px;line-height:1.25;color:#3d5a5d">Når flere står på samme oppgave, er det lett at noe faller mellom.</span></div>
+      <div style="height:96px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-content:center;align-items:center;border-top:1.5px solid #cfd8d3;opacity:{{ s3.c.o }};transform:{{ s3.c.t }};filter:{{ s3.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="font-family:Jost,sans-serif;font-size:30px;line-height:1;color:#c4523f">03</span><span style="font-size:30px;line-height:1.2;color:#1a363b">Å samle informasjon fra mange, i mange formater</span><span style="font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid {{ s3.tg.b }};background:{{ s3.tg.bg }};color:#1a363b;transition:background .6s ease 0.18s,border-color .6s ease 0.18s">vedlegg</span><span style="grid-column:2 / 4;font-size:24px;line-height:1.25;color:#3d5a5d">Lister, skjema og vedlegg som må settes sammen før noe kan bestilles.</span></div>
+      <div style="height:96px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-content:center;align-items:center;border-top:1.5px solid #cfd8d3;opacity:{{ s3.d.o }};transform:{{ s3.d.t }};filter:{{ s3.d.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="font-family:Jost,sans-serif;font-size:30px;line-height:1;color:#c4523f">04</span><span style="font-size:30px;line-height:1.2;color:#1a363b">Å sette sammen tall og tilbakemeldinger etterpå</span><span style="font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid {{ s3.tg.b }};background:{{ s3.tg.bg }};color:#1a363b;transition:background .6s ease 0.27s,border-color .6s ease 0.27s">regneark</span><span style="grid-column:2 / 4;font-size:24px;line-height:1.25;color:#3d5a5d">Undersøkelser og tall som må samles og sammenlignes på nytt hvert år.</span></div>
+      <div style="height:96px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-content:center;align-items:center;border-top:1.5px solid #cfd8d3;border-bottom:1.5px solid #cfd8d3;opacity:{{ s3.e.o }};transform:{{ s3.e.t }};filter:{{ s3.e.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="font-family:Jost,sans-serif;font-size:30px;line-height:1;color:#c4523f">05</span><span style="font-size:30px;line-height:1.2;color:#1a363b">Å huske hvordan man gjorde det sist</span><span style="font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid {{ s3.tg.b }};background:{{ s3.tg.bg }};color:#1a363b;transition:background .6s ease 0.36s,border-color .6s ease 0.36s">hukommelse</span><span style="grid-column:2 / 4;font-size:24px;line-height:1.25;color:#3d5a5d">Erfaringen sitter ofte hos den som gjorde det – ikke i et system.</span></div>
+    </div>
+    <p style="position:absolute;left:100px;right:100px;top:812px;margin:0;padding-top:28px;border-top:2px solid #ff8272;font-family:Jost,sans-serif;font-size:44px;line-height:1.2;text-wrap:balance;opacity:{{ s3.f.o }};transform:{{ s3.f.t }};filter:{{ s3.f.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">KI hjelper den enkelte. Men det meste av arbeidet ligger spredt i mange verktøy.</p>
+  </section>
+
+  <section data-label="05 · Fra spredt til samlet" data-screen-label="05" data-slide="samlet" data-speaker-notes="Det som går igjen i det vi nettopp så, er at informasjonen ligger mange steder. Tanken med panelet er å samle den i én felles struktur – slik at kolleger, samarbeidspartnere og aktører jobber ut fra samme informasjon, og hver ser det som er relevant for dem. Klikk én: alt samles i én felles database. Klikk to: menneskene kobles på. Klikk tre: oppå legger KI-laget med medhjelperne seg. Klikk fire: alt dette kan formes etter hvordan dere jobber – ikke omvendt. Så vil jeg gjerne høre hvordan det ser ut hos dere i dag." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:60px;line-height:1.1">Fra spredt til samlet</h2>
+    <p data-in="rise" data-in-d="150" style="position:absolute;left:100px;top:150px;margin:0;font-size:32px;line-height:1.3;color:#3d5a5d">Én felles struktur for hele Matarena</p>
+    <div style="position:absolute;left:250px;top:300px;width:0;height:0;opacity:{{ sS.t1.o }};transform:{{ sS.t1.t }};transition:{{ sS.t1.tr }}"><span data-in="fade" data-in-d="300" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(-4deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">e-post</span></div>
+    <div style="position:absolute;left:470px;top:360px;width:0;height:0;opacity:{{ sS.t2.o }};transform:{{ sS.t2.t }};transition:{{ sS.t2.tr }}"><span data-in="fade" data-in-d="390" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(3deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">arbeidsplan</span></div>
+    <div style="position:absolute;left:210px;top:440px;width:0;height:0;opacity:{{ sS.t3.o }};transform:{{ sS.t3.t }};transition:{{ sS.t3.tr }}"><span data-in="fade" data-in-d="480" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(2deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">vedlegg</span></div>
+    <div style="position:absolute;left:430px;top:520px;width:0;height:0;opacity:{{ sS.t4.o }};transform:{{ sS.t4.t }};transition:{{ sS.t4.tr }}"><span data-in="fade" data-in-d="570" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(-2deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">regneark</span></div>
+    <div style="position:absolute;left:260px;top:590px;width:0;height:0;opacity:{{ sS.t5.o }};transform:{{ sS.t5.t }};transition:{{ sS.t5.tr }}"><span data-in="fade" data-in-d="660" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(-3deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">hukommelse</span></div>
+    <div style="position:absolute;left:590px;top:440px;width:0;height:0;opacity:{{ sS.t6.o }};transform:{{ sS.t6.t }};transition:{{ sS.t6.tr }}"><span data-in="fade" data-in-d="345" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(2deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">Checkin</span></div>
+    <div style="position:absolute;left:420px;top:255px;width:0;height:0;opacity:{{ sS.t7.o }};transform:{{ sS.t7.t }};transition:{{ sS.t7.tr }}"><span data-in="fade" data-in-d="435" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(-2deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">Mailchimp</span></div>
+    <div style="position:absolute;left:560px;top:610px;width:0;height:0;opacity:{{ sS.t8.o }};transform:{{ sS.t8.t }};transition:{{ sS.t8.tr }}"><span data-in="fade" data-in-d="525" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(3deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">SurveyMonkey</span></div>
+    <div style="position:absolute;left:130px;top:525px;width:0;height:0;opacity:{{ sS.t9.o }};transform:{{ sS.t9.t }};transition:{{ sS.t9.tr }}"><span data-in="fade" data-in-d="615" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(-3deg);white-space:nowrap;font-size:24px;line-height:1;padding:8px 16px;border-radius:999px;border:1.5px solid #ff8272;background:#ffe0da;color:#1a363b">lister</span></div>
+    <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none" aria-hidden="true">
+      <path d="M 480 384 L 710 384" pathLength="1" stroke-dasharray="1 1.1" style="stroke-dashoffset:{{ sS.ln }};transition:stroke-dashoffset .7s cubic-bezier(.65,0,.35,1)" fill="none" stroke="#1a363b" stroke-width="2"></path>
+      <path d="M 1210 384 L 1440 384" pathLength="1" stroke-dasharray="1 1.1" style="stroke-dashoffset:{{ sS.ln }};transition:stroke-dashoffset .7s cubic-bezier(.65,0,.35,1) .08s" fill="none" stroke="#1a363b" stroke-width="2"></path>
+      <path d="M 960 444 L 960 520" pathLength="1" stroke-dasharray="1 1.1" style="stroke-dashoffset:{{ sS.ln }};transition:stroke-dashoffset .7s cubic-bezier(.65,0,.35,1) .16s" fill="none" stroke="#1a363b" stroke-width="2"></path>
+    </svg>
+    <div style="position:absolute;left:100px;top:334px;width:380px;height:100px;background:#fff;border:1.5px solid #cfd8d3;border-radius:10px;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;opacity:{{ sS.nd.o }};transform:{{ sS.nd.t }};filter:{{ sS.nd.f }};transition:opacity .6s ease .35s,transform .8s cubic-bezier(.16,1,.3,1) .35s,filter .6s ease .35s"><span style="font-family:Jost,sans-serif;font-size:34px;line-height:1.1;color:#1a363b">Kolleger</span><span style="font-size:24px;line-height:1.25;color:#3d5a5d">staben</span></div>
+    <div style="position:absolute;left:1440px;top:334px;width:380px;height:100px;background:#fff;border:1.5px solid #cfd8d3;border-radius:10px;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;opacity:{{ sS.nd.o }};transform:{{ sS.nd.t }};filter:{{ sS.nd.f }};transition:opacity .6s ease .35s,transform .8s cubic-bezier(.16,1,.3,1) .35s,filter .6s ease .35s"><span style="font-family:Jost,sans-serif;font-size:34px;line-height:1.1;color:#1a363b">Samarbeidspartnere</span></div>
+    <div style="position:absolute;left:680px;top:520px;width:560px;height:100px;background:#fff;border:1.5px solid #cfd8d3;border-radius:10px;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;opacity:{{ sS.nd.o }};transform:{{ sS.nd.t }};filter:{{ sS.nd.f }};transition:opacity .6s ease .35s,transform .8s cubic-bezier(.16,1,.3,1) .35s,filter .6s ease .35s"><span style="font-family:Jost,sans-serif;font-size:34px;line-height:1.1;color:#1a363b">Aktører</span><span style="font-size:24px;line-height:1.25;color:#3d5a5d">utstillere, kokker, leverandører, skoler</span></div>
+    <div style="position:absolute;left:710px;top:324px;width:500px;height:120px;background:#1a363b;border-radius:10px;display:flex;align-items:center;justify-content:center;opacity:{{ sS.db.o }};transform:{{ sS.db.t }};transition:opacity .5s ease .45s,transform .9s cubic-bezier(.16,1,.3,1) .45s">
+      <span style="font-family:Jost,sans-serif;font-size:36px;line-height:1.1;color:#f3eee6">Én felles database</span>
+    </div>
+    <div style="position:absolute;left:710px;top:262px;width:500px;height:52px;background:#c6e2ce;border-radius:10px 10px 4px 4px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;opacity:{{ sS.ai.o }};transform:{{ sS.ai.t }};transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)">
+      <span style="font-size:26px;line-height:1;font-weight:500;color:#1a363b">KI-lag med medhjelpere</span>
+      <span style="display:flex;gap:14px;font-size:24px;line-height:1;color:#1a363b" aria-hidden="true"><span>⇣</span><span>▦</span><span>¶</span><span>◎</span></span>
+    </div>
+    <div style="position:absolute;left:100px;right:100px;top:690px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px">
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ sS.a.o }};transform:{{ sS.a.t }};filter:{{ sS.a.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Alle prosjekter i samme database: kontakter, oppgaver, frister, innsendinger og tall – lagt inn én gang.</p>
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ sS.b.o }};transform:{{ sS.b.t }};filter:{{ sS.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Kolleger, samarbeidspartnere og aktører jobber ut fra samme informasjon – og hver ser det som er relevant for dem.</p>
+      <p style="margin:0;border-top:2px solid #ff8272;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ sS.c.o }};transform:{{ sS.c.t }};filter:{{ sS.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Oppå ligger KI-laget med medhjelperne, formet etter Matarenas prosjekter og arbeidshverdag.</p>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:#e6e0d6;padding:0 100px;display:flex;align-items:center;gap:28px;opacity:{{ sS.p.o }};transform:{{ sS.p.up }};transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)">
+      <span style="flex:none;font-family:Jost,sans-serif;font-size:30px;line-height:1.2">Skreddersydd:</span>
+      <p style="margin:0;font-size:30px;line-height:1.35;color:#1a363b;text-wrap:balance">strukturen og medhjelperne kan formes etter hvordan dere jobber – ikke omvendt.</p>
+    </div>
+  </section>
+
+  <section data-label="06 · Spørsmål 1" data-screen-label="06" data-slide="4" data-speaker-notes="Nå vil jeg høre fra dere. Jeg stiller hovedspørsmålet og lar det stå en stund før jeg klikker videre. Klikk én til fire: underspørsmålene, ett om gangen – vi trenger ikke svare på alle, og rekkefølgen er fri. Jeg noterer underveis. Det finnes ingen riktige svar; jeg vil forstå hvordan arbeidet faktisk gjøres, også det som er rotete eller tar for lang tid.
+
+Oppfølging hvis svarene blir korte:
+1 · Hva bruker dere KI til? – Kan du gi et eksempel fra forrige uke? · Hva har du sluttet å bruke det til, og hvorfor?
+2 · Hvilke oppgaver tar mest tid? – Kan du gi et eksempel fra forrige festival? · Omtrent hvor lang tid tok det?
+3 · Hvilke arbeidsflyter fungerer godt? – Hva er det som gjør at den fungerer? · Hvem ville merket det først om den ble endret?
+4 · Hvor leter dere etter informasjon? – Når lette du sist etter noe du ikke fant? · Hva ligger bare i hodet til én person?
+
+Notater fra møtet:
+
+
+
+" style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#f3eee6">
+    <svg viewBox="0 0 900 700" style="position:absolute;right:-160px;bottom:-220px;width:900px;height:700px;overflow:visible" aria-hidden="true"><path data-in="draw" data-in-d="300" pathLength="1" stroke-dasharray="1 1.1" d="M 60 640 C 120 260, 420 60, 860 120" fill="none" stroke="#c6e2ce" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"></path><path data-in="draw" data-in-d="650" pathLength="1" stroke-dasharray="1 1.1" d="M 200 700 C 260 380, 520 220, 900 260" fill="none" stroke="#c6e2ce" stroke-opacity=".08" stroke-width="10" stroke-linecap="round"></path></svg>
+    <span data-in="fade" data-in-d="100" style="position:absolute;left:140px;top:110px;transform:{{ s4.lb }};transition:transform 1.1s cubic-bezier(.16,1,.3,1);font-size:28px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#ff8272">Spørsmål 1 av 2</span>
+    <h2 style="position:absolute;left:140px;top:170px;width:1500px;transform-origin:left top;transform:{{ s4.hd }};transition:transform 1.1s cubic-bezier(.16,1,.3,1);margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:84px;line-height:1.1;color:#f3eee6;text-wrap:balance"><span data-in="rise" data-in-d="200" style="display:inline-block">Hvordan</span> <span data-in="rise" data-in-d="255" style="display:inline-block">jobber</span> <span data-in="rise" data-in-d="310" style="display:inline-block">dere</span> <span data-in="rise" data-in-d="365" style="display:inline-block">i</span> <span data-in="rise" data-in-d="420" style="display:inline-block">dag</span> <span data-in="rise" data-in-d="475" style="display:inline-block">–</span> <span data-in="rise" data-in-d="530" style="display:inline-block">og</span> <span data-in="rise" data-in-d="585" style="display:inline-block">hvor</span> <span data-in="rise" data-in-d="640" style="display:inline-block">går</span> <span data-in="rise" data-in-d="695" style="display:inline-block">tiden?</span></h2>
+    <div style="position:absolute;left:140px;top:470px;width:1300px;display:flex;flex-direction:column;gap:34px">
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s4.a.o }};transform:{{ s4.a.t }};filter:{{ s4.a.f }};transition:opacity .7s ease 0.45s,transform .9s cubic-bezier(.16,1,.3,1) 0.45s,filter .7s ease 0.45s"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hva bruker dere KI til, og hva har fungert best?</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s4.b.o }};transform:{{ s4.b.t }};filter:{{ s4.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hvilke oppgaver tar mest tid, eller gjøres om igjen hvert år?</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s4.c.o }};transform:{{ s4.c.t }};filter:{{ s4.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hvilke arbeidsflyter fungerer godt og bør beholdes som de er?</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s4.d.o }};transform:{{ s4.d.t }};filter:{{ s4.d.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hvor leter dere etter informasjon?</span></div>
+    </div>
+    <img data-in="fade" data-in-d="1100" src="assets/matarena-logo-hvit.png" alt="Matarena" style="position:absolute;left:140px;bottom:80px;width:200px;height:auto">
+  </section>
+
+  <section data-label="07 · Slik er det bygget opp" data-screen-label="07" data-slide="5" data-speaker-notes="Her ser vi hvordan det er bygget opp, lag for lag. Jeg bygger det nedenfra. Klikk én: grunnmuren. Kontakter, oppgaver og frister, innhenting og påminnelser, nøkkeltall år for år, og dokumenter og notater til neste år. Det som i dag ligger i regneark, e-post og hukommelse, samlet ett sted. Klikk to: rommene, ett per prosjekt. Bergen Matfestival har sitt rom, Sjømatspire sitt. Samme verktøy i alle, så man lærer det én gang, og hvert rom viser bare det som gjelder prosjektet. Klikk tre: koblingene. Panelet leser fra e-post, regneark, Checkin, PowerOffice, Mailchimp og SurveyMonkey. Det skriver aldri i dem – endringer gjøres der de gjøres i dag. Klikk fire: setningen nederst. Taket står tomt foreløpig; det fyller jeg på neste slide. Spørsmål til rommet: er det et prosjekt eller et verktøy som mangler her?" style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:60px;line-height:1.1">Slik er det bygget opp</h2>
+    <div style="position:absolute;left:100px;top:316px;width:440px;display:flex;flex-direction:column;gap:12px;opacity:{{ s5.b.o }};transform:{{ s5.b.t }};filter:{{ s5.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">
+      <span style="width:40px;height:4px;background:#ff8272;border-radius:2px"></span>
+      <span style="font-family:Jost,sans-serif;font-size:36px;line-height:1.1">Rom</span>
+      <p style="margin:0;font-size:28px;line-height:1.3;color:#2b3f42;text-wrap:pretty">Ett rom per prosjekt. Samme verktøy i alle – man lærer det én gang.</p>
+    </div>
+    <div style="position:absolute;left:100px;top:552px;width:440px;display:flex;flex-direction:column;gap:12px;opacity:{{ s5.a.o }};transform:{{ s5.a.t }};filter:{{ s5.a.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">
+      <span style="width:40px;height:4px;background:#ff8272;border-radius:2px"></span>
+      <span style="font-family:Jost,sans-serif;font-size:36px;line-height:1.1">Grunnmur</span>
+      <p style="margin:0;font-size:28px;line-height:1.3;color:#2b3f42;text-wrap:pretty">Det som i dag ligger spredt – samlet ett sted.</p>
+    </div>
+    <div style="position:absolute;left:100px;top:756px;width:440px;display:flex;flex-direction:column;gap:12px;opacity:{{ s5.c.o }};transform:{{ s5.c.t }};filter:{{ s5.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">
+      <span style="width:40px;height:4px;background:#ff8272;border-radius:2px"></span>
+      <span style="font-family:Jost,sans-serif;font-size:36px;line-height:1.1">Koblinger</span>
+      <p style="margin:0;font-size:28px;line-height:1.3;color:#2b3f42;text-wrap:pretty">Leser fra verktøyene dere bruker – skriver aldri i dem.</p>
+    </div>
+    <svg viewBox="590 160 1240 150" style="position:absolute;left:590px;top:160px;width:1240px;height:150px;overflow:visible;pointer-events:none;opacity:{{ s5.d.o }};clip-path:{{ s5.d.cp }};transition:opacity .4s ease,clip-path 1.3s cubic-bezier(.65,0,.35,1)" aria-hidden="true"><path d="M 600 300 L 1210 172 L 1820 300" fill="none" stroke="#1a363b" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="position:absolute;left:600px;width:1220px;top:244px;text-align:center;font-family:Jost,sans-serif;font-size:30px;line-height:1;color:#3d5a5d;opacity:{{ s5.d.o }};transform:{{ s5.d.t }};filter:{{ s5.d.f }};transition:opacity .7s ease .6s,transform .9s cubic-bezier(.16,1,.3,1) .6s,filter .7s ease .6s">Hjelp på toppen</span>
+    <div style="position:absolute;left:600px;top:316px;width:1220px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.36s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.36s,filter .5s ease 0.36s">Sjømatspire</div>
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.44s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.44s,filter .5s ease 0.44s">Smak av kysten</div>
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.52s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.52s,filter .5s ease 0.52s">Smak fra Vest</div>
+    </div>
+    <div style="position:absolute;left:600px;top:432px;width:1220px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.00s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.00s,filter .5s ease 0.00s">Bergen Matfestival</div>
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.08s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.08s,filter .5s ease 0.08s">Norsk Siderfestival</div>
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.16s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.16s,filter .5s ease 0.16s">Bergen Sjømatfestival</div>
+      <div style="height:104px;background:#fff;border:2px solid #1a363b;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-end;font-family:Jost,sans-serif;font-size:28px;line-height:1.1;opacity:{{ s5.r.o }};transform:{{ s5.r.t }};filter:{{ s5.r.f }};transition:opacity .5s ease 0.24s,transform .9s cubic-bezier(.34,1.3,.64,1) 0.24s,filter .5s ease 0.24s">Oslo Sjømatfestival</div>
+    </div>
+    <div style="position:absolute;left:600px;top:552px;width:1220px;height:176px;background:#1a363b;border-radius:8px;padding:24px 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;opacity:{{ s5.a.o }};transform:{{ s5.a.gt }};transition:opacity .6s ease,transform 1s cubic-bezier(.16,1,.3,1)">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:{{ s5.it.o }};transform:{{ s5.it.t }};filter:{{ s5.it.f }};transition:opacity .6s ease 0.25s,transform .9s cubic-bezier(.16,1,.3,1) 0.25s,filter .6s ease 0.25s"><svg viewBox="0 0 40 40" style="width:44px;height:44px;flex:none" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg><span style="font-size:28px;line-height:1.2;color:#f3eee6;text-wrap:balance">kontakter</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:{{ s5.it.o }};transform:{{ s5.it.t }};filter:{{ s5.it.f }};transition:opacity .6s ease 0.33s,transform .9s cubic-bezier(.16,1,.3,1) 0.33s,filter .6s ease 0.33s"><svg viewBox="0 0 40 40" style="width:44px;height:44px;flex:none" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="5"></rect><path d="M12 20 L18 26 L29 13"></path></svg><span style="font-size:28px;line-height:1.2;color:#f3eee6;text-wrap:balance">oppgaver og frister</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:{{ s5.it.o }};transform:{{ s5.it.t }};filter:{{ s5.it.f }};transition:opacity .6s ease 0.41s,transform .9s cubic-bezier(.16,1,.3,1) 0.41s,filter .6s ease 0.41s"><svg viewBox="0 0 40 40" style="width:44px;height:44px;flex:none" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="30" height="21" rx="3"></rect><path d="M6 12 L20 23 L34 12"></path></svg><span style="font-size:28px;line-height:1.2;color:#f3eee6;text-wrap:balance">innhenting og påminnelser</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:{{ s5.it.o }};transform:{{ s5.it.t }};filter:{{ s5.it.f }};transition:opacity .6s ease 0.49s,transform .9s cubic-bezier(.16,1,.3,1) 0.49s,filter .6s ease 0.49s"><svg viewBox="0 0 40 40" style="width:44px;height:44px;flex:none" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 34 V22 M20 34 V10 M31 34 V17"></path></svg><span style="font-size:28px;line-height:1.2;color:#f3eee6;text-wrap:balance">nøkkeltall år for år</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:{{ s5.it.o }};transform:{{ s5.it.t }};filter:{{ s5.it.f }};transition:opacity .6s ease 0.57s,transform .9s cubic-bezier(.16,1,.3,1) 0.57s,filter .6s ease 0.57s"><svg viewBox="0 0 40 40" style="width:44px;height:44px;flex:none" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 H24 L31 12 V35 H10 Z"></path><path d="M15 19 H26 M15 25 H26 M15 31 H21"></path></svg><span style="font-size:28px;line-height:1.2;color:#f3eee6;text-wrap:balance">dokumenter og notater</span></div>
+    </div>
+    <div data-in="drawx" data-in-d="200" data-in-dur="1300" style="position:absolute;left:560px;top:736px;width:1300px;height:3px;background:#1a363b;border-radius:2px;transform-origin:center"></div>
+    <svg viewBox="600 728 1220 64" style="position:absolute;left:600px;top:728px;width:1220px;height:64px;pointer-events:none;opacity:{{ s5.c.o }};clip-path:{{ s5.c.cp }};transition:opacity .3s ease,clip-path .8s cubic-bezier(.65,0,.35,1) .35s" aria-hidden="true">
+      <path d="M 701.7 790 L 701.7 734" fill="none" stroke="#ff8272" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="701.7" cy="734" r="4.5" fill="#ff8272"></circle>
+      <path d="M 905.0 790 L 905.0 734" fill="none" stroke="#ff8272" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="905.0" cy="734" r="4.5" fill="#ff8272"></circle>
+      <path d="M 1108.3 790 L 1108.3 734" fill="none" stroke="#ff8272" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="1108.3" cy="734" r="4.5" fill="#ff8272"></circle>
+      <path d="M 1311.7 790 L 1311.7 734" fill="none" stroke="#ff8272" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="1311.7" cy="734" r="4.5" fill="#ff8272"></circle>
+      <path d="M 1515.0 790 L 1515.0 734" fill="none" stroke="#ff8272" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="1515.0" cy="734" r="4.5" fill="#ff8272"></circle>
+      <path d="M 1718.3 790 L 1718.3 734" fill="none" stroke="#ff8272" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="1718.3" cy="734" r="4.5" fill="#ff8272"></circle>
+    </svg>
+    <div style="position:absolute;left:600px;top:790px;width:1220px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-items:center">
+      <span style="background:#fff;border:1.5px solid #cfd8d3;border-radius:999px;padding:8px 16px;font-size:24px;line-height:1.2;white-space:nowrap;opacity:{{ s5.c.o }};transform:{{ s5.c.pp }};transition:opacity .4s ease 0.00s,transform .7s cubic-bezier(.34,1.56,.64,1) 0.00s">e-post</span>
+      <span style="background:#fff;border:1.5px solid #cfd8d3;border-radius:999px;padding:8px 16px;font-size:24px;line-height:1.2;white-space:nowrap;opacity:{{ s5.c.o }};transform:{{ s5.c.pp }};transition:opacity .4s ease 0.06s,transform .7s cubic-bezier(.34,1.56,.64,1) 0.06s">regneark</span>
+      <span style="background:#fff;border:1.5px solid #cfd8d3;border-radius:999px;padding:8px 16px;font-size:24px;line-height:1.2;white-space:nowrap;opacity:{{ s5.c.o }};transform:{{ s5.c.pp }};transition:opacity .4s ease 0.12s,transform .7s cubic-bezier(.34,1.56,.64,1) 0.12s">Checkin</span>
+      <span style="background:#fff;border:1.5px solid #cfd8d3;border-radius:999px;padding:8px 16px;font-size:24px;line-height:1.2;white-space:nowrap;opacity:{{ s5.c.o }};transform:{{ s5.c.pp }};transition:opacity .4s ease 0.18s,transform .7s cubic-bezier(.34,1.56,.64,1) 0.18s">PowerOffice</span>
+      <span style="background:#fff;border:1.5px solid #cfd8d3;border-radius:999px;padding:8px 16px;font-size:24px;line-height:1.2;white-space:nowrap;opacity:{{ s5.c.o }};transform:{{ s5.c.pp }};transition:opacity .4s ease 0.24s,transform .7s cubic-bezier(.34,1.56,.64,1) 0.24s">Mailchimp</span>
+      <span style="background:#fff;border:1.5px solid #cfd8d3;border-radius:999px;padding:8px 16px;font-size:24px;line-height:1.2;white-space:nowrap;opacity:{{ s5.c.o }};transform:{{ s5.c.pp }};transition:opacity .4s ease 0.30s,transform .7s cubic-bezier(.34,1.56,.64,1) 0.30s">SurveyMonkey</span>
+    </div>
+    <p style="position:absolute;left:100px;top:930px;margin:0;font-family:Jost,sans-serif;font-size:44px;line-height:1.2;opacity:{{ s5.d.o }};transform:{{ s5.d.t }};filter:{{ s5.d.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Struktur i bunnen. Prosjektene i midten. Hjelp på toppen.</p>
+  </section>
+
+  <section data-label="08 · Fire medhjelpere" data-screen-label="08" data-slide="6" data-speaker-notes="Taket på huset: fire medhjelpere. Det er KI, men hver har én avgrenset jobb. Klikk én: Innhenteren sender skjema, purrer etter regler man setter selv, og holder oversikt over hvem som ikke har svart. Klikk to: Sammenstilleren lager lister – bestillinger per leverandør, strøm per stand, utstyr per telt. Klikk tre: Referenten gjør møtenotater om til referat og forslag til oppgaver. Klikk fire: Evaluereren sorterer tilbakemeldinger og sammenligner med i fjor. Klikk fem: det viktigste. De foreslår, dere bestemmer, og ingenting sendes uten at et menneske trykker. Alt kan angres. Klikk seks: hva panelet ikke er. Det erstatter ikke e-posten, Checkin, PowerOffice eller KI-verktøyet dere skriver med – det kan dere bruke som før, det dere liker best. Og alt dere ser, er en prototype med fiktive data." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:60px;line-height:1.1">Fire medhjelpere</h2>
+    <svg data-in="clipb" data-in-d="150" data-in-dur="1300" viewBox="150 166 1620 264" style="position:absolute;left:150px;top:166px;width:1620px;height:264px;pointer-events:none" aria-hidden="true"><path d="M 160 420 L 960 176 L 1760 420 Z" fill="#1a363b" stroke="#1a363b" stroke-width="6" stroke-linejoin="round"></path></svg>
+    <span data-in="rise" data-in-d="700" style="position:absolute;left:0;right:0;top:252px;text-align:center;font-family:Jost,sans-serif;font-size:36px;line-height:1;color:#f3eee6">Hjelp på toppen</span>
+    <span data-in="fade" data-in-d="850" style="position:absolute;left:788px;top:334px;width:56px;height:56px;border-radius:50%;border:2px dashed rgba(243,238,230,.35)"></span>
+    <span data-in="fade" data-in-d="930" style="position:absolute;left:884px;top:334px;width:56px;height:56px;border-radius:50%;border:2px dashed rgba(243,238,230,.35)"></span>
+    <span data-in="fade" data-in-d="1010" style="position:absolute;left:980px;top:334px;width:56px;height:56px;border-radius:50%;border:2px dashed rgba(243,238,230,.35)"></span>
+    <span data-in="fade" data-in-d="1090" style="position:absolute;left:1076px;top:334px;width:56px;height:56px;border-radius:50%;border:2px dashed rgba(243,238,230,.35)"></span>
+    <div style="position:absolute;left:200px;right:200px;top:464px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;z-index:2;width:76px;height:76px;transform:{{ s6.hx.a }};transition:transform 1s cubic-bezier(.65,0,.35,1)">
+          <div style="width:76px;height:76px;transform:{{ s6.hy.a }};transition:transform 1s cubic-bezier(.45,-0.6,.4,1)">
+            <span data-in="pop" data-in-d="950" style="width:76px;height:76px;border-radius:{{ s6.hr.a }};background:{{ s6.hb.a }};color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;transition:background .5s ease .45s,border-radius .5s ease .35s">⇣</span>
+          </div>
+        </div>
+        <span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1;opacity:{{ s6.a.o }};transform:{{ s6.a.t }};filter:{{ s6.a.f }};transition:opacity .7s ease 0.6s,transform .9s cubic-bezier(.16,1,.3,1) 0.6s,filter .7s ease 0.6s">Innhenteren</span>
+        <p style="margin:0;font-size:28px;line-height:1.35;color:#2b3f42;text-wrap:pretty;opacity:{{ s6.a.o }};transform:{{ s6.a.t }};filter:{{ s6.a.f }};transition:opacity .7s ease 0.72s,transform .9s cubic-bezier(.16,1,.3,1) 0.72s,filter .7s ease 0.72s">Sender skjema, purrer og holder oversikt over hvem som ikke har svart.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;z-index:2;width:76px;height:76px;transform:{{ s6.hx.b }};transition:transform 1s cubic-bezier(.65,0,.35,1)">
+          <div style="width:76px;height:76px;transform:{{ s6.hy.b }};transition:transform 1s cubic-bezier(.45,-0.6,.4,1)">
+            <span data-in="pop" data-in-d="1060" style="width:76px;height:76px;border-radius:{{ s6.hr.b }};background:{{ s6.hb.b }};color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;transition:background .5s ease .45s,border-radius .5s ease .35s">▦</span>
+          </div>
+        </div>
+        <span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1;opacity:{{ s6.b.o }};transform:{{ s6.b.t }};filter:{{ s6.b.f }};transition:opacity .7s ease 0.6s,transform .9s cubic-bezier(.16,1,.3,1) 0.6s,filter .7s ease 0.6s">Sammenstilleren</span>
+        <p style="margin:0;font-size:28px;line-height:1.35;color:#2b3f42;text-wrap:pretty;opacity:{{ s6.b.o }};transform:{{ s6.b.t }};filter:{{ s6.b.f }};transition:opacity .7s ease 0.72s,transform .9s cubic-bezier(.16,1,.3,1) 0.72s,filter .7s ease 0.72s">Lager lister: bestillinger per leverandør, strøm per stand, utstyr per telt.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;z-index:2;width:76px;height:76px;transform:{{ s6.hx.c }};transition:transform 1s cubic-bezier(.65,0,.35,1)">
+          <div style="width:76px;height:76px;transform:{{ s6.hy.c }};transition:transform 1s cubic-bezier(.45,-0.6,.4,1)">
+            <span data-in="pop" data-in-d="1170" style="width:76px;height:76px;border-radius:{{ s6.hr.c }};background:{{ s6.hb.c }};color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;transition:background .5s ease .45s,border-radius .5s ease .35s">¶</span>
+          </div>
+        </div>
+        <span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1;opacity:{{ s6.c.o }};transform:{{ s6.c.t }};filter:{{ s6.c.f }};transition:opacity .7s ease 0.6s,transform .9s cubic-bezier(.16,1,.3,1) 0.6s,filter .7s ease 0.6s">Referenten</span>
+        <p style="margin:0;font-size:28px;line-height:1.35;color:#2b3f42;text-wrap:pretty;opacity:{{ s6.c.o }};transform:{{ s6.c.t }};filter:{{ s6.c.f }};transition:opacity .7s ease 0.72s,transform .9s cubic-bezier(.16,1,.3,1) 0.72s,filter .7s ease 0.72s">Gjør møtenotater om til referat og forslag til oppgaver.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;z-index:2;width:76px;height:76px;transform:{{ s6.hx.d }};transition:transform 1s cubic-bezier(.65,0,.35,1)">
+          <div style="width:76px;height:76px;transform:{{ s6.hy.d }};transition:transform 1s cubic-bezier(.45,-0.6,.4,1)">
+            <span data-in="pop" data-in-d="1280" style="width:76px;height:76px;border-radius:{{ s6.hr.d }};background:{{ s6.hb.d }};color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;transition:background .5s ease .45s,border-radius .5s ease .35s">◎</span>
+          </div>
+        </div>
+        <span style="font-family:Jost,sans-serif;font-size:40px;line-height:1.1;opacity:{{ s6.d.o }};transform:{{ s6.d.t }};filter:{{ s6.d.f }};transition:opacity .7s ease 0.6s,transform .9s cubic-bezier(.16,1,.3,1) 0.6s,filter .7s ease 0.6s">Evaluereren</span>
+        <p style="margin:0;font-size:28px;line-height:1.35;color:#2b3f42;text-wrap:pretty;opacity:{{ s6.d.o }};transform:{{ s6.d.t }};filter:{{ s6.d.f }};transition:opacity .7s ease 0.72s,transform .9s cubic-bezier(.16,1,.3,1) 0.72s,filter .7s ease 0.72s">Sorterer tilbakemeldinger og sammenligner med i fjor.</p>
+      </div>
+    </div>
+    <p style="position:absolute;left:200px;right:200px;top:810px;margin:0;font-family:Jost,sans-serif;font-size:42px;line-height:1.2;text-wrap:balance;opacity:{{ s6.e.o }};transform:{{ s6.e.t }};filter:{{ s6.e.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">De foreslår. Dere bestemmer. Ingenting sendes uten at et menneske trykker.</p>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:#e6e0d6;padding:0 200px;display:flex;align-items:center;opacity:{{ s6.f.o }};transform:{{ s6.f.up }};transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)">
+      <p style="margin:0;font-size:28px;line-height:1.35;color:#2b3f42;text-wrap:balance">Panelet erstatter ikke e-posten, Checkin, PowerOffice eller KI-verktøyet dere skriver med – og det dere ser er en prototype.</p>
+    </div>
+  </section>
+
+  <section data-label="09 · Slik ser det ut i en arbeidshverdag" data-screen-label="09" data-slide="7" data-speaker-notes="Fem eksempler fra prototypen, med fiktive utstillere og kokker. Rutenettet viser bredden; jeg forstørrer ett om gangen. Klikk én: mandag morgen. Hver person ser sine egne oppgaver først, og det medhjelperne mener trenger dem i dag. Klikk to: en ny invitasjon. Innhenteren sender til 25 utstillere og purrer etter en plan den ansvarlige setter selv – ingenting går før hun trykker Send. Klikk tre: utstillere og behov. Utstillerne melder seg på i Checkin; panelet samler strøm, vann og utstyr og lager listen til leverandøren. Klikk fire: kokkenes regneark. Sammenstilleren leser dem inn og kobler kokkens ord til en felles råvareliste, og alt kan endres underveis. Klikk fem: på festivaldagen viser mobilen hva som er levert og hva som mangler; etterpå sammenlignes tallene med i fjor. Klikk seks: tilbake til oversikten. Spørsmål: hvilket av disse ligner mest på en vanlig uke hos dere?" style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:56px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:60px;line-height:1.1">Slik ser det ut i en arbeidshverdag</h2>
+    <div data-in="rise" data-in-d="150" style="position:absolute;left:100px;top:160px;width:840px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:relative;height:320px;border-radius:8px;overflow:hidden;border:1.5px solid #cfd8d3;background:#fff;box-shadow:0 24px 40px -30px rgba(26,54,59,.45)">
+        <img src="assets/deck/idag-mitt2.png" alt="I dag med Mitt" style="width:100%;height:100%;object-fit:cover;object-position:center 64%;display:block">
+        <span style="position:absolute;left:14px;top:14px;background:#f3eee6;border:2px solid #ff8272;border-radius:999px;padding:2px 16px;font-size:28px;line-height:1.3;font-weight:500">Prototype</span>
+      </div>
+      <p style="margin:0;font-size:28px;line-height:1.35;text-wrap:pretty">Mandag morgen: hver person ser sine egne oppgaver først, og det som trenger dem nå.</p>
+    </div>
+    <div data-in="rise" data-in-d="250" style="position:absolute;left:980px;top:160px;width:840px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:relative;height:320px;border-radius:8px;overflow:hidden;border:1.5px solid #cfd8d3;background:#fff;box-shadow:0 24px 40px -30px rgba(26,54,59,.45)">
+        <img src="assets/deck/ny-oppgave-forlop2.png" alt="Ny invitasjon med Innhenteren og forløpet" style="width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block">
+        <span style="position:absolute;left:14px;top:14px;background:#f3eee6;border:2px solid #ff8272;border-radius:999px;padding:2px 16px;font-size:28px;line-height:1.3;font-weight:500">Prototype</span>
+      </div>
+      <p style="margin:0;font-size:28px;line-height:1.35;text-wrap:pretty">En oppgave med medhjelper: skjema og påminnelser til 25 utstillere etter en plan man setter selv.</p>
+    </div>
+    <div data-in="rise" data-in-d="350" style="position:absolute;left:100px;top:612px;width:546px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:relative;height:250px;border-radius:8px;overflow:hidden;border:1.5px solid #cfd8d3;background:#fff;box-shadow:0 24px 40px -30px rgba(26,54,59,.45)">
+        <img src="assets/deck/utstillere-flyt.png" alt="Utstillere og behov med flytlinjen" style="width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block">
+        <span style="position:absolute;left:14px;top:14px;background:#f3eee6;border:2px solid #ff8272;border-radius:999px;padding:2px 16px;font-size:28px;line-height:1.3;font-weight:500">Prototype</span>
+      </div>
+      <p style="margin:0;font-size:28px;line-height:1.35;text-wrap:pretty">Utstillerne melder seg på i Checkin – strøm, vann og utstyr samles i panelet, og listen til leverandøren lages med ett klikk.</p>
+    </div>
+    <div data-in="rise" data-in-d="450" style="position:absolute;left:687px;top:612px;width:546px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:relative;height:250px;border-radius:8px;overflow:hidden;border:1.5px solid #cfd8d3;background:#fff;box-shadow:0 24px 40px -30px rgba(26,54,59,.45)">
+        <img src="assets/deck/import-navn2.png" alt="Guidet import av råvarer" style="width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block">
+        <span style="position:absolute;left:14px;top:14px;background:#f3eee6;border:2px solid #ff8272;border-radius:999px;padding:2px 16px;font-size:28px;line-height:1.3;font-weight:500">Prototype</span>
+      </div>
+      <p style="margin:0;font-size:28px;line-height:1.35;text-wrap:pretty">Kokkenes regneark leses inn, råvarer slås sammen, og bestillingen er klar – alt kan endres underveis.</p>
+    </div>
+    <div data-in="rise" data-in-d="550" style="position:absolute;left:1274px;top:612px;width:546px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:relative;height:250px;border-radius:8px;overflow:hidden;border:1.5px solid #cfd8d3;background:#e9e3da;box-shadow:0 24px 40px -30px rgba(26,54,59,.45);display:flex;gap:10px;padding:10px 0 0 10px">
+        <img src="assets/deck/mobil-mottak.png" alt="Mottak på mobil" style="height:100%;width:auto;flex:none;display:block">
+        <img src="assets/deck/evaluering-aar.png" alt="Evaluering år for år" style="flex:1;min-width:0;height:100%;object-fit:cover;object-position:left 40%;display:block;border-radius:6px 0 0 0">
+        <span style="position:absolute;left:14px;top:14px;background:#f3eee6;border:2px solid #ff8272;border-radius:999px;padding:2px 16px;font-size:28px;line-height:1.3;font-weight:500">Prototype</span>
+      </div>
+      <p style="margin:0;font-size:28px;line-height:1.35;text-wrap:pretty">På festivaldagen: hva skjer nå og hvem man ringer. Etterpå: tilbakemeldinger og tall sammenlignet med i fjor.</p>
+    </div>
+    <div style="position:absolute;inset:0;background:#f3eee6;pointer-events:none;opacity:{{ s7.bd }};transition:opacity .5s ease"></div>
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <img src="assets/deck/idag-mitt2.png" alt="I dag med Mitt, forstørret" style="position:absolute;left:100px;top:110px;width:1280px;height:860px;object-fit:cover;object-position:center 64%;border-radius:10px;border:1.5px solid #cfd8d3;box-shadow:0 40px 80px -40px rgba(26,54,59,.5);transform-origin:0 0;opacity:{{ s7.e1.o }};transform:{{ s7.e1.t }};clip-path:{{ s7.e1.cp }};transition:{{ s7.e1.tr }}">
+      <div style="position:absolute;left:1440px;top:110px;width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:28px;opacity:{{ s7.e1.co }};transform:{{ s7.e1.ct }};filter:{{ s7.e1.cf }};transition:{{ s7.e1.ctr }}"><span style="border:2px solid #ff8272;border-radius:999px;padding:4px 18px;font-size:28px;font-weight:500">Prototype</span><p style="margin:0;font-family:Jost,sans-serif;font-size:44px;line-height:1.2;text-wrap:pretty">Mandag morgen: hver person ser sine egne oppgaver først, og det som trenger dem nå.</p></div>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <img src="assets/deck/ny-oppgave-forlop2.png" alt="Ny invitasjon, forstørret" style="position:absolute;left:100px;top:110px;width:1280px;height:860px;object-fit:cover;object-position:center 58%;border-radius:10px;border:1.5px solid #cfd8d3;box-shadow:0 40px 80px -40px rgba(26,54,59,.5);transform-origin:0 0;opacity:{{ s7.e2.o }};transform:{{ s7.e2.t }};clip-path:{{ s7.e2.cp }};transition:{{ s7.e2.tr }}">
+      <div style="position:absolute;left:1440px;top:110px;width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:28px;opacity:{{ s7.e2.co }};transform:{{ s7.e2.ct }};filter:{{ s7.e2.cf }};transition:{{ s7.e2.ctr }}"><span style="border:2px solid #ff8272;border-radius:999px;padding:4px 18px;font-size:28px;font-weight:500">Prototype</span><p style="margin:0;font-family:Jost,sans-serif;font-size:44px;line-height:1.2;text-wrap:pretty">En oppgave med medhjelper: skjema og påminnelser til 25 utstillere etter en plan man setter selv.</p></div>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <img src="assets/deck/utstillere-flyt.png" alt="Utstillere og behov, forstørret" style="position:absolute;left:100px;top:110px;width:1280px;height:860px;object-fit:cover;object-position:center 50%;border-radius:10px;border:1.5px solid #cfd8d3;box-shadow:0 40px 80px -40px rgba(26,54,59,.5);transform-origin:0 0;opacity:{{ s7.e3.o }};transform:{{ s7.e3.t }};clip-path:{{ s7.e3.cp }};transition:{{ s7.e3.tr }}">
+      <div style="position:absolute;left:1440px;top:110px;width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:28px;opacity:{{ s7.e3.co }};transform:{{ s7.e3.ct }};filter:{{ s7.e3.cf }};transition:{{ s7.e3.ctr }}"><span style="border:2px solid #ff8272;border-radius:999px;padding:4px 18px;font-size:28px;font-weight:500">Prototype</span><p style="margin:0;font-family:Jost,sans-serif;font-size:44px;line-height:1.2;text-wrap:pretty">Utstillerne melder seg på i Checkin – strøm, vann og utstyr samles i panelet, og listen til leverandøren lages med ett klikk.</p></div>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <img src="assets/deck/import-navn2.png" alt="Guidet import, forstørret" style="position:absolute;left:100px;top:110px;width:1280px;height:860px;object-fit:cover;object-position:center 62%;border-radius:10px;border:1.5px solid #cfd8d3;box-shadow:0 40px 80px -40px rgba(26,54,59,.5);transform-origin:0 0;opacity:{{ s7.e4.o }};transform:{{ s7.e4.t }};clip-path:{{ s7.e4.cp }};transition:{{ s7.e4.tr }}">
+      <div style="position:absolute;left:1440px;top:110px;width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:28px;opacity:{{ s7.e4.co }};transform:{{ s7.e4.ct }};filter:{{ s7.e4.cf }};transition:{{ s7.e4.ctr }}"><span style="border:2px solid #ff8272;border-radius:999px;padding:4px 18px;font-size:28px;font-weight:500">Prototype</span><p style="margin:0;font-family:Jost,sans-serif;font-size:44px;line-height:1.2;text-wrap:pretty">Kokkenes regneark leses inn, råvarer slås sammen, og bestillingen er klar – alt kan endres underveis.</p></div>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <img src="assets/deck/mobil-mottak.png" alt="Mottak på mobil, forstørret" style="position:absolute;left:100px;top:80px;height:900px;width:auto;transform-origin:0 0;opacity:{{ s7.e5.o }};transform:{{ s7.e5.mt }};transition:{{ s7.e5.tr }}">
+      <img src="assets/deck/evaluering-aar.png" alt="Evaluering år for år, forstørret" style="position:absolute;left:680px;top:80px;width:1140px;height:766px;object-fit:cover;object-position:left 40%;border-radius:10px;border:1.5px solid #cfd8d3;box-shadow:0 40px 80px -40px rgba(26,54,59,.5);transform-origin:0 0;opacity:{{ s7.e5.o }};transform:{{ s7.e5.t }};clip-path:{{ s7.e5.cp }};transition:{{ s7.e5.tr }}">
+      <div style="position:absolute;left:680px;top:880px;width:1140px;display:flex;align-items:flex-start;gap:28px;opacity:{{ s7.e5.co }};transform:{{ s7.e5.ct }};filter:{{ s7.e5.cf }};transition:{{ s7.e5.ctr }}"><span style="flex:none;border:2px solid #ff8272;border-radius:999px;padding:4px 18px;font-size:28px;font-weight:500">Prototype</span><p style="margin:0;font-family:Jost,sans-serif;font-size:40px;line-height:1.2;text-wrap:pretty">På festivaldagen: hva skjer nå og hvem man ringer. Etterpå: tilbakemeldinger og tall sammenlignet med i fjor.</p></div>
+    </div>
+  </section>
+
+  <section data-label="10 · Bygget for å følge utviklingen" data-screen-label="10" data-slide="8" data-speaker-notes="Dette er svaret på slide to. Det går fort, og det er nettopp derfor strukturen er det viktigste. Til venstre tempoet, som fortsetter ut av bildet. Til høyre huset fra i stad. Klikk én: taket løftes av, og et nytt legges på. Når nye og bedre KI-modeller kommer, kan medhjelperne oppgraderes uten at arbeidsmåten endres – rommene og grunnmuren står der de står. Klikk to: nye medhjelpere og nye koblinger kan legges til etter hvert som teknologien gjør dem mulige. Klikk tre: grunnmuren. Fordi dataene ligger ryddig i bunnen, har ny KI alltid noe å jobbe med. Det er det som gjør at man får nytte av utviklingen i stedet for å starte på nytt hver gang. Klikk fire: prinsippene som gjelder uansett hvilken KI som sitter oppå – mennesker bestemmer, ingenting sendes uten at et menneske har lest det, alt kan angres, og dataene ligger i Europa, eid av organisasjonen." style="background:#f3eee6;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1a363b">
+    <h2 data-in="rise" style="position:absolute;left:100px;top:64px;margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:62px;line-height:1.1">Strukturen består. KI-en oppå kan byttes ut.</h2>
+    <div style="position:absolute;left:100px;top:290px;width:800px;height:200px">
+      <span data-in="fade" data-in-d="250" style="position:absolute;left:0;top:0;font-family:Jost,sans-serif;font-size:32px;line-height:1">Chat</span>
+      <span data-in="fade" data-in-d="700" style="position:absolute;left:171px;top:0;font-family:Jost,sans-serif;font-size:32px;line-height:1">Assistent</span>
+      <span data-in="fade" data-in-d="1300" style="position:absolute;left:531px;top:0;font-family:Jost,sans-serif;font-size:32px;line-height:1;color:#1a363b">Agent</span>
+      <div data-in="clipl" data-in-d="300" data-in-dur="1900" style="position:absolute;left:0;top:50px;width:800px;height:100px;overflow:hidden" aria-hidden="true">
+        <sc-for list="{{ mini }}" as="m" hint-placeholder-count="0">
+          <span style="position:absolute;left:{{ m.x }}px;bottom:{{ m.b }}px;width:9px;height:9px;border-radius:50%;background:{{ m.c }};opacity:{{ m.o }}"></span>
+        </sc-for>
+        <div style="position:absolute;right:0;top:0;width:140px;height:100%;background:linear-gradient(to right,rgba(243,238,230,0),#f3eee6)"></div>
+      </div>
+      <div data-in="drawx" data-in-d="150" data-in-dur="1700" style="position:absolute;left:0;top:150px;width:800px;height:3px;background:linear-gradient(to right,#1a363b 85%,rgba(26,54,59,0));transform-origin:left center"></div>
+      <div data-in="fade" data-in-d="1300" style="position:absolute;left:530px;top:150px;width:3px;height:14px;background:#1a363b"></div>
+      <span data-in="fade" data-in-d="1350" style="position:absolute;left:540px;top:164px;font-size:28px;color:#3d5a5d">Q1 2026</span>
+      <div data-in="fade" data-in-d="1700" style="position:absolute;left:719px;top:150px;width:3px;height:14px;background:#1a363b"></div>
+      <span data-in="fade" data-in-d="1750" style="position:absolute;left:690px;top:164px;font-size:28px;color:#3d5a5d">I dag</span>
+    </div>
+    <div data-in="clipb" data-in-d="880" data-in-dur="1100" style="position:absolute;left:1040px;top:176px;width:800px;height:170px;opacity:{{ s8.ro.o }};transform:{{ s8.ro.t }};transition:opacity .45s ease,transform .7s cubic-bezier(.65,0,.35,1)">
+      <svg viewBox="1050 186 780 156" style="position:absolute;left:10px;top:10px;width:780px;height:156px" aria-hidden="true"><path d="M 1060 332 L 1440 196 L 1820 332 Z" fill="#1a363b" stroke="#1a363b" stroke-width="6" stroke-linejoin="round"></path></svg>
+      <div style="position:absolute;left:214px;top:80px;display:flex;gap:28px"><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:.4">⇣</span><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:.4">▦</span><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:.4">¶</span><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:.4">◎</span></div>
+    </div>
+    <div style="position:absolute;left:1040px;top:176px;width:800px;height:170px;opacity:{{ s8.rn.o }};transform:{{ s8.rn.t }};transition:opacity .35s ease .3s,transform 1s cubic-bezier(.34,1.35,.64,1) .3s">
+      <svg viewBox="1050 186 780 156" style="position:absolute;left:10px;top:10px;width:780px;height:156px" aria-hidden="true"><path d="M 1060 332 L 1440 196 L 1820 332 Z" fill="#ff8272" stroke="#ff8272" stroke-width="6" stroke-linejoin="round"></path></svg>
+      <div style="position:absolute;left:214px;top:80px;display:flex;gap:28px"><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:1">⇣</span><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:1">▦</span><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:1">¶</span><span style="width:52px;height:52px;border-radius:50%;background:#f3eee6;color:#1a363b;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;opacity:1">◎</span><span style="width:52px;height:52px;border-radius:50%;border:3px dashed #f3eee6;color:#f3eee6;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;opacity:{{ s8.b.o }};transform:{{ s8.b.s }};transition:opacity .4s ease,transform .7s cubic-bezier(.34,1.56,.64,1)">+</span></div>
+    </div>
+    <div data-in="rise" data-in-d="720" style="position:absolute;left:1080px;top:344px;width:720px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span><span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span><span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span>
+    </div>
+    <div data-in="rise" data-in-d="600" style="position:absolute;left:1080px;top:404px;width:720px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+      <span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span><span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span><span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span><span style="height:52px;background:#fff;border:3px solid #1a363b;border-radius:5px"></span>
+    </div>
+    <div data-in="rise" data-in-d="450" style="position:absolute;left:1080px;top:466px;width:720px;height:72px;background:#1a363b;border-radius:6px;display:flex;align-items:center;justify-content:space-around;padding:0 24px;box-shadow:{{ s8.base }};transition:box-shadow .6s ease">
+      <svg viewBox="0 0 40 40" style="width:34px;height:34px" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36 C 8 25, 32 25, 34 36"></path></svg>
+      <svg viewBox="0 0 40 40" style="width:34px;height:34px" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="5"></rect><path d="M12 20 L18 26 L29 13"></path></svg>
+      <svg viewBox="0 0 40 40" style="width:34px;height:34px" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="30" height="21" rx="3"></rect><path d="M6 12 L20 23 L34 12"></path></svg>
+      <svg viewBox="0 0 40 40" style="width:34px;height:34px" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 34 V22 M20 34 V10 M31 34 V17"></path></svg>
+      <svg viewBox="0 0 40 40" style="width:34px;height:34px" fill="none" stroke="#ff8272" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 H24 L31 12 V35 H10 Z"></path><path d="M15 19 H26 M15 25 H26 M15 31 H21"></path></svg>
+    </div>
+    <div data-in="drawx" data-in-d="300" data-in-dur="1200" style="position:absolute;left:1040px;top:548px;width:800px;height:3px;background:#1a363b;border-radius:2px;transform-origin:center"></div>
+    <div style="position:absolute;left:100px;right:100px;top:620px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px">
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ s8.l1.o }};transform:{{ s8.l1.t }};filter:{{ s8.l1.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Når nye og bedre KI-modeller kommer, kan medhjelperne oppgraderes – uten at arbeidsmåten endres.</p>
+      <p style="margin:0;border-top:2px solid #cfd8d3;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ s8.l2.o }};transform:{{ s8.l2.t }};filter:{{ s8.l2.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Nye medhjelpere og nye koblinger kan legges til etter hvert som teknologien gjør dem mulige.</p>
+      <p style="margin:0;border-top:2px solid #ff8272;padding-top:20px;font-size:30px;line-height:1.35;text-wrap:pretty;opacity:{{ s8.l3.o }};transform:{{ s8.l3.t }};filter:{{ s8.l3.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease">Fordi dataene ligger ryddig i bunnen, har ny KI alltid noe å jobbe med. Det er det som gjør at man får nytte av utviklingen, i stedet for å måtte starte på nytt.</p>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:#e6e0d6;padding:0 100px;display:flex;align-items:center;gap:28px;opacity:{{ s8.p.o }};transform:{{ s8.p.up }};transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)">
+      <span style="flex:none;font-family:Jost,sans-serif;font-size:30px;line-height:1.2;max-width:330px">Uansett hvilken KI som sitter oppå:</span>
+      <p style="margin:0;font-size:30px;line-height:1.35;color:#1a363b;text-wrap:balance">Mennesker bestemmer · Ingenting sendes uten at et menneske har lest det · Alt kan angres · Data i Europa, eid av organisasjonen.</p>
+    </div>
+  </section>
+
+  <section data-label="11 · Spørsmål 2" data-screen-label="11" data-slide="9" data-speaker-notes="Siste spørsmålsrunde. Nå har dere sett et eksempel, og jeg vil høre hva et slikt verktøy bør være for dere – og like mye hva det ikke bør være. Jeg stiller hovedspørsmålet og lar det stå en stund. Klikk én til fire: underspørsmålene, ett om gangen. Kritikk og tvil er like nyttig som ønsker, og det er helt greit å si at noe ikke passer. Jeg noterer underveis.
+
+Oppfølging hvis svarene blir korte:
+1 · Hva savner dere? – Hva ville du sett etter først hvis du åpnet det i morgen? · Var det noe i eksemplene som ikke passet hos dere?
+2 · Hvilke prosjekter først? – Hvorfor akkurat det prosjektet? · Hvor er det mest manuelt arbeid i dag?
+3 · Hva må det få til? – Hvordan ville du merket at det hjelper? · Hva må det spare deg for?
+4 · Hva er dere usikre på? – Er det noe dere aldri ville latt en medhjelper gjøre? · Hva må være på plass for at dere skal stole på det?
+
+Notater fra møtet:
+
+
+
+" style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#f3eee6">
+    <svg viewBox="0 0 900 700" style="position:absolute;right:-160px;bottom:-220px;width:900px;height:700px;overflow:visible" aria-hidden="true"><path data-in="draw" data-in-d="300" pathLength="1" stroke-dasharray="1 1.1" d="M 60 640 C 120 260, 420 60, 860 120" fill="none" stroke="#c6e2ce" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"></path><path data-in="draw" data-in-d="650" pathLength="1" stroke-dasharray="1 1.1" d="M 200 700 C 260 380, 520 220, 900 260" fill="none" stroke="#c6e2ce" stroke-opacity=".08" stroke-width="10" stroke-linecap="round"></path></svg>
+    <span data-in="fade" data-in-d="100" style="position:absolute;left:140px;top:110px;transform:{{ s9.lb }};transition:transform 1.1s cubic-bezier(.16,1,.3,1);font-size:28px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#ff8272">Spørsmål 2 av 2</span>
+    <h2 style="position:absolute;left:140px;top:170px;width:1500px;transform-origin:left top;transform:{{ s9.hd }};transition:transform 1.1s cubic-bezier(.16,1,.3,1);margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:84px;line-height:1.1;color:#f3eee6;text-wrap:balance"><span data-in="rise" data-in-d="200" style="display:inline-block">Hva</span> <span data-in="rise" data-in-d="255" style="display:inline-block">bør</span> <span data-in="rise" data-in-d="310" style="display:inline-block">et</span> <span data-in="rise" data-in-d="365" style="display:inline-block">slikt</span> <span data-in="rise" data-in-d="420" style="display:inline-block">verktøy</span> <span data-in="rise" data-in-d="475" style="display:inline-block">være</span> <span data-in="rise" data-in-d="530" style="display:inline-block">for</span> <span data-in="rise" data-in-d="585" style="display:inline-block">dere</span> <span data-in="rise" data-in-d="640" style="display:inline-block">–</span> <span data-in="rise" data-in-d="695" style="display:inline-block">og</span> <span data-in="rise" data-in-d="750" style="display:inline-block">hva</span> <span data-in="rise" data-in-d="805" style="display:inline-block">bør</span> <span data-in="rise" data-in-d="860" style="display:inline-block">det</span> <span data-in="rise" data-in-d="915" style="display:inline-block">ikke</span> <span data-in="rise" data-in-d="970" style="display:inline-block">være?</span></h2>
+    <div style="position:absolute;left:140px;top:470px;width:1300px;display:flex;flex-direction:column;gap:34px">
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s9.a.o }};transform:{{ s9.a.t }};filter:{{ s9.a.f }};transition:opacity .7s ease 0.45s,transform .9s cubic-bezier(.16,1,.3,1) 0.45s,filter .7s ease 0.45s"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hva savner dere i det dere har sett i dag?</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s9.b.o }};transform:{{ s9.b.t }};filter:{{ s9.b.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hvilke prosjekter ville hatt mest nytte av det først?</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s9.c.o }};transform:{{ s9.c.t }};filter:{{ s9.c.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hva må det få til for å være verdt det?</span></div>
+      <div style="display:grid;grid-template-columns:56px 1fr;align-items:baseline;opacity:{{ s9.d.o }};transform:{{ s9.d.t }};filter:{{ s9.d.f }};transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease"><span style="width:32px;height:3px;background:#ff8272;border-radius:2px;align-self:center"></span><span style="font-size:34px;line-height:1.35;color:#f3eee6">Hva er dere usikre på eller bekymret for?</span></div>
+    </div>
+    <img data-in="fade" data-in-d="1100" src="assets/matarena-logo-hvit.png" alt="Matarena" style="position:absolute;left:140px;bottom:80px;width:200px;height:auto">
+  </section>
+
+  <section data-label="12 · Takk" data-screen-label="12" data-slide="10" data-speaker-notes="Takk for innspillene. Det dere har fortalt om hvordan dere jobber, er det viktigste fra møtet – mer enn noe av det jeg har vist. Jeg har vist hvor KI står nå, og et eksempel på hvordan et felles arbeidsverktøy kan se ut. Ingenting av det er bestemt, og ingenting skal bestemmes i dag. Ingen klikk på denne. Hvis det er tid igjen, åpner jeg for spørsmål – om det dere har sett, om KI generelt, eller om prototypen. Spørsmål og innspill er også velkomne etter møtet, når det passer for dere. Takk for at dere tok dere tid." style="background:#1a363b;overflow:hidden;font-family:'Instrument Sans',Helvetica,Arial,sans-serif">
+    <div data-in="clipt" data-in-dur="1100" style="position:absolute;left:0;top:0;width:1920px;height:580px" aria-hidden="true">
+      <svg viewBox="0 0 1920 580" style="display:block;width:1920px;height:580px"><path d="M0 0 H1920 V520 C 1560 570, 1280 480, 960 520 C 640 560, 360 480, 0 530 Z" fill="#f3eee6"></path></svg>
+    </div>
+    <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none" aria-hidden="true"><path data-in="draw" data-in-d="500" data-in-dur="2000" pathLength="1" stroke-dasharray="1 1.1" d="M0 568 C 360 518, 640 598, 960 558 C 1280 518, 1560 608, 1920 558" fill="none" stroke="#ff8272" stroke-width="4" stroke-linecap="round"></path></svg>
+    <div style="position:absolute;left:100px;right:100px;top:60px;height:440px;display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr) 2px minmax(0,1fr);align-items:center;justify-items:center">
+      <img data-in="rise" data-in-d="450" src="assets/matarena-logo-teal-hq.png" alt="Matarena" style="width:440px;height:auto;display:block">
+      <span data-in="drawy" data-in-d="600" style="width:2px;height:200px;background:#d6cec1;transform-origin:center"></span>
+      <img data-in="rise" data-in-d="600" src="assets/logo-bergen-matfestival.png" alt="Bergen Matfestival" style="height:300px;width:auto;display:block">
+      <span data-in="drawy" data-in-d="750" style="width:2px;height:200px;background:#d6cec1;transform-origin:center"></span>
+      <img data-in="rise" data-in-d="750" src="assets/logo-smak-av-kysten-hq.png" alt="Smak av kysten" style="height:265px;width:auto;display:block">
+    </div>
+    <div style="position:absolute;left:100px;right:100px;bottom:110px;display:flex;flex-direction:column;gap:30px">
+      <h2 style="margin:0;font-family:Jost,'Instrument Sans',sans-serif;font-weight:300;font-size:128px;line-height:1;color:#f3eee6"><span data-in="rise" data-in-d="750" style="display:inline-block">Takk</span> <span data-in="rise" data-in-d="840" style="display:inline-block">for</span> <span data-in="rise" data-in-d="930" style="display:inline-block">innspillene.</span></h2>
+      <p data-in="rise" data-in-d="1150" style="margin:0;font-size:40px;line-height:1.3;color:#c6e2ce">Spørsmål og innspill er velkomne også etter møtet.</p>
+    </div>
+  </section>
+
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;introAnimasjon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Inngangsanimasjon per slide&quot;},&quot;uskarphet&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Uskarphet i overganger&quot;}}">
+class Component extends DCLogic {
+  state = { steps: {} };
+  MAX = { samlet: 4, agent: 15, 1: 3, 2: 6, 3: 6, 4: 4, 5: 4, 6: 6, 7: 6, 8: 4, 9: 4 };
+  DOTS = this.buildDots();
+  MINI = this.buildMini();
+
+  buildMini() {
+    const s = 0.45, out = this.DOTS.map(d => ({ x: +(d.x * s).toFixed(1), b: 2 + Math.round((d.b - 6) / 22) * 11, c: d.c, o: 1 }));
+    const pat = [7, 6, 8, 7, 8, 6, 7, 8, 7, 6, 8, 7, 8, 7, 6, 8, 7, 8, 7, 6];
+    pat.forEach((h, i) => { for (let k = 0; k < h; k++) out.push({ x: +((73 + i) * 22 * s + 1).toFixed(1), b: 2 + k * 11, c: '#ff8272', o: 0.55 }); });
+    return out;
+  }
+
+  buildDots() {
+    const px = t => t < 12 ? t * 31.67 : t < 38 ? 380 + (t - 12) * 30.77 : 1180 + (t - 38) * 60;
+    const B = 22, last = Math.floor(1600 / B) - 1;
+    const ts = [[1, 4, 7.5, 10, 11.5], [13.5, 15.5, 17.5, 19, 20.5, 22, 23.2, 24.5, 25.5, 26.8, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37], []];
+    let t = 38.2, dt = 0.4;
+    while (t < 44.9) { ts[2].push(t); t += dt; dt = Math.max(0.06, dt * 0.92); }
+    const cnt = {}, out = [];
+    ts.forEach((arr, ph) => arr.forEach((tt, i) => {
+      const bin = Math.min(Math.floor(px(tt) / B), last);
+      const k = cnt[bin] || 0; cnt[bin] = k + 1;
+      out.push({ ph, x: bin * B + 2, b: 6 + k * B, c: ph === 2 ? '#ff8272' : '#1a363b', d: (ph === 0 ? i * 0.14 : ph === 1 ? i * 0.06 : i * 0.022).toFixed(3) });
+    }));
+    return out;
+  }
+
+  stage() { return document.querySelector('deck-stage'); }
+  secs() { const st = this.stage(); return st ? st.querySelectorAll('section[data-slide]') : []; }
+  cur() {
+    const st = this.stage(); if (!st) return null;
+    const s = this.secs()[st.index];
+    return s ? s.dataset.slide : null;
+  }
+  setStep(n, v) {
+    const prev = this.state.steps[n] || 0;
+    if (n == 7 && prev >= 1 && prev <= 5 && v >= 1 && v <= 5 && v !== prev) {
+      clearTimeout(this._g7);
+      this.setState(s => ({ gap7: true, steps: { ...s.steps, [n]: v } }));
+      this._g7 = setTimeout(() => this.setState({ gap7: false }), 560);
+      return;
+    }
+    this.setState(s => ({ steps: { ...s.steps, [n]: v } }));
+  }
+
+  intro(sec) {
+    if (!sec || this.props.introAnimasjon === false) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (/[?&]_snthumb=/.test(location.search) || document.visibilityState !== 'visible') return;
+    const now = performance.now();
+    if (this._lastIntro && this._lastIntro.s === sec && now - this._lastIntro.t < 600) return;
+    this._lastIntro = { s: sec, t: now };
+    (this._anims || []).forEach(a => { try { a.cancel(); } catch (e) {} });
+    const bl = this.props.uskarphet !== false, B = v => (bl ? { filter: v } : {});
+    const EX = 'cubic-bezier(.16,1,.3,1)', IO = 'cubic-bezier(.65,0,.35,1)';
+    const K = {
+      rise: [[{ opacity: 0, transform: 'translateY(40px)', ...B('blur(10px)') }, { opacity: 1, transform: 'translateY(0px)', ...B('blur(0px)') }], 1100, EX],
+      title: [[{ opacity: 0, letterSpacing: '.08em', ...B('blur(14px)') }, { opacity: 1, letterSpacing: '0em', ...B('blur(0px)') }], 1800, EX],
+      fade: [[{ opacity: 0 }, { opacity: 1 }], 900, 'ease'],
+      pop: [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], 750, 'cubic-bezier(.34,1.56,.64,1)'],
+      drawx: [[{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 1300, IO],
+      drawy: [[{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 1100, IO],
+      clipl: [[{ clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }], 1600, 'cubic-bezier(.45,0,.25,1)'],
+      clipb: [[{ clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }], 1100, EX],
+      clipt: [[{ clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }], 1100, EX],
+      draw: [[{ strokeDashoffset: '1.05' }, { strokeDashoffset: '0' }], 2600, IO],
+      kb: [[{ opacity: 0, transform: 'scale(1.12)' }, { opacity: 1, transform: 'scale(1.035)', offset: 0.3 }, { opacity: 1, transform: 'scale(1)' }], 8000, 'cubic-bezier(.3,.5,.3,1)'],
+    };
+    this._anims = [];
+    void getComputedStyle(sec).visibility; sec.getBoundingClientRect();
+    sec.querySelectorAll('[data-in]').forEach(el => {
+      const k = K[el.getAttribute('data-in')]; if (!k || !el.animate) return;
+      void getComputedStyle(el).visibility;
+      const a = el.animate(k[0], { duration: +el.getAttribute('data-in-dur') || k[1], delay: +el.getAttribute('data-in-d') || 0, easing: k[2], fill: 'backwards' });
+      a.onfinish = () => { const v = el.style.visibility; el.style.visibility = 'inherit'; void el.offsetWidth; el.style.visibility = v; };
+      this._anims.push(a);
+    });
+    const list = this._anims;
+    setTimeout(() => list.forEach(a => { if (a.playState === 'running' && !a.currentTime) { try { a.finish(); } catch (e) {} } }), 400);
+  }
+
+  componentDidMount() {
+    this._key = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const n = this.cur(); if (n == null) return;
+      const st = this.state.steps[n] || 0, max = this.MAX[n] || 0;
+      const fwd = ['ArrowRight', 'ArrowDown', ' ', 'Enter', 'PageDown'].includes(e.key);
+      const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
+      if (fwd && st < max) { this.setStep(n, st + 1); e.preventDefault(); e.stopImmediatePropagation(); }
+      else if (back && st > 0) { this.setStep(n, st - 1); e.preventDefault(); e.stopImmediatePropagation(); }
+    };
+    this._click = (e) => {
+      const sec = e.target && e.target.closest && e.target.closest('section[data-slide]');
+      if (!sec || e.target.closest('image-slot')) return;
+      const n = sec.dataset.slide, st = this.state.steps[n] || 0, max = this.MAX[n] || 0;
+      if (st < max) { this.setStep(n, st + 1); e.stopImmediatePropagation(); e.preventDefault(); }
+    };
+    this._change = (e) => {
+      const d = e.detail || {}, secs = this.secs();
+      const s = secs[d.index]; if (!s) return;
+      const fwd = !(d.previousIndex > d.index);
+      if (fwd) this.intro(s);
+      const upd = {}, p = d.previousIndex >= 0 ? secs[d.previousIndex] : null;
+      if (p && p !== s && this.MAX[p.dataset.slide]) upd[p.dataset.slide] = fwd ? this.MAX[p.dataset.slide] : 0;
+      const n = s.dataset.slide;
+      if (this.MAX[n]) upd[n] = fwd ? 0 : this.MAX[n];
+      clearTimeout(this._g7);
+      this.setState(x => ({ gap7: false, steps: { ...x.steps, ...upd } }));
+    };
+    this._print = () => {
+      (this._anims || []).forEach(a => { try { a.finish(); } catch (e) {} });
+      this.setState({ gap7: false, steps: { ...this.MAX } });
+    };
+    window.addEventListener('keydown', this._key, true);
+    window.addEventListener('click', this._click, true);
+    window.addEventListener('beforeprint', this._print);
+    const bind = () => {
+      const st = this.stage();
+      if (!st) { this._bt = setTimeout(bind, 200); return; }
+      st.addEventListener('slidechange', this._change);
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      ready.then(() => requestAnimationFrame(() => this.intro(this.secs()[st.index])));
+    };
+    bind();
+  }
+  componentWillUnmount() {
+    clearTimeout(this._bt); clearTimeout(this._g7);
+    window.removeEventListener('keydown', this._key, true);
+    window.removeEventListener('click', this._click, true);
+    window.removeEventListener('beforeprint', this._print);
+    const st = this.stage(); if (st) st.removeEventListener('slidechange', this._change);
+  }
+
+  renderVals() {
+    const steps = this.state.steps, bl = this.props.uskarphet !== false;
+    const hid = { o: 0, t: 'translateY(28px)', f: bl ? 'blur(8px)' : 'none' }, vis = { o: 1, t: 'none', f: 'none' };
+    const f = (n, k) => ((steps[n] || 0) >= k ? vis : hid);
+    const s1 = k => ({ ...f(1, k), dash: (steps[1] || 0) >= k ? '0' : '1.05' });
+    const s2 = steps[2] || 0, cur = Math.min(s2, 3);
+    const phase = i => ({ ...(s2 >= i ? vis : hid), c: i < cur ? '#1a363b' : '#ff8272', s: s2 >= i ? 'scaleX(1)' : 'scaleX(0)', hl: i === cur ? 1 : 0 });
+    const A = steps.agent || 0, g = k => (A >= k ? vis : hid);
+    const s5 = steps[5] || 0, s6 = steps[6] || 0, s8 = steps[8] || 0;
+    return {
+      s1: { a: s1(1), b: s1(2), c: s1(3) },
+      s2: { a: f(2, 4), b: f(2, 5), c: f(2, 6) },
+      ph: { a: phase(1), b: phase(2), c: phase(3) },
+      dots: this.DOTS.map(d => {
+        const on = s2 >= d.ph + 1;
+        return { x: d.x, b: d.b, c: d.c, d: d.d, o: on ? 1 : 0.14, t: on ? 'none' : 'scale(.7)' };
+      }),
+      s3: { a: f(3, 1), b: f(3, 2), c: f(3, 3), d: f(3, 4), e: f(3, 5), f: f(3, 6), tg: (steps[3] || 0) >= 6 ? { b: '#ff8272', bg: '#ffe0da' } : { b: '#cfd8d3', bg: 'rgba(255,224,218,0)' } },
+      s4: { a: f(4, 1), b: f(4, 2), c: f(4, 3), d: f(4, 4), hd: (steps[4] || 0) >= 1 ? 'none' : 'translateY(266px) scale(1.12)', lb: (steps[4] || 0) >= 1 ? 'none' : 'translateY(266px)' },
+      sA: (() => {
+        const G = k => ({ ...(A >= k ? vis : hid), ic: A >= k ? 'none' : 'scale(.4)' });
+        return {
+          l1: G(1), l2: G(2), l3: G(3), l4: G(4), l5: G(5), l6: G(6),
+          r1: G(7), r2: G(8), r3: G(9), r4: G(10), r5: G(11), r6: G(12),
+          d1: g(13), d2: g(14), d3: g(15),
+          rail: 'scaleY(' + Math.max(0, Math.min(1, (A - 8) / 3)).toFixed(3) + ')',
+          dim: A >= 7 && A < 13 ? 0.55 : 1,
+        };
+      })(),
+      s5: {
+        a: { ...f(5, 1), gt: s5 >= 1 ? 'none' : 'translateY(70px)' },
+        it: s5 >= 1 ? vis : hid,
+        r: s5 >= 2 ? vis : { o: 0, t: 'translateY(-48px)', f: hid.f },
+        b: f(5, 2),
+        c: { ...f(5, 3), cp: s5 >= 3 ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)', pp: s5 >= 3 ? 'none' : 'scale(.6)' },
+        d: { ...f(5, 4), cp: s5 >= 4 ? 'inset(0px 0% 0px 0%)' : 'inset(0px 50% 0px 50%)' },
+      },
+      mini: this.MINI,
+      s8: {
+        roof: s8 >= 1 ? '#ff8272' : '#1a363b', gl: s8 >= 1 ? 1 : 0.35,
+        b: s8 >= 2 ? { o: 1, s: 'none' } : { o: 0, s: 'scale(.4)' },
+        ro: s8 >= 1 ? { o: 0, t: 'translateY(-70px)' } : { o: 1, t: 'none' },
+        rn: s8 >= 1 ? { o: 1, t: 'none' } : { o: 0, t: 'translateY(-120px)' },
+        base: s8 >= 3 ? '0 0 0 6px #ff8272' : '0 0 0 0 rgba(255,130,114,0)',
+        l1: f(8, 1), l2: f(8, 2), l3: f(8, 3), p: { ...f(8, 4), up: s8 >= 4 ? 'none' : 'translateY(100%)' },
+      },
+      sS: (() => {
+        const k = steps.samlet || 0, on = k >= 1;
+        const P = [[250, 300], [470, 360], [210, 440], [430, 520], [260, 590], [590, 440], [420, 255], [560, 610], [130, 525]];
+        const tg = i => ({ o: on ? 0 : 1, t: on ? 'translate(' + (960 - P[i][0]) + 'px,' + (384 - P[i][1]) + 'px) scale(.4)' : 'none', tr: 'transform .9s cubic-bezier(.65,0,.35,1) ' + (i * 0.05).toFixed(2) + 's,opacity .35s ease ' + (on ? 0.55 + i * 0.05 : 0).toFixed(2) + 's' });
+        return {
+          t1: tg(0), t2: tg(1), t3: tg(2), t4: tg(3), t5: tg(4), t6: tg(5), t7: tg(6), t8: tg(7), t9: tg(8),
+          db: on ? { o: 1, t: 'none' } : { o: 0, t: 'scale(.92)' },
+          ln: k >= 2 ? '0' : '1.05', nd: f('samlet', 2),
+          ai: k >= 3 ? { o: 1, t: 'none' } : { o: 0, t: 'translateY(-28px)' },
+          a: f('samlet', 1), b: f('samlet', 2), c: f('samlet', 3),
+          p: { ...f('samlet', 4), up: k >= 4 ? 'none' : 'translateY(100%)' },
+        };
+      })(),
+      s9: { a: f(9, 1), b: f(9, 2), c: f(9, 3), d: f(9, 4), hd: (steps[9] || 0) >= 1 ? 'none' : 'translateY(266px) scale(1.12)', lb: (steps[9] || 0) >= 1 ? 'none' : 'translateY(266px)' },
+      s6: (() => {
+        const RX = [578, 282, -14, -310], K = ['a', 'b', 'c', 'd'], o = { e: f(6, 5), f: { ...f(6, 6), up: s6 >= 6 ? 'none' : 'translateY(100%)' }, hx: {}, hy: {}, hb: {}, hr: {} };
+        K.forEach((k, i) => { const on = s6 >= i + 1; o[k] = f(6, i + 1); o.hx[k] = on ? 'none' : 'translateX(' + RX[i] + 'px)'; o.hy[k] = on ? 'none' : 'translateY(-140px) scale(.72)'; o.hb[k] = on ? '#ff8272' : '#f3eee6'; o.hr[k] = on ? '20px' : '38px'; });
+        return o;
+      })(),
+      s7: (() => {
+        const st = steps[7] || 0, gap = !!this.state.gap7;
+        const OT = 'transform .85s cubic-bezier(.16,1,.3,1),clip-path .85s cubic-bezier(.16,1,.3,1),opacity .12s ease';
+        const CT = 'transform .55s cubic-bezier(.65,0,.35,1),clip-path .55s cubic-bezier(.65,0,.35,1),opacity .15s ease .48s';
+        const OC = 'inset(-60px -60px -60px -60px round 70px)';
+        const Z = [
+          ['translate(0px,-106.4px) scale(.65625)', 'inset(238.3px 0px 134.1px 0px round 12px)'],
+          ['translate(880px,-91.75px) scale(.65625)', 'inset(216px 0px 156.4px 0px round 12px)'],
+          ['translate(0px,443.6px) scale(.42656)', 'inset(136.95px 0px 136.95px 0px round 19px)'],
+          ['translate(587px,429.6px) scale(.42656)', 'inset(169.8px 0px 104.1px 0px round 19px)'],
+          ['translate(756.2px,535.5px) scale(.3354)', 'inset(23.8px 0px 35.6px 0px round 18px)'],
+        ];
+        const e = i => {
+          const on = !gap && st === i, z = Z[i - 1];
+          return {
+            o: on ? 1 : 0, t: on ? 'none' : z[0], cp: on ? OC : z[1], tr: on ? OT : CT,
+            mt: on ? 'none' : 'translate(1185.5px,543.5px) scale(.2633)',
+            co: on ? 1 : 0, ct: on ? 'none' : (i === 5 ? 'translateY(24px)' : 'translateX(32px)'), cf: on ? 'none' : hid.f,
+            ctr: on ? 'opacity .6s ease .4s,transform .9s cubic-bezier(.16,1,.3,1) .4s,filter .6s ease .4s' : 'opacity .2s ease,transform .3s ease,filter .2s ease',
+          };
+        };
+        return { bd: (!gap && st >= 1 && st <= 5) ? 1 : 0, e1: e(1), e2: e(2), e3: e(3), e4: e(4), e5: e(5) };
+      })(),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Matarena-panelet v4 – plattform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f2efea;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#2b2722;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:#c4643f;text-decoration:none}a:hover{text-decoration:underline}
+*{box-sizing:border-box}
+input,button,textarea{font-family:inherit;font-size:17px;color:inherit}
+button{cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .2s,transform .16s,opacity .16s}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid #6b5ca5;outline-offset:2px}
+input::placeholder{color:#8a837b}
+::selection{background:#e8e2f6}
+@keyframes mxRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mxSlide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes mxPulse{0%{box-shadow:0 0 0 0 rgba(107,92,165,.45)}100%{box-shadow:0 0 0 10px rgba(107,92,165,0)}}
+@keyframes mxDot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+[data-fx="stagger"]>*{animation:mxRise .55s cubic-bezier(.2,.8,.2,1) both}
+[data-fx="stagger"]>*:nth-child(2){animation-delay:.07s}[data-fx="stagger"]>*:nth-child(3){animation-delay:.14s}[data-fx="stagger"]>*:nth-child(4){animation-delay:.21s}[data-fx="stagger"]>*:nth-child(5){animation-delay:.28s}[data-fx="stagger"]>*:nth-child(n+6){animation-delay:.34s}
+[data-fx="drawer"]{animation:mxSlide .3s cubic-bezier(.2,.8,.2,1) both}
+[data-fx="pulse"]{animation:mxPulse 2.4s ease-out infinite}
+[data-fx="dots"]>span{animation:mxDot 1.1s infinite}[data-fx="dots"]>span:nth-child(2){animation-delay:.15s}[data-fx="dots"]>span:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+</style>
+</helmet>
+
+<div data-density="{{ density }}" style="min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 20% -10%,#f8f2ea 0%,rgba(248,242,234,0) 70%),radial-gradient(900px 500px at 100% 0%,#efeaf6 0%,rgba(239,234,246,0) 70%),#f2efea">
+
+  <!-- Toppmeny -->
+  <header style="position:sticky;top:0;z-index:40;background:rgba(242,239,234,.82);backdrop-filter:blur(14px);border-bottom:1px solid #e6e1d8">
+    <div style="max-width:1280px;margin:0 auto;padding:12px 24px 8px;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:3px;font-size:15px;letter-spacing:.3em;font-weight:600;color:#2b2722;flex-shrink:0"><span>MAT</span><span style="display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:15px solid #c4643f;margin:0 2px 2px"></span><span>ARENA</span></div>
+
+      <div style="position:relative">
+        <button onClick="{{ toggleBranchMenu }}" style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3ddd2;border-radius:999px;padding:8px 14px 8px 10px;min-height:44px;box-shadow:0 1px 2px rgba(43,39,34,.05)" style-hover="border-color:#cfc7ba">
+          <span style="width:26px;height:26px;border-radius:8px;background:{{ branchColor }};display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px">{{ branchIcon }}</span>
+          <span style="text-align:left;line-height:1.2"><span style="display:block;font-weight:600;font-size:16px">{{ branchName }}</span><span style="display:block;font-size:13px;color:#6b645c;white-space:nowrap">{{ branchType }} · {{ branchEdition }}</span></span>
+          <span style="color:#8a837b;font-size:12px;margin-left:4px">▼</span>
+        </button>
+        <sc-if value="{{ branchMenuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:52px;left:0;width:360px;background:#fff;border:1px solid #e3ddd2;border-radius:18px;box-shadow:0 24px 60px -18px rgba(43,39,34,.35);padding:10px;z-index:50;display:flex;flex-direction:column;gap:4px">
+            <sc-for list="{{ branchGroups }}" as="g" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a837b;padding:8px 10px 2px;font-weight:600">{{ g.label }}</div>
+                <sc-for list="{{ g.items }}" as="b" hint-placeholder-count="2">
+                  <button onClick="{{ b.onSelect }}" style="display:flex;align-items:center;gap:10px;width:100%;border:0;background:{{ b.bg }};border-radius:12px;padding:9px 10px;min-height:48px;text-align:left" style-hover="background:#f5f2ec">
+                    <span style="width:10px;height:10px;border-radius:3px;background:{{ b.color }};flex-shrink:0"></span>
+                    <span style="flex:1;min-width:0;line-height:1.25"><span style="display:block;font-weight:500">{{ b.name }}</span><span style="display:block;font-size:14px;color:#6b645c">{{ b.status }}</span></span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <nav style="display:flex;align-items:center;gap:2px;order:3;flex:1 1 100%;flex-wrap:wrap;padding:0 0 2px;margin-top:-4px">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+          <button onClick="{{ n.onSelect }}" style="display:flex;align-items:center;gap:8px;border:1px solid {{ n.border }};background:{{ n.bg }};color:{{ n.fg }};border-radius:999px;padding:9px 13px;min-height:44px;font-weight:{{ n.weight }};white-space:nowrap;font-size:16px" style-hover="background:#fff">
+            {{ n.label }}<sc-if value="{{ n.count }}" hint-placeholder-val="{{ false }}"><span style="background:{{ n.countBg }};color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px;line-height:1.4">{{ n.count }}</span></sc-if>
+          </button>
+        </sc-for>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-left:auto;order:2">
+        <button onClick="{{ openDrawer }}" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3ddd2;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:600;color:#6b5ca5;box-shadow:0 1px 2px rgba(43,39,34,.05)" style-hover="border-color:#6b5ca5"><span>✦</span>Spør Assistenten</button>
+        <button onClick="{{ cycleUser }}" title="Bytt bruker" style="width:44px;height:44px;border-radius:50%;border:0;background:{{ userColor }};color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 12px -4px rgba(43,39,34,.4)">{{ userInitials }}</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:1280px;width:100%;margin:0 auto;padding:28px 24px 140px;flex:1;display:flex;flex-direction:column;gap:22px">
+
+    <!-- HJEM -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div data-fx="stagger" style="display:flex;flex-direction:column;gap:22px">
+
+        <!-- Mens du var borte -->
+        <section style="background:#fff;border-radius:28px;box-shadow:0 20px 50px -30px rgba(43,39,34,.35),0 0 0 1px #ebe6dd;padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:14px;padding:6px 0 12px;border-bottom:1px solid #efeae2;flex-wrap:wrap">
+            <span style="width:44px;height:44px;border-radius:14px;background:{{ alertBg }};color:{{ alertFg }};display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">{{ alertIcon }}</span>
+            <span style="font-weight:600;font-size:19px;flex:1;min-width:200px;text-wrap:pretty">{{ alertText }}</span>
+            <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a837b;font-weight:600">Assistenten · fra {{ branchName }}</span>
+          </div>
+          <sc-if value="{{ feedVisible }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:12px;background:#6b5ca5;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px">✦</span><span style="font-weight:600;font-size:19px">Mens du var borte</span><span style="color:#6b645c;font-size:15px">{{ feedMeta }}</span></div>
+              <button onClick="{{ dismissFeed }}" title="Skjul" style="width:40px;height:40px;border-radius:12px;border:1px solid #e3ddd2;background:#fff;color:#6b645c;font-size:16px" style-hover="background:#f5f2ec">×</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ feed }}" as="f" hint-placeholder-count="4">
+                <button onClick="{{ f.onOpen }}" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;text-align:left;width:100%;border:1px solid {{ f.border }};border-left:4px solid {{ f.accent }};background:{{ f.bg }};border-radius:20px;padding:14px 16px;min-height:76px" style-hover="box-shadow:0 10px 30px -18px rgba(43,39,34,.4);border-color:#d6cfc3">
+                  <span style="width:52px;height:52px;border-radius:16px;background:{{ f.accent }};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 14px -6px {{ f.accent }}">{{ f.icon }}</span>
+                  <span style="min-width:0;line-height:1.35">
+                    <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:{{ f.accent }};font-weight:600">{{ f.tag }}</span><sc-if value="{{ f.yourTurn }}" hint-placeholder-val="{{ false }}"><span style="background:#6b5ca5;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:3px 10px">DIN TUR</span></sc-if></span>
+                    <span style="display:block;font-weight:600;font-size:18px;text-wrap:pretty">{{ f.text }}</span>
+                  </span>
+                  <span style="width:40px;height:40px;border-radius:12px;border:1px solid {{ f.border }};background:#fff;color:{{ f.accent }};display:inline-flex;align-items:center;justify-content:center;font-size:16px">→</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- Statuslinje -->
+        <section style="background:#fff;border-radius:999px;box-shadow:0 0 0 1px #ebe6dd;padding:10px 12px 10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a837b;font-weight:600;margin-right:6px">Status · {{ branchName }}</span>
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+            <button onClick="{{ s.onOpen }}" style="display:flex;align-items:baseline;gap:8px;border:1px solid #e9e4db;background:#faf8f4;border-radius:999px;padding:8px 16px;min-height:44px" style-hover="background:#fff;border-color:#cfc7ba"><span style="font-weight:700;font-size:16px">{{ s.value }}</span><span style="color:#5d564f;font-size:15px">{{ s.label }}</span><sc-if value="{{ s.delta }}" hint-placeholder-val="{{ false }}"><span style="color:{{ s.deltaColor }};font-size:14px;font-weight:600">{{ s.delta }}</span></sc-if></button>
+          </sc-for>
+        </section>
+
+        <!-- Hilsen + inndata -->
+        <section style="display:flex;flex-direction:column;gap:14px;padding:8px 0 0">
+          <div>
+            <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.02em;line-height:1.05">{{ greeting }}, {{ userName }}.</h1>
+            <p style="margin:10px 0 0;color:#5d564f;font-size:18px;max-width:720px;text-wrap:pretty">{{ greetingSub }}</p>
+          </div>
+          <form onSubmit="{{ onAsk }}" style="background:#fff;border-radius:999px;box-shadow:0 20px 50px -28px rgba(107,92,165,.5),0 0 0 1px #e6e1d8;padding:10px 10px 10px 24px;display:flex;align-items:center;gap:14px">
+            <span style="color:#6b5ca5;font-size:22px">✦</span>
+            <input value="{{ ask }}" onChange="{{ onAskChange }}" placeholder="Spør om grenen, eller beskriv hva du vil ha gjort …" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:20px;padding:10px 0">
+            <span style="font-size:13px;color:#8a837b;border:1px solid #e6e1d8;border-radius:8px;padding:3px 8px;white-space:nowrap">⌘K</span>
+            <button type="submit" style="width:52px;height:52px;border-radius:50%;border:0;background:#6b5ca5;color:#fff;font-size:20px;box-shadow:0 8px 18px -8px #6b5ca5" style-hover="background:#5b4d92">→</button>
+          </form>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.onAsk }}" style="border:1px solid #e3ddd2;background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;color:#4b463f" style-hover="border-color:#6b5ca5;color:#6b5ca5">{{ p.text }}</button>
+            </sc-for>
+          </div>
+        </section>
+
+        <!-- Dette trenger deg i dag -->
+        <section style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-.01em">Dette trenger deg i dag</div><div style="color:#5d564f">{{ cardsSub }}</div></div>
+            <button onClick="{{ openReview }}" style="border:0;background:transparent;color:#c4643f;font-size:16px;min-height:44px;padding:0 6px;text-decoration:underline">{{ reviewLabel }}</button>
+          </div>
+          <sc-if value="{{ hasCards }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+              <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+                <div style="background:#fff;border-radius:24px;box-shadow:0 0 0 1px #ebe6dd,0 18px 40px -30px rgba(43,39,34,.4);padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;min-height:220px">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:{{ c.dot }}"><span style="width:9px;height:9px;border-radius:50%;background:{{ c.dot }}"></span>{{ c.kind }}</div>
+                  <div style="font-weight:600;font-size:19px;line-height:1.3;text-wrap:pretty">{{ c.title }}</div>
+                  <div style="color:#5d564f;font-size:16px;flex:1;text-wrap:pretty">{{ c.why }}</div>
+                  <button onClick="{{ c.onOpen }}" style="align-self:flex-start;border:0;background:transparent;padding:0;color:#6b645c;font-size:14px;text-decoration:underline;min-height:32px">Kilde: {{ c.source }}</button>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #efeae2;padding-top:12px">
+                    <button onClick="{{ c.onDone }}" style="border:1px solid #2b2722;background:#2b2722;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;font-size:15px" style-hover="background:#433d36">Ferdig</button>
+                    <button onClick="{{ c.onSnooze }}" style="border:1px solid #e3ddd2;background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px" style-hover="background:#f5f2ec">Utsett</button>
+                    <button onClick="{{ c.onDelegate }}" style="border:1px solid #e3ddd2;background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px" style-hover="background:#f5f2ec">Deleger</button>
+                    <button onClick="{{ c.onOpen }}" style="border:0;background:transparent;color:#c4643f;padding:8px 10px;min-height:44px;font-size:15px;margin-left:auto">Åpne →</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noCards }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border-radius:24px;box-shadow:0 0 0 1px #ebe6dd;padding:28px;display:flex;align-items:center;gap:16px"><span style="width:44px;height:44px;border-radius:14px;background:#e6f1ea;color:#2e7d4f;display:inline-flex;align-items:center;justify-content:center;font-size:20px">✓</span><span style="font-size:18px">Alt som trengte deg i dag er håndtert. Agentene fortsetter.</span></div>
+          </sc-if>
+        </section>
+
+        <!-- Agentene -->
+        <section style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:50%;background:#2e7d4f" data-fx="pulse"></span><span style="font-weight:600;font-size:19px">{{ agentsHeadline }}</span><span style="color:#5d564f">· går automatisk, du bestemmer</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+            <sc-for list="{{ agents }}" as="a" hint-placeholder-count="4">
+              <button onClick="{{ a.onOpen }}" style="text-align:left;background:{{ a.bg }};border:1px solid transparent;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:150px" style-hover="border-color:{{ a.color }}">
+                <span style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:12px;background:{{ a.color }};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px">{{ a.icon }}</span><span style="font-weight:600;font-size:17px;flex:1">{{ a.name }}</span><span style="font-size:13px;font-weight:700;color:{{ a.color }};background:#fff;border-radius:999px;padding:2px 9px">{{ a.count }} i dag</span></span>
+                <span style="color:#4b463f;font-size:15px;line-height:1.4;text-wrap:pretty">{{ a.now }}</span>
+                <span style="margin-top:auto;font-size:14px;color:{{ a.color }};font-weight:600">Se loggen →</span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <!-- TABELLSKJERM -->
+    <sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+      <div data-fx="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,640px),1fr)) ;gap:22px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <div>
+            <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.02em;line-height:1.1">{{ tableTitle }}</h1>
+            <p style="margin:8px 0 0;color:#5d564f;font-size:17px;max-width:680px;text-wrap:pretty">{{ tableSub }}</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;background:#fff;border-radius:999px;padding:6px;box-shadow:0 0 0 1px #ebe6dd;align-self:flex-start">
+            <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="4">
+              <button onClick="{{ ch.onSelect }}" style="display:flex;align-items:center;gap:8px;border:0;background:{{ ch.bg }};color:{{ ch.fg }};border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;font-size:15px">{{ ch.label }}<span style="background:{{ ch.countBg }};color:{{ ch.countFg }};font-size:12px;border-radius:999px;padding:1px 7px">{{ ch.count }}</span></button>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border-radius:24px;box-shadow:0 0 0 1px #ebe6dd,0 20px 50px -30px rgba(43,39,34,.35);overflow:hidden">
+            <div style="display:grid;grid-template-columns:{{ tableCols }};gap:14px;padding:14px 22px;border-bottom:1px solid #efeae2;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a837b;font-weight:600">
+              <sc-for list="{{ tableHead }}" as="h" hint-placeholder-count="5"><span>{{ h }}</span></sc-for>
+            </div>
+            <sc-for list="{{ tableRows }}" as="r" hint-placeholder-count="6">
+              <button onClick="{{ r.onOpen }}" style="display:grid;grid-template-columns:{{ tableCols }};gap:14px;padding:16px 22px;min-height:64px;width:100%;text-align:left;border:0;border-bottom:1px solid #f1ede6;background:#fff;align-items:center" style-hover="background:#faf8f4">
+                <span style="min-width:0"><span style="display:block;font-weight:600;font-size:17px;text-wrap:pretty">{{ r.c0 }}</span><span style="display:block;font-size:14px;color:#6b645c">{{ r.c0sub }}</span></span>
+                <span style="color:#4b463f;font-size:16px">{{ r.c1 }}</span>
+                <span style="color:#4b463f;font-size:16px">{{ r.c2 }}</span>
+                <span style="color:#4b463f;font-size:16px">{{ r.c3 }}</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:{{ r.stateColor }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ r.stateColor }}"></span>{{ r.c4 }}</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ tableEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px 22px;color:#5d564f">{{ tableEmptyText }}</div></sc-if>
+            <div style="padding:12px 22px;font-size:14px;color:#8a837b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>{{ tableFoot }}</span><span>Ferdige er skjult · <a href="#" onClick="{{ noop }}">Vis</a></span></div>
+          </div>
+        </div>
+        <aside style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <div style="background:linear-gradient(160deg,#f6f3fb,#fff 60%);border-radius:24px;box-shadow:0 0 0 1px #ded7ee;padding:20px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:12px;background:#6b5ca5;color:#fff;display:inline-flex;align-items:center;justify-content:center">✦</span><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b5ca5;font-weight:700">Assistenten foreslår</span></div>
+            <div style="font-weight:600;font-size:18px;text-wrap:pretty">{{ sideTitle }}</div>
+            <div style="color:#4b463f;font-size:16px;text-wrap:pretty">{{ sideBody }}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px">
+              <button onClick="{{ sideAct }}" style="border:0;background:#6b5ca5;color:#fff;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:600;font-size:15px" style-hover="background:#5b4d92">{{ sideAction }}</button>
+              <button onClick="{{ openDrawer }}" style="border:1px solid #ded7ee;background:#fff;border-radius:999px;padding:9px 14px;min-height:44px;font-size:15px;color:#6b5ca5">Spør først</button>
+            </div>
+            <div style="font-size:13px;color:#8a837b">{{ sideNote }}</div>
+          </div>
+          <div style="background:#fff;border-radius:24px;box-shadow:0 0 0 1px #ebe6dd;padding:20px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a837b;font-weight:700">Agenter på denne skjermen</div>
+            <sc-for list="{{ screenAgents }}" as="a" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;gap:10px;min-height:44px"><span style="width:32px;height:32px;border-radius:10px;background:{{ a.color }};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px">{{ a.icon }}</span><span style="flex:1;min-width:0;line-height:1.3"><span style="display:block;font-weight:600;font-size:15px">{{ a.name }}</span><span style="display:block;font-size:14px;color:#6b645c">{{ a.now }}</span></span></div>
+            </sc-for>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+
+    <!-- ASSISTENTEN -->
+    <sc-if value="{{ isAssistant }}" hint-placeholder-val="{{ false }}">
+      <div data-fx="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start">
+        <div style="background:#fff;border-radius:28px;box-shadow:0 0 0 1px #ebe6dd,0 20px 50px -30px rgba(43,39,34,.35);padding:24px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a837b;font-weight:700;margin-bottom:10px">Det jeg følger med på · {{ branchName }}</div>
+          <sc-for list="{{ watching }}" as="w" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid #f1ede6;align-items:start">
+              <span style="width:52px;height:52px;border-radius:16px;background:{{ w.color }};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px">{{ w.icon }}</span>
+              <span style="min-width:0"><span style="display:block;font-weight:600;font-size:18px;text-wrap:pretty">{{ w.title }}</span><span style="display:block;color:#5d564f;font-size:16px;margin:2px 0 10px">{{ w.how }}</span><span style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ w.sources }}" as="s" hint-placeholder-count="2"><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6b645c;border:1px solid #e6e1d8;border-radius:999px;padding:4px 10px">{{ s }}</span></sc-for></span></span>
+              <span style="text-align:right;line-height:1.3"><span style="display:block;font-weight:700;font-size:18px">{{ w.value }}</span><span style="display:block;font-size:14px;color:{{ w.dueColor }}">{{ w.due }}</span></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:#fff;border-radius:28px;box-shadow:0 0 0 1px #ebe6dd;padding:24px;display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a837b;font-weight:700;margin-bottom:6px">Hva Assistenten kan og ikke kan</div>
+            <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+              <div style="display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#4b463f"><span style="color:{{ r.color }};font-weight:700;width:20px;flex-shrink:0">{{ r.mark }}</span><span style="text-wrap:pretty">{{ r.text }}</span></div>
+            </sc-for>
+          </div>
+          <div style="background:linear-gradient(160deg,#f6f3fb,#fff 60%);border-radius:28px;box-shadow:0 0 0 1px #ded7ee;padding:24px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b5ca5;font-weight:700">Tidsbruk denne uka</div>
+            <div style="font-family:'Source Serif 4',Georgia,serif;font-size:40px;font-weight:600;color:#6b5ca5;line-height:1">{{ savedHours }}</div>
+            <div style="color:#4b463f;font-size:16px">anslått spart · bekreftes i tidsbruk-undersøkelsen annenhver mandag</div>
+            <div style="font-size:14px;color:#8a837b;margin-top:6px">Systemaktivitet forklarer tallene, erstatter dem ikke.</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- Flytende assistent-pille -->
+  <sc-if value="{{ pillVisible }}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{ openDrawer }}" style="position:fixed;right:28px;bottom:28px;z-index:45;display:flex;align-items:center;gap:12px;background:#6b5ca5;color:#fff;border:0;border-radius:999px;padding:12px 16px 12px 12px;min-height:60px;box-shadow:0 22px 50px -18px rgba(107,92,165,.8)" style-hover="background:#5b4d92">
+      <span style="position:relative;width:38px;height:38px;border-radius:50%;background:#fff;color:#6b5ca5;display:inline-flex;align-items:center;justify-content:center;font-size:18px">✦<sc-if value="{{ pendingCount }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-6px;left:-6px;min-width:22px;height:22px;border-radius:999px;background:#b3261e;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #6b5ca5">{{ pendingCount }}</span></sc-if></span>
+      <span style="font-weight:600;font-size:17px">Assistenten · {{ pendingLabel }}</span>
+      <span style="font-size:12px;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:2px 7px">⌘K</span>
+    </button>
+  </sc-if>
+
+  <!-- Assistent-skuff -->
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position:fixed;inset:0;background:rgba(43,39,34,.18);backdrop-filter:blur(2px);z-index:60"></div>
+    <div data-fx="drawer" style="position:fixed;top:14px;right:14px;bottom:14px;width:min(480px,calc(100vw - 28px));z-index:61;background:#faf8f4;border-radius:28px;box-shadow:0 40px 90px -30px rgba(43,39,34,.5),0 0 0 1px #e6e1d8;display:flex;flex-direction:column;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:18px 18px 14px;border-bottom:1px solid #eee9e0">
+        <span style="width:44px;height:44px;border-radius:14px;background:#6b5ca5;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px">✦</span>
+        <span style="flex:1;line-height:1.2"><span style="display:block;font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600">Assistenten</span><span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#5d564f"><span style="width:8px;height:8px;border-radius:50%;background:#2e7d4f"></span>Klar · {{ branchName }}</span></span>
+        <button onClick="{{ closeDrawer }}" style="width:40px;height:40px;border-radius:12px;border:1px solid #e3ddd2;background:#fff;color:#6b645c;font-size:18px">×</button>
+      </div>
+      <div style="flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ chat }}" as="m" hint-placeholder-count="2">
+          <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;background:#2b2722;color:#fff;border-radius:20px 20px 4px 20px;padding:11px 16px;max-width:85%;font-size:16px">{{ m.text }}</div></sc-if>
+          <sc-if value="{{ m.isBot }}" hint-placeholder-val="{{ true }}">
+            <div style="align-self:flex-start;background:#fff;border:1px solid #e6e1d8;border-radius:20px 20px 20px 4px;padding:14px 16px;max-width:94%;display:flex;flex-direction:column;gap:10px;font-size:16px">
+              <span style="align-self:flex-start;font-size:13px;color:#2e7d4f;background:#eaf3ed;border-radius:999px;padding:3px 10px;font-weight:600">✓ {{ m.lookups }}</span>
+              <span style="text-wrap:pretty;white-space:pre-line">{{ m.text }}</span>
+              <sc-if value="{{ m.hasSources }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ m.sources }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.onOpen }}" style="font-size:13px;color:#6b5ca5;border:1px solid #ded7ee;background:#f6f3fb;border-radius:999px;padding:5px 10px;min-height:32px">{{ s.label }} ↗</button></sc-for></span></sc-if>
+              <sc-if value="{{ m.hasAction }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1px solid #ded7ee;background:#f6f3fb;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+                  <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b5ca5;font-weight:700">{{ m.actionKind }}</span>
+                  <span style="font-weight:600">{{ m.actionTitle }}</span>
+                  <sc-if value="{{ m.actionDone }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:8px;color:#2e7d4f;font-weight:600;font-size:15px">✓ {{ m.actionDoneText }} <button onClick="{{ m.onUndo }}" style="border:0;background:transparent;color:#6b5ca5;text-decoration:underline;font-size:15px;min-height:32px">Angre</button></span></sc-if>
+                  <sc-if value="{{ m.actionPending }}" hint-placeholder-val="{{ true }}"><button onClick="{{ m.onAct }}" style="align-self:flex-start;border:0;background:#6b5ca5;color:#fff;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px">{{ m.actionLabel }}</button></sc-if>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </sc-for>
+        <sc-if value="{{ thinking }}" hint-placeholder-val="{{ false }}"><div data-fx="dots" style="align-self:flex-start;background:#fff;border:1px solid #e6e1d8;border-radius:20px;padding:14px 18px;display:flex;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#6b5ca5;display:inline-block"></span><span style="width:7px;height:7px;border-radius:50%;background:#6b5ca5;display:inline-block"></span><span style="width:7px;height:7px;border-radius:50%;background:#6b5ca5;display:inline-block"></span></div></sc-if>
+      </div>
+      <div style="padding:10px 18px 18px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #eee9e0;background:#faf8f4">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3"><button onClick="{{ p.onAsk }}" style="border:1px solid #e3ddd2;background:#fff;border-radius:999px;padding:7px 13px;min-height:40px;font-size:14px;color:#4b463f" style-hover="border-color:#6b5ca5;color:#6b5ca5">{{ p.text }}</button></sc-for>
+        </div>
+        <form onSubmit="{{ onAsk }}" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3ddd2;border-radius:999px;padding:6px 6px 6px 18px">
+          <input value="{{ ask }}" onChange="{{ onAskChange }}" placeholder="Spør om hva som helst …" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:17px;padding:8px 0">
+          <button type="submit" style="width:44px;height:44px;border-radius:50%;border:0;background:#6b5ca5;color:#fff;font-size:18px">↑</button>
+        </form>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Toast -->
+  <sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:70;background:#2b2722;color:#fff;border-radius:999px;padding:12px 12px 12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px -16px rgba(43,39,34,.6);font-size:16px;animation:mxRise .3s ease-out both">
+      <span>{{ toastText }}</span><button onClick="{{ undoToast }}" style="border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:15px">Angre</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;normal&quot;,&quot;kompakt&quot;],&quot;default&quot;:&quot;normal&quot;,&quot;tsType&quot;:&quot;'normal'|'kompakt'&quot;,&quot;section&quot;:&quot;Visning&quot;},&quot;showFeed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hjem&quot;},&quot;showPill&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Assistenten&quot;}}">
+class Component extends DCLogic {
+  state = { branch: 'bmf', screen: 'Hjem', branchMenuOpen: false, drawerOpen: false, feedHidden: {}, done: {}, chip: 0, ask: '', chat: [], thinking: false, toast: null, user: 0, chatActed: {} };
+
+  componentDidMount() {
+    this._key = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.setState(s => ({ drawerOpen: !s.drawerOpen })); } if (e.key === 'Escape') this.setState({ drawerOpen: false, branchMenuOpen: false }); };
+    window.addEventListener('keydown', this._key);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._key); clearTimeout(this._tt); clearTimeout(this._th); }
+
+  toast(text, undo) { clearTimeout(this._tt); this.setState({ toast: { text, undo } }); this._tt = setTimeout(() => this.setState({ toast: null }), 6000); }
+
+  go(screen) { this.setState({ screen, branchMenuOpen: false, chip: 0 }); window.scrollTo(0, 0); }
+
+  reply(q) {
+    const B = this.data()[this.state.branch];
+    const lc = q.toLowerCase();
+    const found = B.answers.find(a => a.match.test(lc));
+    const a = found || { lookups: 'Brukte 1 oppslag', text: 'Det finner jeg ikke i ' + B.name + '. Jeg svarer bare fra grenens oppgaver, forespørsler, aktører og evaluering – spør gjerne om noe av det.', sources: [] };
+    const msg = Object.assign({ id: Date.now() }, a);
+    this.setState(s => ({ chat: [...s.chat, { id: Date.now() - 1, user: true, text: q }], thinking: true, ask: '', drawerOpen: true }));
+    clearTimeout(this._th);
+    this._th = setTimeout(() => this.setState(s => ({ chat: [...s.chat, msg], thinking: false })), 900);
+  }
+
+  data() {
+    const users = [
+      { name: 'Alexandra', initials: 'AL', color: '#6b5ca5', role: 'Administrator · Digitaliseringsansvarlig' },
+      { name: 'Ingerid', initials: 'IN', color: '#c4643f', role: 'Koordinator' },
+      { name: 'Maria', initials: 'MA', color: '#2f7f86', role: 'Eier Sjømatspire · koordinator Lokalmat 2.0' },
+    ];
+    const PUR = { name: 'Purreagent', icon: '✉', color: '#c4643f', bg: '#f9ede5' };
+    const INN = { name: 'Innhentingsagent', icon: '⇣', color: '#2f7f86', bg: '#e2f0ef' };
+    const PLAN = { name: 'Planagent', icon: '◷', color: '#6b5ca5', bg: '#efebf8' };
+    const RAP = { name: 'Rapportagent', icon: '¶', color: '#8a6a1c', bg: '#f6eed9' };
+    const MED = { name: 'Medlemsagent', icon: '◎', color: '#8a5a2b', bg: '#f3ebe2' };
+    const SAM = { name: 'Samlingsagent', icon: '▦', color: '#c4643f', bg: '#f9ede5' };
+    const PART = { name: 'Partneragent', icon: '◇', color: '#6b5ca5', bg: '#efebf8' };
+    const MIL = { name: 'Milepælagent', icon: '◆', color: '#6b5ca5', bg: '#efebf8' };
+    const KOB = { name: 'Koblingsagent', icon: '⇄', color: '#2f7f86', bg: '#e2f0ef' };
+    const rules = [
+      ['✓', '#2e7d4f', 'Svarer fra grenens oppgaver, forespørsler, aktører og evaluering – alltid med kilde'],
+      ['✓', '#2e7d4f', 'Lager utkast til purringer, sammendrag og styrenotat – du leser og sender'],
+      ['✓', '#2e7d4f', 'Foreslår frister og omfordeling – hver handling kan angres'],
+      ['✕', '#b3261e', 'Sende noe til eksterne uten at du trykker Send'],
+      ['✕', '#b3261e', 'Se inn i grener du ikke er medlem av'],
+      ['✕', '#b3261e', 'Endre systemregler eller roller'],
+    ].map(r => ({ mark: r[0], color: r[1], text: r[2] }));
+
+    return {
+      users, rules,
+      bmf: {
+        name: 'Bergen Matfestival', type: 'Festival', edition: '2026 · 2.–4. okt.', color: '#c4643f', icon: '▲',
+        nav: ['Hjem', 'Arbeidsplan', 'Forespørsler', 'Aktører', 'Evaluering', 'Utkast', 'Assistenten'], counts: { Arbeidsplan: 19, Forespørsler: 18, Utkast: 4 },
+        alert: { icon: '!', bg: '#fbeee6', fg: '#c4643f', text: '19 oppgaver ligger etter fristen – tre av dem blokkerer Beredskap før 2. okt.' },
+        feedMeta: 'siden fredag kl. 16 · 14 handlinger',
+        feed: [
+          { a: PUR, tag: 'Forespørsler · purret', text: 'Purret 7 utstillere på utstillerinfo. 4 har svart – Bryggen Bakeri og 2 til har fått to purringer; ring heller.', yourTurn: true, screen: 'Forespørsler' },
+          { a: INN, tag: 'Forespørsler · lest inn', text: 'Leste inn 3 nye utstillerskjema og fylte ut allergener fra innsendt meny.', screen: 'Forespørsler' },
+          { a: PLAN, tag: 'Arbeidsplan · forslag', text: 'Foreslår å flytte 2 frister etter Teknisk, og fant 1 oppgave uten ansvarlig i Beredskap.', yourTurn: true, screen: 'Arbeidsplan' },
+          { a: RAP, tag: 'Utkast · klart', text: 'Utkast til mandagsmøtet er klart, bygget på 12 kildeoppslag. Ligger i Utkast (KI).', screen: 'Utkast' },
+        ],
+        stats: [{ value: '11 dager', label: 'til festival', screen: 'Hjem' }, { value: '33 %', label: 'av oppgavene ferdig', delta: '+6 denne uka', deltaColor: '#2e7d4f', screen: 'Arbeidsplan' }, { value: '19', label: 'forfalt', screen: 'Arbeidsplan' }, { value: '18', label: 'uten svar', screen: 'Forespørsler' }, { value: '25', label: 'utstillere', screen: 'Aktører' }],
+        greetingSub: 'Siden fredag har agentene gjort 14 ting for deg. Tre saker trenger din beslutning i dag – resten går av seg selv.',
+        prompts: ['Hva forfaller denne uken?', 'Hva er blokkert i Beredskap?', 'Hva har endret seg siden fredag?'],
+        cards: [
+          { kind: 'Kritisk · Beredskap', dot: '#b3261e', title: '3 blokkerte oppgaver i Beredskap må løses før 2. okt.', why: 'Brannvakt og rømningsplan venter på Bergen brannvesen. Matthijs eier området og har ikke svart siden 12. sep.', source: 'Arbeidsplan · Beredskap', screen: 'Arbeidsplan' },
+          { kind: 'Ring i stedet', dot: '#c4643f', title: '5 utstillere har fått to purringer uten å svare', why: 'Bryggen Bakeri, Kvam Sider, Lofthus Gard, Hardanger Saft og Voss Kjøtt. Assistenten anbefaler telefon fremfor tredje purring.', source: 'Forespørsler · Utstillerinfo', screen: 'Forespørsler' },
+          { kind: 'Frist', dot: '#8a6a1c', title: 'Maxprint trenger standkartet innen onsdag', why: 'Trykketid er fem dager. Kartet avhenger av at 3 plasseringer i Torgallmenningen bekreftes.', source: 'Arbeidsplan · Kommunikasjon og presse', screen: 'Arbeidsplan' },
+        ],
+        agents: [Object.assign({ count: 6, now: 'Purret Bryggen Bakeri på utstillerinfo – frist fredag. Neste runde torsdag 09:00.' }, PUR), Object.assign({ count: 4, now: 'Sjekker vedlegg for manglende logo hos 2 utstillere.' }, INN), Object.assign({ count: 3, now: 'Sjekker kapasiteten for uke 40 – Teknisk har 11 oppgaver på fire dager.' }, PLAN), Object.assign({ count: 1, now: 'Sammendraget til mandagsmøtet ble oppdatert 07:30.' }, RAP)],
+        tables: {
+          Arbeidsplan: { sub: '98 oppgaver i 14 områder. Ferdige er skjult. Dra en oppgave til en annen uke for å flytte fristen.', chips: ['Alle', 'Forfalt', 'Mine', 'Denne uken'], counts: [66, 19, 12, 23], head: ['Oppgave', 'Område', 'Ansvarlig', 'Frist', 'Status'], cols: 'minmax(0,2.2fr) 1fr 1fr .9fr 1fr',
+            rows: [['Brannvakt og rømningsplan', 'venter på brannvesenet', 'Beredskap', 'Matthijs', '12. sep.', 'Blokkert', '#b3261e', 'F'], ['Standkart til Maxprint', 'avhenger av 3 plasseringer', 'Kommunikasjon og presse', 'Ingerid', '24. sep.', 'Denne uken', '#8a6a1c', 'W'], ['Strøm til Torgallmenningen', 'BKK bekreftet kapasitet', 'Teknisk', 'Marita', '18. sep.', 'Forfalt', '#c4643f', 'F'], ['Bekreft plassering: Kvam Sider', '', 'Utstillere', 'Ingerid', '19. sep.', 'Forfalt', '#c4643f', 'F'], ['Frivilligvakter helg', '38 av 60 dekket', 'Frivillige', 'Alexandra', '26. sep.', 'Denne uken', '#8a6a1c', 'W'], ['Pressemelding uke 39', 'fra mal', 'Kommunikasjon og presse', 'Marita', '25. sep.', 'Denne uken', '#8a6a1c', 'W'], ['Vannposter og avløp', '', 'Teknisk', 'Ingen ansvarlig', '30. sep.', 'Uten ansvarlig', '#6b5ca5', 'A']],
+            empty: 'Ingen oppgaver her.', foot: 'Viser 7 av 66 åpne', side: { title: 'Flytt 4 forfalte oppgaver fra Marita til Ingerid', body: 'Marita har 9 forfalte, Ingerid 2. De fire i Teknisk kan bytte ansvarlig uten å endre frister.', action: 'Flytt oppgaver', note: 'Gjøres direkte · kan angres i 30 dager', done: '4 oppgaver flyttet til Ingerid' }, agents: [PLAN, RAP] },
+          Forespørsler: { sub: '30 forespørsler til utstillere, kokker og partnere. 18 mangler svar.', chips: ['Alle', 'Uten svar', 'Purret 2+', 'Besvart'], counts: [30, 18, 5, 12], head: ['Forespørsel', 'Mottaker', 'Sendt', 'Purringer', 'Status'], cols: 'minmax(0,2fr) 1.2fr .8fr .8fr 1fr',
+            rows: [['Utstillerinfo 2026', 'meny, allergener, logo', 'Bryggen Bakeri', '1. sep.', '2', 'Ring', '#c4643f', 'R'], ['Utstillerinfo 2026', '', 'Kvam Sider', '1. sep.', '2', 'Ring', '#c4643f', 'R'], ['Utstillerinfo 2026', '', 'Lofthus Gard', '1. sep.', '2', 'Ring', '#c4643f', 'R'], ['Kursbeskrivelse', 'Fermentering for nybegynnere', 'Kokk Elin Aase', '8. sep.', '1', 'Uten svar', '#8a6a1c', 'U'], ['Partnerlogo', 'til standkart', 'Lerøy', '10. sep.', '0', 'Uten svar', '#8a6a1c', 'U'], ['Utstillerinfo 2026', '', 'Hardanger Saft', '1. sep.', '2', 'Ring', '#c4643f', 'R']],
+            empty: 'Alle har svart.', foot: 'Viser 6 av 18 uten svar', side: { title: 'Lag purreutkast til 7 utstillere som ikke har levert', body: 'De 5 med to purringer holdes utenfor – de foreslås ringt. Utkastet bruker malen «Vennlig påminnelse».', action: 'Lag purreutkast', note: 'Legges i Utkast · sendes først når du trykker Send', done: 'Purreutkast til 7 lagt i Utkast' }, agents: [PUR, INN] },
+          Aktører: { sub: '25 utstillere, 6 kokker og 4 partnere. Deltakelse på tvers av grener vises i skuffen.', chips: ['Alle', 'Utstillere', 'Kokker', 'Partnere'], counts: [35, 25, 6, 4], head: ['Aktør', 'Type', 'Plassering', 'Også med i', 'Status'], cols: 'minmax(0,2fr) 1fr 1fr 1.2fr 1fr',
+            rows: [['Lerøy', 'partner · hovedscene', 'Partner', 'Torgallmenningen', 'One Ocean Week · Bergen Sjømatfestival', 'Bekreftet', '#2e7d4f', 'P'], ['Bryggen Bakeri', 'bakst', 'Utstiller', 'Bryggen 12', '—', 'Mangler info', '#c4643f', 'U'], ['Kvam Sider', 'sider', 'Utstiller', 'Torgallmenningen 4', 'Smak av kysten', 'Mangler info', '#c4643f', 'U'], ['Lofthus Gard', 'sider og saft', 'Utstiller', 'Torgallmenningen 5', 'Smak av kysten · Siderfestival', 'Mangler info', '#c4643f', 'U'], ['Elin Aase', 'fermentering', 'Kokk', 'Kurstelt', '—', 'Bekreftet', '#2e7d4f', 'K']],
+            empty: 'Ingen aktører.', foot: 'Viser 5 av 35', side: { title: 'Lofthus Gard er med i tre grener – samle dialogen', body: 'De får forespørsler fra Bergen Matfestival, Siderfestivalen og Smak av kysten samme uke. Én felles melding kan erstatte tre.', action: 'Lag felles utkast', note: 'Legges i Utkast', done: 'Felles utkast lagt i Utkast' }, agents: [INN] },
+          Evaluering: { sub: 'Nøkkeltall 2026 mot 2025. Systemaktivitet nederst forklarer tidsbruk-tallene, erstatter dem ikke.', chips: ['Nøkkeltall', 'Undersøkelser', 'Systemaktivitet'], counts: [8, 4, 1], head: ['Indikator', '2025', '2026', 'Endring', 'Kilde'], cols: 'minmax(0,2fr) .8fr .8fr 1fr 1.2fr',
+            rows: [['Besøkende', 'anslag fra teller', '62 000', '—', 'festival 2.–4. okt.', 'Aktører', '#6b645c', 'x'], ['Utstillere', '', '23', '25', '+2', 'Utstillerliste', '#2e7d4f', 'x'], ['Oppgaver ferdig før festival', '', '71 %', '33 %', '11 dager igjen', 'Arbeidsplan', '#8a6a1c', 'x'], ['Timer brukt av staben', 'tidsbruk-undersøkelsen', '412', '286', '−31 % så langt', 'Tidsbruk · runde 1–2', '#2e7d4f', 'x'], ['Tilfredshet utstillere', '', '4,2', '—', 'måles etter festival', 'Undersøkelse', '#6b645c', 'x']],
+            empty: '', foot: 'Startverdier settes 1. kvartal 2027', side: { title: 'Sammenlign med i fjor', body: 'Assistenten kan lage sammendrag av endringene med lenker til hver kilde – klart for evalueringsmøtet.', action: 'Lag sammendrag', note: 'Legges i Utkast', done: 'Sammendrag lagt i Utkast' }, agents: [RAP] },
+          Utkast: { sub: 'Utkast Assistenten har laget for denne grenen. Ingenting sendes før du trykker Send.', chips: ['Nye', 'Alle', 'Sendt'], counts: [4, 11, 7], head: ['Utkast', 'Type', 'Bygget på', 'Laget', 'Status'], cols: 'minmax(0,2fr) 1fr 1.2fr .8fr 1fr',
+            rows: [['Sammendrag til mandagsmøtet', 'uke 39', 'Sammendrag', '12 kildeoppslag', '07:30', 'Nytt', '#6b5ca5', 'n'], ['Purring: utstillerinfo', '7 mottakere', 'Purring', 'Forespørsler', 'i går', 'Nytt', '#6b5ca5', 'n'], ['Svar til Lerøy om logo', '', 'E-post', 'Forespørsel #212', 'i går', 'Nytt', '#6b5ca5', 'n'], ['Oppgaver fra møtenotat 15. sep.', '6 forslag', 'Oppgaver', 'Notater', '16. sep.', 'Nytt', '#6b5ca5', 'n']],
+            empty: 'Ingen nye utkast.', foot: '4 nye', side: { title: 'Gå gjennom de 4 nye på fem minutter', body: 'Assistenten åpner ett av gangen med kildene ved siden av. Send, rediger eller forkast.', action: 'Start gjennomgang', note: 'Du sender – aldri Assistenten', done: 'Gjennomgang startet' }, agents: [RAP, PUR] },
+        },
+        watching: [
+          { a: PLAN, title: 'Beredskap: 3 blokkerte oppgaver før 2. okt.', how: 'Følger arbeidsplanen og svar fra Bergen brannvesen', sources: ['Arbeidsplan', 'Forespørsel #198'], value: '11 dager', due: 'til festival', dueColor: '#c4643f' },
+          { a: PUR, title: 'Utstillerinfo fra 11 utstillere', how: 'Purrer automatisk til to purringer, så foreslår den at du ringer', sources: ['Forespørsler', 'Utstillerliste'], value: '4 / 11', due: 'svart siden fredag', dueColor: '#6b645c' },
+          { a: INN, title: 'Standkart til Maxprint', how: 'Sjekker plasseringer som bekreftes, og varsler når kartet kan låses', sources: ['Arbeidsplan', 'Aktører'], value: 'onsdag', due: 'frist for trykk', dueColor: '#8a6a1c' },
+          { a: RAP, title: 'Tidsbruk-undersøkelsen runde 2', how: 'Åpner annenhver mandag, kan utsettes én gang', sources: ['Tidsbruk', 'Systemaktivitet'], value: '3 / 5', due: 'har svart', dueColor: '#6b645c' },
+        ],
+        saved: '3,5 t',
+        answers: [
+          { match: /forfall|denne uken|uke/, lookups: 'Brukte 3 oppslag', text: 'Denne uken forfaller 23 oppgaver:\n• Teknisk 8 – strøm og vannposter er de kritiske\n• Kommunikasjon og presse 6 – standkart til Maxprint onsdag\n• Utstillere 5 – plasseringer som må bekreftes\n• Frivillige 4', sources: ['Arbeidsplan · uke 39', 'Områder'], action: { kind: 'Utkast', title: 'Sammendrag til mandagsmøtet', label: 'Lag sammendrag', done: 'Lagt i Utkast' } },
+          { match: /blokkert|beredskap/, lookups: 'Brukte 2 oppslag', text: 'Tre oppgaver i Beredskap er blokkert: brannvakt, rømningsplan og sanitetsavtale. Alle venter på svar fra Bergen brannvesen (forespørsel #198, sendt 4. sep., purret én gang). Matthijs er ansvarlig.', sources: ['Arbeidsplan · Beredskap', 'Forespørsel #198'], action: { kind: 'Direkte · kan angres', title: 'Eskaler til Matthijs med frist onsdag', label: 'Eskaler', done: 'Eskalert – Matthijs varslet' } },
+          { match: /endret|fredag/, lookups: 'Brukte 4 oppslag', text: 'Siden fredag kl. 16:\n• 14 oppgaver fullført, 3 nye forfalt\n• 4 utstillere leverte info, 3 skjema lest inn automatisk\n• Lerøy bekreftet hovedscenen\n• Planagenten foreslo 2 fristflyttinger (venter på deg)', sources: ['Revisjonslogg', 'Forespørsler'] },
+          { match: /maxprint|standkart/, lookups: 'Brukte 2 oppslag', text: 'Maxprint trenger standkartet innen onsdag 24. sep. for å rekke trykk. Kartet avhenger av 3 ubekreftede plasseringer i Torgallmenningen (Kvam Sider, Lofthus Gard, Hardanger Saft).', sources: ['Arbeidsplan · Kommunikasjon', 'Aktører'], action: { kind: 'Direkte · kan angres', title: 'Sett frist for de 3 plasseringene til tirsdag', label: 'Sett frist', done: 'Frist satt til 23. sep.' } },
+        ],
+      },
+      kyst: {
+        name: 'Smak av kysten', type: 'Nettverk', edition: '2027', color: '#8a5a2b', icon: '◎',
+        nav: ['Hjem', 'Medlemmer', 'Samlinger', 'Partnere', 'Evaluering', 'Utkast', 'Assistenten'], counts: { Medlemmer: 8, Samlinger: 14 },
+        alert: { icon: '◎', bg: '#f3ebe2', fg: '#8a5a2b', text: '8 medlemmer har ikke deltatt på noe siden 2025 – oppfølging anbefales før Inspirasjonssamlingen.' },
+        feedMeta: 'siden fredag · 9 handlinger',
+        feed: [
+          { a: SAM, tag: 'Samlinger · purret', text: 'Purret de 14 som ikke har svart på Inspirasjonssamlingen 12. mars. 6 har svart i morges.', screen: 'Samlinger' },
+          { a: MED, tag: 'Medlemmer · funn', text: 'Fant 8 medlemmer uten aktivitet siste 12 måneder. Lengst siden: Fjordfisk Solund (feb. 2025).', yourTurn: true, screen: 'Medlemmer' },
+          { a: RAP, tag: 'Evaluering · klart', text: 'Medlemsundersøkelsen 2026 er lukket med 71 % svar. Temaanalysen av 12 fritekstsvar er klar.', yourTurn: true, screen: 'Evaluering' },
+          { a: PART, tag: 'Partnere · sjekk', text: 'Avtalen med Innovasjon Norge går ut 31. des. Rapportfrist 15. nov.', screen: 'Partnere' },
+        ],
+        stats: [{ value: '60', label: 'medlemmer', screen: 'Medlemmer' }, { value: '48', label: 'aktive siste 12 mnd', delta: '80 %', deltaColor: '#2e7d4f', screen: 'Medlemmer' }, { value: '8', label: 'inaktive', screen: 'Medlemmer' }, { value: '4', label: 'samlinger 2027', screen: 'Samlinger' }, { value: '71 %', label: 'svarte på undersøkelsen', screen: 'Evaluering' }],
+        greetingSub: 'Nettverket har 60 medlemmer i 6 regioner. Agentene har purret og registrert siden fredag – to saker trenger deg.',
+        prompts: ['Hvem har vært inaktive i 12 måneder?', 'Registrer deltakelse fra listen', 'Hva sa medlemmene i fritekst?'],
+        cards: [
+          { kind: 'Oppfølging', dot: '#8a5a2b', title: '8 medlemmer har ikke deltatt på noe siden 2025', why: 'Lengst siden: Fjordfisk Solund (feb. 2025). Fem er produsenter i Sogn – vurder en regional samling.', source: 'Medlemmer · Inaktive', screen: 'Medlemmer' },
+          { kind: 'Samling', dot: '#c4643f', title: 'Inspirasjonssamling 12. mars: 23 påmeldt, 8 har ikke svart', why: 'Svarfristen var i går. De 14 fikk purring automatisk i morges, 6 har svart.', source: 'Samlinger · Inspirasjonssamling', screen: 'Samlinger' },
+          { kind: 'Evaluering', dot: '#8a6a1c', title: 'Medlemsundersøkelsen 2026 er lukket – 71 % svarte', why: '43 av 60 svarte, 12 skrev fritekst. Temaanalysen er klar til gjennomgang.', source: 'Evaluering · Medlemsundersøkelsen', screen: 'Evaluering' },
+        ],
+        agents: [Object.assign({ count: 2, now: 'Regner engasjement 2026 per medlem – 3 nye deltakelser i dag.' }, MED), Object.assign({ count: 3, now: 'Teller påmeldinger til Inspirasjonssamlingen – 23 så langt.' }, SAM), Object.assign({ count: 2, now: 'Minner om rapport til Innovasjon Norge 15. nov.' }, PART), Object.assign({ count: 1, now: 'Temaanalysen av fritekst er oppdatert 07:30.' }, RAP)],
+        tables: {
+          Medlemmer: { sub: 'Gruppert på kategori. Engasjement teller samlinger, svar og festivaldeltakelse. Avsluttede (4) er skjult.', chips: ['Alle', 'Inaktive', 'Produsenter', 'Vestland'], counts: [60, 8, 22, 31], head: ['Medlem', 'Region', 'Medlem siden', 'Engasjement 2026', 'Siste aktivitet'], cols: 'minmax(0,2fr) 1fr .9fr 1.1fr 1fr',
+            rows: [['Fjordfisk Solund', 'Kari Steinsund · produsent', 'Sogn', '2019', '0 ·······', 'feb. 2025', '#c4643f', 'i'], ['Lofthus Gard Sider', 'Ola Lofthus · produsent', 'Hardanger', '2017', '7 ●●●●●●●', 'i går', '#2e7d4f', 'a'], ['Kvam Sider', 'Anne Kvam · produsent', 'Hardanger', '2020', '5 ●●●●●··', '12. sep.', '#2e7d4f', 'a'], ['Hjelmeland Gardsysteri', 'produsent', 'Ryfylke', '2018', '1 ●······', 'mars 2025', '#c4643f', 'i'], ['Cornelius Sjømatrestaurant', 'serveringssted', 'Bergen', '2021', '4 ●●●●···', '3. sep.', '#2e7d4f', 'a'], ['Havbruksskulen Austevoll', 'skole', 'Sunnhordland', '2022', '2 ●●·····', 'juni', '#8a6a1c', 'a']],
+            empty: 'Alle medlemmer har vært aktive siste 12 måneder.', foot: 'Viser 6 av 60 · 4 avsluttede skjult', side: { title: 'Lag oppfølgingsutkast til de 8 inaktive', body: 'Ett personlig utkast per medlem, bygget på «Hva Matarena gjorde med dere i 2026». Du leser og sender.', action: 'Lag 8 utkast', note: 'Legges i Utkast', done: '8 oppfølgingsutkast lagt i Utkast' }, agents: [MED, PUR] },
+          Samlinger: { sub: 'Samlinger og aktiviteter 2027. Registrert deltakelse skriver engasjement på medlemmene.', chips: ['Kommende', 'Alle', 'Uten påmeldte'], counts: [3, 6, 2], head: ['Samling', 'Dato', 'Sted', 'Påmeldte · deltok', 'Status'], cols: 'minmax(0,2fr) .9fr 1fr 1.1fr 1fr',
+            rows: [['Inspirasjonssamling', 'koblet forespørsel #44', '12. mars', 'Bergen · Cornelius', '23 · —', '8 uten svar', '#c4643f', 'k'], ['Produsentsamling Sogn', 'foreslått av Medlemsagent', 'april', 'Sogndal', '— · —', 'Forslag', '#6b5ca5', 'k'], ['Studietur Nordland', '', '2.–4. juni', 'Lofoten', '0 · —', 'Åpner i april', '#6b645c', 'k'], ['Fagsamling sjømat', 'sammen med One Ocean Week', '14. april', 'Bergen', '0 · —', 'Åpner i februar', '#6b645c', 'k'], ['Årsmøte 2026', 'gjennomført', '11. sep.', 'Bergen', '38 · 38', 'Registrert', '#2e7d4f', 'k']],
+            empty: 'Ingen samlinger.', foot: '5 av 6', side: { title: 'Registrer deltakelse fra listen', body: 'Årsmøtet 11. sep.: 38 av 38 påmeldte er avkrysset fra CSV-en. Bekreft, så oppdateres engasjement på 38 medlemmer.', action: 'Registrer 38 deltakelser', note: 'Gjøres direkte · kan angres', done: '38 deltakelser registrert' }, agents: [SAM, MED] },
+          Partnere: { sub: 'Tre partneravtaler i nettverket. Hele partneroversikten ligger på organisasjonsnivå.', chips: ['Aktive', 'Alle'], counts: [3, 3], head: ['Partner', 'Omfang', 'Periode', 'Leveranser', 'Status'], cols: 'minmax(0,1.6fr) 1.4fr 1fr 1fr 1fr',
+            rows: [['Innovasjon Norge', 'tilskudd nettverksdrift', '1,2 mill.', '2025–2026', 'Rapport 15. nov.', 'Går ut 31. des.', '#8a6a1c', 'p'], ['Lerøy', 'råvarer til samlinger', 'in kind', '2026–2027', '2 av 4 levert', 'Aktiv', '#2e7d4f', 'p'], ['Vestland fylkeskommune', 'regional utvikling', '400 000', '2027', 'Halvårsrapport', 'Aktiv', '#2e7d4f', 'p']],
+            empty: '', foot: '3 avtaler', side: { title: 'Start rapporten til Innovasjon Norge nå', body: 'Fristen er 15. nov. Assistenten har nøkkeltall, samlinger og undersøkelsen klare – første utkast tar ett minutt.', action: 'Lag rapportutkast', note: 'Legges i Utkast', done: 'Rapportutkast lagt i Utkast' }, agents: [PART, RAP] },
+          Evaluering: { sub: 'Låste kjernespørsmål år for år. Temaanalyse av fritekst under.', chips: ['2026', '2025', 'Temaer'], counts: [43, 39, 6], head: ['Spørsmål', '2025', '2026', 'Endring', 'Svar'], cols: 'minmax(0,2fr) .7fr .7fr 1fr 1fr',
+            rows: [['Verdi av medlemskapet (1–5)', 'låst kjernespørsmål', '3,9', '4,1', '+0,2', '43 av 60', '#2e7d4f', 'e'], ['Vil anbefale (0–10)', '', '7,8', '8,2', '+0,4', '43 av 60', '#2e7d4f', 'e'], ['Vil fornye', '', '88 %', '91 %', '+3', '43 av 60', '#2e7d4f', 'e'], ['Tema: flere regionale samlinger', 'fra fritekst', '—', '7 nevner', 'nytt', '12 fritekst', '#6b5ca5', 'e'], ['Tema: hjelp til salg og distribusjon', 'fra fritekst', '—', '5 nevner', 'nytt', '12 fritekst', '#6b5ca5', 'e']],
+            empty: '', foot: 'Svarprosent 71 % · lukket 15. sep.', side: { title: 'Sju medlemmer ønsker regionale samlinger', body: 'Fem av dem er i Sogn – samme gruppe som er inaktiv. Én produsentsamling i Sogndal svarer på begge deler.', action: 'Foreslå samling', note: 'Legges som forslag i Samlinger', done: 'Forslag lagt i Samlinger' }, agents: [RAP, MED] },
+          Utkast: { sub: 'Utkast Assistenten har laget for nettverket.', chips: ['Nye', 'Alle'], counts: [2, 5], head: ['Utkast', 'Type', 'Bygget på', 'Laget', 'Status'], cols: 'minmax(0,2fr) 1fr 1.2fr .8fr 1fr',
+            rows: [['Purring: Inspirasjonssamling', '14 mottakere', 'Purring', 'Samlinger', 'i dag', 'Sendt', '#2e7d4f', 'n'], ['Temaanalyse fritekst 2026', '', 'Sammendrag', 'Evaluering', '07:30', 'Nytt', '#6b5ca5', 'n'], ['Invitasjon: Produsentsamling Sogn', 'forslag', 'Invitasjon', 'Medlemmer · Evaluering', 'i går', 'Nytt', '#6b5ca5', 'n']],
+            empty: 'Ingen nye utkast.', foot: '2 nye', side: { title: 'Gå gjennom 2 nye utkast', body: 'Temaanalysen og invitasjonen henger sammen – les dem etter hverandre.', action: 'Start gjennomgang', note: 'Du sender – aldri Assistenten', done: 'Gjennomgang startet' }, agents: [RAP] },
+        },
+        watching: [
+          { a: MED, title: '8 inaktive medlemmer', how: 'Regner som inaktiv etter 12 måneder uten samling, svar eller festival', sources: ['Medlemmer', 'Engasjement'], value: '8 / 60', due: 'lengst: feb. 2025', dueColor: '#c4643f' },
+          { a: SAM, title: 'Inspirasjonssamling 12. mars', how: 'Purrer ubesvarte, teller påmeldte, registrerer oppmøte etterpå', sources: ['Samlinger', 'Forespørsel #44'], value: '23', due: '8 uten svar', dueColor: '#8a6a1c' },
+          { a: PART, title: 'Avtale med Innovasjon Norge', how: 'Følger rapportfrist og utløp', sources: ['Partnere'], value: '15. nov.', due: 'rapportfrist', dueColor: '#8a6a1c' },
+        ],
+        saved: '2,1 t',
+        answers: [
+          { match: /inaktiv|12 måned/, lookups: 'Brukte 2 oppslag', text: '8 medlemmer har ingen aktivitet siste 12 måneder:\n• Fjordfisk Solund – feb. 2025\n• Hjelmeland Gardsysteri – mars 2025\n• Balestrand Bær, Vik Ysteri, Leikanger Frukt – vår 2025\n• 3 til i Sunnfjord\nFem av åtte er produsenter i Sogn.', sources: ['Medlemmer · Inaktive', 'Engasjement 2026'], action: { kind: 'Utkast', title: 'Oppfølgingsutkast til 8 medlemmer', label: 'Lag 8 utkast', done: 'Lagt i Utkast' } },
+          { match: /registrer|deltakelse|listen/, lookups: 'Brukte 1 oppslag', text: 'Årsmøtet 11. sep.: 38 av 38 påmeldte er avkrysset fra CSV-en du lastet opp. Bekreft, så skrives engasjement på alle 38.', sources: ['Samlinger · Årsmøte'], action: { kind: 'Direkte · kan angres', title: 'Registrer 38 deltakelser', label: 'Registrer', done: '38 deltakelser registrert' } },
+          { match: /fritekst|sa medlemmene|undersøk/, lookups: 'Brukte 2 oppslag', text: '12 skrev fritekst. Tre temaer går igjen:\n• Flere regionale samlinger (7)\n• Hjelp til salg og distribusjon (5)\n• Mer om emballasje og merking (3)', sources: ['Evaluering · Fritekst'] },
+        ],
+      },
+      lokal: {
+        name: 'Lokalmat 2.0 Møre og Romsdal', type: 'Prosjekt', edition: '2027–29', color: '#a8631a', icon: '◆',
+        nav: ['Hjem', 'Milepæler', 'Arbeidsplan', 'Koblede nettverk', 'Rapportering', 'Assistenten'], counts: { Milepæler: 1 },
+        alert: { icon: '!', bg: '#fbeae8', fg: '#b3261e', text: 'Milepælen «Rekruttere 20 produsenter» forfalt 15. sep. – 14 av 20 er nådd.' },
+        feedMeta: 'siden fredag · 6 handlinger',
+        feed: [
+          { a: MIL, tag: 'Milepæler · forsinket', text: '«Rekruttere 20 produsenter» forfalt 15. sep. med 14 av 20. Neste milepæl 15. mars har 5 åpne oppgaver.', yourTurn: true, screen: 'Milepæler' },
+          { a: KOB, tag: 'Koblede nettverk', text: 'Koblet 2 nye medlemmer til prosjektet – begge via Smak fra Vest. 14 rekrutterte totalt.', screen: 'Koblede nettverk' },
+          { a: RAP, tag: 'Rapportering · utkast', text: 'Halvårsrapport til fylkeskommunen er fylt ut med timer fra tidsbruk-undersøkelsen. Klar for gjennomlesning.', yourTurn: true, screen: 'Rapportering' },
+          { a: PUR, tag: 'Forespørsler · purret', text: 'Purret 2 partnere på innspill til handlingsplanen – frist fredag.', screen: 'Arbeidsplan' },
+        ],
+        stats: [{ value: '15. mars', label: 'neste milepæl', screen: 'Milepæler' }, { value: '1', label: 'forfalt milepæl', screen: 'Milepæler' }, { value: '14 / 20', label: 'produsenter rekruttert', screen: 'Koblede nettverk' }, { value: '12', label: 'åpne oppgaver', screen: 'Arbeidsplan' }, { value: '2', label: 'rapporter', screen: 'Rapportering' }],
+        greetingSub: 'Prosjektet er i år 1 av 3. Én milepæl er forfalt – det er det eneste røde. Agentene følger rekruttering og rapportering.',
+        prompts: ['Hva må skje før neste milepæl?', 'Hvor mange er rekruttert?', 'Status på halvårsrapporten'],
+        cards: [
+          { kind: 'Kritisk · Milepæl forfalt', dot: '#b3261e', title: '«Rekruttere 20 produsenter» forfalt 15. sep. – 14 nådd', why: 'Seks mangler. Koblingsagenten har funnet 9 kandidater i Smak fra Vest som ikke er spurt.', source: 'Milepæler · M2', screen: 'Milepæler' },
+          { kind: 'Neste milepæl', dot: '#a8631a', title: '5 oppgaver og 2 ubesvarte forespørsler før 15. mars', why: 'To frister ligger etter milepælen. Planagenten foreslår å flytte dem til før 15. mars.', source: 'Milepæler · M3', screen: 'Milepæler' },
+          { kind: 'Rapport', dot: '#8a6a1c', title: 'Halvårsrapport til fylkeskommunen er klar til lesing', why: 'Frist 1. okt. Bygget på milepæler, 12 oppgaver og nøkkeltall. Timer fra tidsbruk-undersøkelsen.', source: 'Rapportering', screen: 'Rapportering' },
+        ],
+        agents: [Object.assign({ count: 3, now: 'Sjekker avhengigheter før 15. mars – 2 frister ligger etter.' }, MIL), Object.assign({ count: 4, now: 'Fant 9 kandidater i Smak fra Vest som ikke er spurt.' }, KOB), Object.assign({ count: 2, now: 'Halvårsrapporten er klar for gjennomlesning.' }, RAP), Object.assign({ count: 3, now: 'Venter på svar fra 2 partnere – neste purring torsdag.' }, PUR)],
+        tables: {
+          Milepæler: { sub: 'Tidslinje 2027–29. Klikk en milepæl for å filtrere arbeidsplanen. Den forfalte er den eneste røde.', chips: ['Alle', 'Kommende', 'Nådd'], counts: [6, 4, 1], head: ['Milepæl', 'Dato', 'Ansvarlig', 'Koblede oppgaver', 'Status'], cols: 'minmax(0,2.2fr) .9fr 1fr 1fr 1fr',
+            rows: [['M1 · Prosjektstart og handlingsplan', '', '1. mars 2026', 'Maria', '8 · alle ferdig', 'Nådd', '#2e7d4f', 'm'], ['M2 · Rekruttere 20 produsenter', '14 av 20', '15. sep. 2026', 'Maria', '3 åpne', 'Forfalt', '#b3261e', 'm'], ['M3 · Første fellesleveranse til Coop', '', '15. mars 2027', 'Ingerid', '5 åpne · 2 forespørsler', 'Neste', '#a8631a', 'm'], ['M4 · Midtveisevaluering', '', '1. sep. 2027', 'Maria', '0', 'Planlagt', '#6b645c', 'm'], ['M5 · Distribusjonsavtale region', '', '1. mars 2028', 'Maria', '0', 'Planlagt', '#6b645c', 'm'], ['M6 · Sluttrapport', '', '1. des. 2029', 'Alexandra', '0', 'Planlagt', '#6b645c', 'm']],
+            empty: '', foot: '6 milepæler · 1 forfalt', side: { title: 'Flytt 2 frister til før 15. mars', body: '«Avtale med Coop» (20. mars) og «Emballasjeprøver» (18. mars) må være ferdige før M3. Begge kan flyttes én uke frem.', action: 'Flytt 2 frister', note: 'Gjøres direkte · kan angres', done: '2 frister flyttet til før 15. mars' }, agents: [MIL, PLAN] },
+          Arbeidsplan: { sub: '12 åpne oppgaver. Filtrert på milepæl når du kommer fra Milepæler.', chips: ['Alle', 'Før M3', 'Forfalt'], counts: [12, 5, 2], head: ['Oppgave', 'Milepæl', 'Ansvarlig', 'Frist', 'Status'], cols: 'minmax(0,2.2fr) .9fr 1fr .9fr 1fr',
+            rows: [['Avtale med Coop Vest', '', 'M3', 'Ingerid', '20. mars', 'Etter milepæl', '#a8631a', 't'], ['Emballasjeprøver fra 6 produsenter', '', 'M3', 'Maria', '18. mars', 'Etter milepæl', '#a8631a', 't'], ['Spørre 9 kandidater i Smak fra Vest', 'foreslått av Koblingsagent', 'M2', 'Maria', '1. okt.', 'Denne uken', '#8a6a1c', 't'], ['Innspill fra partnere til handlingsplan', '2 uten svar', 'M3', 'Maria', '26. sep.', 'Denne uken', '#8a6a1c', 't'], ['Logistikkplan Sunnmøre', '', 'M3', 'Ingen ansvarlig', '1. feb.', 'Uten ansvarlig', '#6b5ca5', 't']],
+            empty: '', foot: 'Viser 5 av 12', side: { title: 'Sett Ingerid som ansvarlig for logistikkplanen', body: 'Hun eier Coop-avtalen som avhenger av den. Ingen andre i prosjektet har kapasitet i februar.', action: 'Sett ansvarlig', note: 'Gjøres direkte · kan angres', done: 'Ingerid satt som ansvarlig' }, agents: [PLAN, PUR] },
+          'Koblede nettverk': { sub: 'Medlemmer rekruttert gjennom prosjektet: 14 (9 Smak fra Vest, 5 Smak av kysten). Detaljer finnes i nettverkets gren.', chips: ['Alle', 'Smak fra Vest', 'Smak av kysten'], counts: [14, 9, 5], head: ['Medlem', 'Nettverk', 'Rekruttert', 'Kategori', 'Status'], cols: 'minmax(0,2fr) 1.1fr .9fr 1fr 1fr',
+            rows: [['Stranda Gardsmat', '', 'Smak fra Vest', 'mai 2026', 'Produsent', 'Aktiv', '#2e7d4f', 'n'], ['Sunnmøre Sjømat', '', 'Smak av kysten', 'juni 2026', 'Produsent', 'Aktiv', '#2e7d4f', 'n'], ['Valldal Bær', '', 'Smak fra Vest', 'aug. 2026', 'Produsent', 'Aktiv', '#2e7d4f', 'n'], ['Ørsta Ysteri', 'koblet i dag', 'Smak fra Vest', 'sep. 2026', 'Produsent', 'Ny', '#6b5ca5', 'n'], ['Nordmøre Kjøtt', 'koblet i dag', 'Smak fra Vest', 'sep. 2026', 'Produsent', 'Ny', '#6b5ca5', 'n']],
+            empty: '', foot: 'Viser 5 av 14 · navn vises fordi du er medlem av begge nettverk', side: { title: '9 kandidater i Smak fra Vest er ikke spurt', body: 'Alle er produsenter i Møre og Romsdal med aktivitet i 2026. Én felles invitasjon til prosjektet lukker M2.', action: 'Lag invitasjon', note: 'Legges i Utkast', done: 'Invitasjon til 9 lagt i Utkast' }, agents: [KOB, MED] },
+          Rapportering: { sub: 'Rapporter til tilskuddsgivere. Utkast bygges på milepæler, oppgaver og nøkkeltall.', chips: ['Kommende', 'Alle'], counts: [2, 3], head: ['Rapport', 'Til', 'Frist', 'Ansvarlig', 'Status'], cols: 'minmax(0,2fr) 1.2fr .9fr 1fr 1fr',
+            rows: [['Halvårsrapport H1 2026', 'utkast klart 07:30', 'Møre og Romsdal fylkeskommune', '1. okt.', 'Maria', 'Utkast klart', '#6b5ca5', 'r'], ['Årsrapport 2026', '', 'Innovasjon Norge', '31. jan.', 'Maria', 'Ikke startet', '#6b645c', 'r'], ['Oppstartsrapport', 'levert', 'Møre og Romsdal fylkeskommune', '1. apr. 2026', 'Maria', 'Levert', '#2e7d4f', 'r']],
+            empty: '', foot: '3 rapporter', side: { title: 'Les halvårsrapporten – 6 minutter', body: 'Alle tall er lenket til kilden. Den forfalte milepælen er forklart i eget avsnitt med tiltak.', action: 'Åpne utkastet', note: 'Du sender – aldri Assistenten', done: 'Utkastet er åpnet' }, agents: [RAP, MIL] },
+        },
+        watching: [
+          { a: MIL, title: 'M3 · Første fellesleveranse til Coop, 15. mars', how: 'Følger 5 åpne oppgaver og 2 forespørsler, varsler når frister ligger etter milepælen', sources: ['Milepæler', 'Arbeidsplan'], value: '167 dager', due: 'igjen', dueColor: '#6b645c' },
+          { a: KOB, title: 'Rekruttering til 20 produsenter', how: 'Ser etter kandidater i koblede nettverk du er medlem av', sources: ['Smak fra Vest', 'Smak av kysten'], value: '14 / 20', due: 'M2 forfalt 15. sep.', dueColor: '#b3261e' },
+          { a: RAP, title: 'Halvårsrapport til fylkeskommunen', how: 'Bygger utkast på milepæler, oppgaver, nøkkeltall og timer', sources: ['Rapportering', 'Tidsbruk'], value: '1. okt.', due: 'frist', dueColor: '#8a6a1c' },
+        ],
+        saved: '1,8 t',
+        answers: [
+          { match: /milepæl|neste|mars/, lookups: 'Brukte 3 oppslag', text: 'Før M3 (15. mars) gjenstår:\n• 5 åpne oppgaver – 2 har frist etter milepælen (Coop-avtale 20. mars, emballasjeprøver 18. mars)\n• 2 ubesvarte forespørsler til partnere om handlingsplanen', sources: ['Milepæler · M3', 'Arbeidsplan', 'Forespørsler'], action: { kind: 'Direkte · kan angres', title: 'Flytt 2 frister til før 15. mars', label: 'Flytt frister', done: '2 frister flyttet' } },
+          { match: /rekrutter|hvor mange/, lookups: 'Brukte 2 oppslag', text: '14 av 20 produsenter er rekruttert: 9 via Smak fra Vest, 5 via Smak av kysten. 2 ble koblet i dag. Koblingsagenten har funnet 9 kandidater som ikke er spurt.', sources: ['Koblede nettverk'], action: { kind: 'Utkast', title: 'Invitasjon til 9 kandidater', label: 'Lag invitasjon', done: 'Lagt i Utkast' } },
+          { match: /rapport/, lookups: 'Brukte 2 oppslag', text: 'Halvårsrapporten til fylkeskommunen er klar til lesing – frist 1. okt. Den forklarer den forfalte milepælen i eget avsnitt. Årsrapporten til Innovasjon Norge (31. jan.) er ikke startet.', sources: ['Rapportering'] },
+        ],
+      },
+      admin: {
+        name: 'Administrasjon', type: 'Organisasjonsnivå', edition: 'Matarena AS', color: '#6b645c', icon: '■',
+        nav: ['Styrerapport', 'På tvers', 'Partneroversikt', 'Grener', 'Assistenten'], counts: {}, home: 'Styrerapport',
+        alert: {}, feed: [], stats: [], cards: [], agents: [], prompts: ['Lag utkast til styrenotat', 'Hvilke grener har forfalte oppgaver?', 'Hvor mye tid er spart i H2?'],
+        greetingSub: '', feedMeta: '',
+        tables: {
+          Styrerapport: { sub: 'Eksempeldata – startverdier settes 1. kvartal 2027. Rader kan foldes ut til søylepar. Ansvarlig: Alexandra · Digitaliseringsansvarlig.', chips: ['H2 2026', 'H1 2027', 'År 2027'], counts: [12, 12, 12], head: ['Område og indikator', 'Start Q1 2027', 'Nå', 'Endring', 'Kilde'], cols: 'minmax(0,2.2fr) .9fr .8fr 1fr 1.2fr',
+            rows: [['Produsenter nådd', 'alle grener', '—', '312', 'startverdi', 'Aktørregister', '#6b645c', 's'], ['Medlemmer i nettverkene', 'Smak av kysten · Smak fra Vest', '—', '105', 'startverdi', 'Medlemmer', '#6b645c', 's'], ['Aktive medlemmer siste 12 mnd', '', '—', '84 (80 %)', 'startverdi', 'Engasjement', '#6b645c', 's'], ['Timer brukt av staben per uke', 'tidsbruk-undersøkelsen', '—', '138', '−31 % mot 2025', 'Tidsbruk · runde 1–2', '#2e7d4f', 's'], ['Tilfredshet per festival', 'Bergen Matfestival 2026', '—', '4,2', 'måles i okt.', 'Undersøkelser', '#6b645c', 's'], ['Forfalte oppgaver på tvers', '', '—', '27', '19 BMF · 6 Lokalmat · 2 andre', 'Arbeidsplaner', '#c4643f', 's'], ['Handlinger gjort av agenter', 'denne måneden', '—', '412', 'systemaktivitet', 'Logg', '#6b645c', 's']],
+            empty: '', foot: 'Eksporter PDF · CSV', side: { title: 'Lag utkast til styrenotat for H2 2026', body: 'Første avsnitt skrives fra denne tabellen; alle tall lenkes til raden de kommer fra. Leser-rollen ser ikke denne knappen.', action: 'Lag styrenotat', note: 'Legges i Utkast', done: 'Styrenotat lagt i Utkast' }, agents: [RAP] },
+          'På tvers': { sub: 'Aggregater per gren. Klikkbare bare der du er medlem.', chips: ['Alle typer', 'Festivaler', 'Nettverk', 'Prosjekter'], counts: [10, 5, 2, 2], head: ['Gren', 'Type', 'Åpne oppgaver', 'Forfalt', 'Status'], cols: 'minmax(0,2fr) 1fr 1fr .8fr 1fr',
+            rows: [['Bergen Matfestival', '2026 · 11 dager igjen', 'Festival', '66', '19', 'Aktiv', '#c4643f', 'g'], ['Smak av kysten', '60 medlemmer', 'Nettverk', '9', '0', 'Aktiv', '#2e7d4f', 'g'], ['Smak fra Vest', '45 medlemmer', 'Nettverk', '6', '0', 'Aktiv', '#2e7d4f', 'g'], ['Lokalmat 2.0 Møre og Romsdal', '2027–29', 'Prosjekt', '12', '6', '1 forfalt milepæl', '#b3261e', 'g'], ['Sjømatspire', '2026/27 · 40 skolebesøk', 'Skoleprogram', '18', '2', 'Aktiv', '#2e7d4f', 'g'], ['Bergen Sjømatfestival', '2027 · kopiert fra BMF', 'Festival', '98', '0', 'Gå gjennom', '#6b5ca5', 'g'], ['Oslo Sjømatfestival', 'jan. 2027', 'Festival', '10', '0', 'Innhenting fra feb.', '#6b645c', 'g'], ['One Ocean Week', 'apr. 2027', 'Festival', '6', '0', 'Aktiv', '#2e7d4f', 'g'], ['Norsk Siderfestival', '2027', 'Festival', '10', '0', 'Aktiv', '#2e7d4f', 'g'], ['Møteplass Mat', 'ikke opprettet', 'Prosjekt', '—', '—', 'Vurderes av styret', '#6b645c', 'g']],
+            empty: '', foot: 'Tidsbruk-undersøkelsen: 11 av 14 har svart denne runden', side: { title: 'Bergen Sjømatfestival har 98 oppgaver «ikke startet»', body: 'Arbeidsplanen er kopiert fra BMF 2026. Marita kan gå gjennom dem områdevis – Assistenten foreslår hvilke som kan strykes.', action: 'Be Marita gå gjennom', note: 'Sender oppgave · kan angres', done: 'Oppgave sendt til Marita' }, agents: [PLAN, RAP] },
+          Partneroversikt: { sub: 'Sju avtaler gruppert på partner.', chips: ['Alle', 'Går ut 2026'], counts: [7, 2], head: ['Partner', 'Avtale', 'Gren', 'Periode', 'Status'], cols: 'minmax(0,1.6fr) 1.4fr 1.2fr .9fr 1fr',
+            rows: [['Lerøy', '3 avtaler', 'Hovedscene · råvarer · samarbeid', 'BMF · Smak av kysten · One Ocean Week', '2026–27', 'Aktiv', '#2e7d4f', 'p'], ['Innovasjon Norge', 'tilskudd', 'Nettverksdrift', 'Smak av kysten', '2025–26', 'Går ut 31. des.', '#8a6a1c', 'p'], ['Vestland fylkeskommune', '', 'Regional utvikling', 'Smak av kysten · Smak fra Vest', '2027', 'Aktiv', '#2e7d4f', 'p'], ['Møre og Romsdal fylkeskommune', '', 'Lokalmat 2.0', 'Lokalmat 2.0', '2027–29', 'Aktiv', '#2e7d4f', 'p'], ['Bergen kommune', '', 'Festivalstøtte', 'BMF · Bergen Sjømatfestival', '2026', 'Går ut 31. des.', '#8a6a1c', 'p']],
+            empty: '', foot: '7 avtaler · 5 partnere', side: { title: 'To avtaler går ut 31. des.', body: 'Innovasjon Norge og Bergen kommune. Begge trenger rapport før fornyelse – Assistenten kan starte begge utkastene.', action: 'Lag 2 rapportutkast', note: 'Legges i Utkast', done: '2 rapportutkast lagt i Utkast' }, agents: [PART, RAP] },
+          Grener: { sub: 'Ti grener i fire typer. Ny gren opprettes med en veiviser i åtte trinn.', chips: ['Alle', 'Festival', 'Skoleprogram', 'Nettverk', 'Prosjekt'], counts: [10, 5, 1, 2, 2], head: ['Gren', 'Type', 'Medlemmer', 'Utgave', 'Status'], cols: 'minmax(0,2fr) 1fr .9fr 1fr 1fr',
+            rows: [['Bergen Matfestival', '', 'Festival', '6', '2026 · 2027', 'Aktiv', '#2e7d4f', 'b'], ['Bergen Sjømatfestival', 'opprettet 1. sep.', 'Festival', '4', '2027', 'Gå gjennom', '#6b5ca5', 'b'], ['Oslo Sjømatfestival', '', 'Festival', '3', 'jan. 2027', 'Oppsett', '#6b645c', 'b'], ['Smak av kysten', '', 'Nettverk', '3', '2027', 'Aktiv', '#2e7d4f', 'b'], ['Lokalmat 2.0 Møre og Romsdal', '', 'Prosjekt', '3', '2027–29', 'Aktiv', '#2e7d4f', 'b'], ['Møteplass Mat', 'vurderes årlig av styret', 'Prosjekt', '—', '—', 'Ikke opprettet', '#6b645c', 'b']],
+            empty: '', foot: 'Viser 6 av 10 · Opprett gren', side: { title: 'Møteplass Mat kan opprettes på fem minutter', body: 'Veiviseren foreslår type Prosjekt, maler og isolasjonssjekk. Ingen andre grener kan se den.', action: 'Opprett gren', note: 'Kun administrator', done: 'Veiviseren er åpnet' }, agents: [PLAN] },
+        },
+        watching: [
+          { a: RAP, title: 'Styrerapport H2 2026', how: 'Samler aggregater fra alle grener – aldri detaljer', sources: ['Styrerapport', 'På tvers'], value: '12', due: 'indikatorer', dueColor: '#6b645c' },
+          { a: PART, title: 'To partneravtaler går ut 31. des.', how: 'Følger utløp og rapportfrister på tvers', sources: ['Partneroversikt'], value: '2', due: 'trenger rapport', dueColor: '#8a6a1c' },
+          { a: PLAN, title: 'Forfalte oppgaver på tvers', how: 'Teller per gren, foreslår omfordeling der du er medlem', sources: ['Arbeidsplaner'], value: '27', due: '19 i BMF', dueColor: '#c4643f' },
+        ],
+        saved: '9,4 t',
+        answers: [
+          { match: /styrenotat|notat/, lookups: 'Brukte 5 oppslag', text: 'Utkast til styrenotat H2 2026, første avsnitt:\n«Matarena nådde 312 produsenter og 105 nettverksmedlemmer (80 % aktive). Staben bruker 31 % færre timer per uke enn i 2025, målt i tidsbruk-undersøkelsen. 27 oppgaver er forfalt, 19 av dem i Bergen Matfestival 11 dager før åpning.»', sources: ['Styrerapport · rad 1–6'], action: { kind: 'Utkast', title: 'Styrenotat H2 2026', label: 'Åpne i Utkast', done: 'Lagt i Utkast' } },
+          { match: /forfalt|grener/, lookups: 'Brukte 1 oppslag', text: '27 forfalte oppgaver: Bergen Matfestival 19, Lokalmat 2.0 6 (og én forfalt milepæl), Sjømatspire 2.', sources: ['På tvers'] },
+          { match: /tid|spart|h2/, lookups: 'Brukte 2 oppslag', text: 'Anslått 9,4 timer spart denne uka på tvers av grenene. Tidsbruk-undersøkelsen (11 av 14 svar) viser 138 timer per uke mot 200 i 2025. Systemaktivitet: 412 agenthandlinger denne måneden.', sources: ['Tidsbruk', 'Systemaktivitet'] },
+          { match: /inaktiv|medlem/, lookups: 'Brukte 1 oppslag', text: 'Det har jeg ikke tilgang til fra organisasjonsnivå. Styrerapporten viser antall aktive medlemmer per nettverk – detaljer finnes i nettverkets gren.', sources: ['Styrerapport'] },
+        ],
+      },
+    };
+  }
+
+  renderVals() {
+    const S = this.state, D = this.data(), B = D[S.branch], U = D.users[S.user % D.users.length];
+    const homeScreen = B.home || 'Hjem';
+    const screen = B.nav.includes(S.screen) ? S.screen : homeScreen;
+    const isHome = screen === 'Hjem', isAssistant = screen === 'Assistenten', isTable = !isHome && !isAssistant;
+    const go = (sc) => () => this.go(sc);
+    const h = new Date().getHours();
+    const greeting = h < 10 ? 'God morgen' : h < 17 ? 'God dag' : 'God kveld';
+
+    const branchGroups = [['Festivaler', ['bmf']], ['Nettverk', ['kyst']], ['Prosjekter', ['lokal']], ['Organisasjon', ['admin']]].map(g => ({ label: g[0], items: g[1].map(id => ({ name: D[id].name, status: D[id].type + ' · ' + D[id].edition, color: D[id].color, bg: id === S.branch ? '#f5f2ec' : 'transparent', onSelect: () => { this.setState({ branch: id, branchMenuOpen: false, screen: D[id].home || 'Hjem', chip: 0, chat: [] }); window.scrollTo(0, 0); } })) }));
+    const otherBranches = [{ label: 'Skoleprogram', name: 'Sjømatspire' }];
+
+    const navItems = B.nav.map(l => { const active = l === screen; const isA = l === 'Assistenten'; return { label: isA ? '✦ Assistenten' : l, onSelect: go(l), bg: active ? (isA ? '#efebf8' : '#fff') : 'transparent', fg: active ? (isA ? '#6b5ca5' : '#2b2722') : (isA ? '#6b5ca5' : '#5d564f'), border: active ? (isA ? '#d3caea' : '#e3ddd2') : 'transparent', weight: active ? 600 : 500, count: B.counts[l] || 0, countBg: l === 'Utkast' ? '#6b5ca5' : '#c4643f' }; });
+
+    const feed = B.feed.filter((f, i) => !S.feedHidden[S.branch + i]).map((f, i) => ({ icon: f.a.icon, accent: f.a.color, bg: f.yourTurn ? '#fdf8f3' : '#fbfaf7', border: '#ece7de', tag: f.tag, text: f.text, yourTurn: !!f.yourTurn, onOpen: go(f.screen) }));
+    const cards = B.cards.filter((c, i) => !S.done[S.branch + i]).map((c, i) => ({ kind: c.kind, dot: c.dot, title: c.title, why: c.why, source: c.source, onOpen: go(c.screen),
+      onDone: () => { const k = S.branch + i; this.setState(s => ({ done: Object.assign({}, s.done, { [k]: true }) })); this.toast('Merket ferdig – «' + c.title.slice(0, 40) + '…»', () => this.setState(s => { const d = Object.assign({}, s.done); delete d[k]; return { done: d }; })); },
+      onSnooze: () => { const k = S.branch + i; this.setState(s => ({ done: Object.assign({}, s.done, { [k]: true }) })); this.toast('Utsatt til i morgen 07:30', () => this.setState(s => { const d = Object.assign({}, s.done); delete d[k]; return { done: d }; })); },
+      onDelegate: () => this.toast('Delegert til Marita – hun får det i sin morgenbrief', () => {}) }));
+    const pending = cards.length + feed.filter(f => f.yourTurn).length;
+
+    const T = isTable ? (B.tables[screen] || B.tables[Object.keys(B.tables)[0]]) : null;
+    let chips = [], rows = [];
+    if (T) {
+      chips = T.chips.map((c, i) => ({ label: c, count: T.counts[i], onSelect: () => this.setState({ chip: i }), bg: i === S.chip ? '#2b2722' : 'transparent', fg: i === S.chip ? '#fff' : '#4b463f', countBg: i === S.chip ? 'rgba(255,255,255,.18)' : '#f0ece5', countFg: i === S.chip ? '#fff' : '#5d564f' }));
+      const all = T.rows.map(r => ({ c0: r[0], c0sub: r[1], c1: r[2], c2: r[3], c3: r[4], c4: r[5], stateColor: r[6], onOpen: () => this.toast('Åpner «' + r[0] + '» i skuff – kommer i neste sjekkpunkt', () => {}) }));
+      const lc = T.chips[S.chip].toLowerCase();
+      rows = S.chip === 0 ? all : all.filter(r => [r.c4, r.c1, r.c2, r.c0sub].join(' ').toLowerCase().includes(lc.split(' ')[0]) || (lc === 'inaktive' && r.stateColor === '#c4643f') || (lc === 'forfalt' && ['#b3261e', '#c4643f'].includes(r.stateColor)) || (lc === 'mine' && r.c2 === U.name) || (lc === 'nye' && r.c4 === 'Nytt') || (lc === 'uten svar' && ['Ring', 'Uten svar'].includes(r.c4)) || (lc === 'purret 2+' && r.c3 === '2'));
+      if (!rows.length && S.chip !== 0 && !T.empty) rows = all;
+    }
+    const sideDone = S.chatActed['side' + S.branch + screen];
+    const sideAct = () => { if (!T) return; const k = 'side' + S.branch + screen; this.setState(s => ({ chatActed: Object.assign({}, s.chatActed, { [k]: true }) })); this.toast(T.side.done, () => this.setState(s => { const c = Object.assign({}, s.chatActed); delete c[k]; return { chatActed: c }; })); };
+
+    const chat = (S.chat.length ? S.chat : [{ id: 0, text: isHome || isAssistant ? 'Hei ' + U.name + '. ' + (B.greetingSub || 'Jeg svarer bare fra det du har tilgang til på organisasjonsnivå.') + '\nSpør meg, eller trykk på et forslag under.' : 'Du er i ' + screen + ' for ' + B.name + '. Jeg kan forklare rader, foreslå handlinger og lage utkast herfra.', lookups: 'Klar' }]).map(m => {
+      const acted = S.chatActed[m.id];
+      return { isUser: !!m.user, isBot: !m.user, text: m.text, lookups: m.lookups || 'Brukte 1 oppslag', sources: (m.sources || []).map(s => ({ label: s, onOpen: () => this.toast('Kilde: ' + s, () => {}) })), hasSources: !!(m.sources && m.sources.length), hasAction: !!m.action, actionKind: m.action ? m.action.kind : '', actionTitle: m.action ? m.action.title : '', actionLabel: m.action ? m.action.label : '', actionDoneText: m.action ? m.action.done : '', actionDone: !!acted, actionPending: !!m.action && !acted,
+        onAct: () => { this.setState(s => ({ chatActed: Object.assign({}, s.chatActed, { [m.id]: true }) })); this.toast(m.action.done, () => this.setState(s => { const c = Object.assign({}, s.chatActed); delete c[m.id]; return { chatActed: c }; })); },
+        onUndo: () => this.setState(s => { const c = Object.assign({}, s.chatActed); delete c[m.id]; return { chatActed: c }; }) };
+    });
+
+    return {
+      density: this.props.density ?? 'normal',
+      branchName: B.name, branchType: B.type, branchEdition: B.edition, branchColor: B.color, branchIcon: B.icon, branchMenuOpen: S.branchMenuOpen, branchGroups,
+      toggleBranchMenu: () => this.setState(s => ({ branchMenuOpen: !s.branchMenuOpen })),
+      navItems, userName: U.name, userInitials: U.initials, userColor: U.color, cycleUser: () => this.setState(s => ({ user: s.user + 1, done: {}, chat: [] })),
+      isHome, isTable, isAssistant, greeting, greetingSub: B.greetingSub,
+      alertIcon: B.alert.icon || '', alertBg: B.alert.bg || '#fff', alertFg: B.alert.fg || '#2b2722', alertText: B.alert.text || '',
+      feedVisible: feed.length > 0 && (this.props.showFeed ?? true), feedMeta: B.feedMeta, feed, dismissFeed: () => { const hid = {}; B.feed.forEach((f, i) => hid[S.branch + i] = true); this.setState(s => ({ feedHidden: Object.assign({}, s.feedHidden, hid) })); this.toast('Skjult til neste gang du er borte', () => this.setState(s => { const f = Object.assign({}, s.feedHidden); Object.keys(hid).forEach(k => delete f[k]); return { feedHidden: f }; })); },
+      stats: B.stats.map(s => Object.assign({}, s, { onOpen: go(s.screen), delta: s.delta || '', deltaColor: s.deltaColor || '#6b645c' })),
+      ask: S.ask, onAskChange: (e) => this.setState({ ask: e.target.value }), onAsk: (e) => { e.preventDefault(); if (S.ask.trim()) this.reply(S.ask.trim()); },
+      prompts: B.prompts.map(p => ({ text: p, onAsk: () => this.reply(p) })),
+      cardsSub: cards.length ? 'Assistenten har valgt de ' + cards.length + ' viktigste. Ta dem ovenfra og ned – ferdige forsvinner.' : 'Ingenting venter på deg akkurat nå.', cards, hasCards: cards.length > 0, noCards: cards.length === 0 && B.cards.length > 0, reviewLabel: 'Gå gjennom resten (' + Math.max(0, (B.counts.Arbeidsplan || 9) - 3) + ')', openReview: go(B.nav[1]),
+      agentsHeadline: B.agents.length + ' av ' + B.agents.length + ' agenter aktive', agents: B.agents.map(a => Object.assign({}, a, { onOpen: () => this.setState({ screen: 'Assistenten' }) })),
+      tableTitle: screen, tableSub: T ? T.sub : '', chips, tableCols: T ? T.cols : '2fr 1fr 1fr 1fr 1fr', tableHead: T ? T.head : [], tableRows: rows, tableEmpty: T ? rows.length === 0 : false, tableEmptyText: T ? T.empty : '', tableFoot: T ? T.foot : '', noop: (e) => e.preventDefault(),
+      sideTitle: T ? T.side.title : '', sideBody: T ? T.side.body : '', sideAction: T ? (sideDone ? '✓ ' + T.side.done : T.side.action) : '', sideNote: T ? T.side.note : '', sideAct, screenAgents: T ? T.agents.map(a => Object.assign({}, a, { now: (B.agents.find(x => x.name === a.name) || { now: 'Følger med på denne skjermen' }).now })) : [],
+      watching: B.watching.map(w => ({ icon: w.a.icon, color: w.a.color, title: w.title, how: w.how, sources: w.sources, value: w.value, due: w.due, dueColor: w.dueColor })), rules: D.rules, savedHours: B.saved,
+      pillVisible: !S.drawerOpen && (this.props.showPill ?? true), pendingCount: pending, pendingLabel: pending ? pending + ' trenger deg' : 'klar',
+      drawerOpen: S.drawerOpen, openDrawer: () => this.setState({ drawerOpen: true, branchMenuOpen: false }), closeDrawer: () => this.setState({ drawerOpen: false }), chat, thinking: S.thinking,
+      toastVisible: !!S.toast, toastText: S.toast ? S.toast.text : '', undoToast: () => { if (S.toast && S.toast.undo) S.toast.undo(); this.setState({ toast: null }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

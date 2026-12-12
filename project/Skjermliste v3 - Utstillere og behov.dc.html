@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Matarena-panelet v5 – oppfølging 9: skjermliste, manus 64–71 og feltkobling</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f0ece5;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#2b2722;font-size:17px;line-height:1.45}a{color:#c4643f;text-decoration:none}a:hover{text-decoration:underline}*{box-sizing:border-box}</style>
+</helmet>
+<div style="max-width:1080px;margin:0 auto;padding:36px 28px 72px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <div style="display:flex;align-items:center;gap:3px;font-size:14px;letter-spacing:.32em;font-weight:500;margin-bottom:16px"><span>MAT</span><span style="display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #2b2722;margin:0 2px 2px"></span><span>ARENA</span></div>
+    <h1 style="font-size:32px;font-weight:500;margin:0 0 8px;letter-spacing:-.01em;font-family:'Source Serif 4',Georgia,serif">Oppfølging 9 – Utstillerpåmelding via Checkin og behovsoversikt</h1>
+    <div style="color:#5d564f;max-width:800px;text-wrap:pretty">Én flyt fra invitasjon til leverandørliste for Bergen Matfestival 2027. Checkin eier påmeldingen, panelet leser og sammenstiller, medhjelperne inviterer, purrer og lager lister, mennesker sender. Alt er testdata. <a href="Matarena-panelet v5.dc.html">Åpne prototypen →</a> · <a href="Skjermliste v2.dc.html">Skjermliste v2</a> · <a href="Skjermliste.dc.html">Skjermliste v1</a></div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Flyten – seks steg</span><span style="color:#5d564f;font-size:15px">flytlinjen øverst i seksjonen</span></div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:32px 1.2fr 1.3fr 1fr 1.6fr;gap:14px;padding:10px 18px;border-bottom:1px solid #eee9e0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8a837b;font-weight:600"><span></span><span>Steg</span><span>Hvem</span><span>Hvor</span><span>Status som vises</span></div>
+      <sc-for list="{{ flow }}" as="f" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:32px 1.2fr 1.3fr 1fr 1.6fr;gap:14px;padding:11px 18px;border-bottom:1px solid #f0ece4;align-items:start;font-size:16px;line-height:1.45">
+          <span style="width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:{{ f.color }}">{{ f.n }}</span>
+          <span style="font-weight:500">{{ f.step }}</span><span style="color:#4b463f">{{ f.who }}</span><span style="color:#5d564f">{{ f.where }}</span><span style="color:#4b463f;font-size:15px">{{ f.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Skjermer i «Utstillere og behov»</span><span style="color:#5d564f;font-size:15px">ny inngang i Bergen Matfestival, etter Forespørsler</span></div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <sc-for list="{{ screens }}" as="s" hint-placeholder-count="12">
+        <div style="display:grid;grid-template-columns:230px 1fr 220px;gap:16px;padding:11px 18px;border-bottom:1px solid #f0ece4;font-size:16px;line-height:1.5">
+          <span style="font-weight:500">{{ s.name }}</span>
+          <span style="color:#4b463f;text-wrap:pretty">{{ s.what }}</span>
+          <span style="color:#5d564f;font-size:15px">{{ s.states }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Manus 64–71</span><span style="color:#5d564f;font-size:15px">manus 1–63 står i skjermliste v1 og v2 og i arbeidsøkt-dekket</span></div>
+    <div style="background:#fff;border:1px solid #d9d2ee;border-radius:14px;overflow:hidden">
+      <sc-for list="{{ scripts }}" as="m" hint-placeholder-count="8">
+        <div style="display:grid;grid-template-columns:44px 200px 1fr;gap:16px;padding:12px 18px;border-bottom:1px solid #f0ece4;font-size:16px;line-height:1.5">
+          <span style="font-weight:600;color:#6b5ca5">{{ m.n }}</span>
+          <span style="font-weight:500">{{ m.title }}<span style="display:block;font-size:14px;color:#8a837b;font-weight:400">{{ m.who }}</span></span>
+          <span style="color:#4b463f;text-wrap:pretty">{{ m.steps }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Feltkobling mot Checkin</span><span style="color:#5d564f;font-size:15px">til den som setter opp påmeldingsskjemaet i Checkin</span></div>
+    <div style="background:#fff;border:1px solid #ebe6dd;border-radius:14px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:150px 1.4fr 1.2fr 1fr 130px;gap:14px;padding:10px 18px;border-bottom:1px solid #eee9e0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8a837b;font-weight:600"><span>Del i Checkin</span><span>Felt i Checkin</span><span>Felt i panelet</span><span>Enhet / regel</span><span>Status</span></div>
+      <sc-for list="{{ fields }}" as="f" hint-placeholder-count="14">
+        <div style="display:grid;grid-template-columns:150px 1.4fr 1.2fr 1fr 130px;gap:14px;padding:10px 18px;border-bottom:1px solid #f0ece4;font-size:15px;line-height:1.45;align-items:start">
+          <span style="font-weight:500">{{ f.part }}</span><span style="color:#4b463f">{{ f.from }}</span><span style="color:#26221e">{{ f.to }}</span><span style="color:#5d564f">{{ f.rule }}</span><span style="font-weight:600;color:{{ f.color }}">{{ f.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:10px;padding:12px 16px;border-radius:12px;background:#fbf3e4;border:1px solid #e8d8b0;font-size:15px;color:#5a4610;line-height:1.5"><b>Må verifiseres før oppsett:</b> hvilke egendefinerte felt Checkin eksponerer i sitt API, og om betaling («Betalt») kan leses. Felt som ikke kan hentes, samles inn med panelets eget skjema på Din side. Synk hvert 15. minutt og ved webhook; treff på org.nr. → e-post → navn.</div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:22px;font-weight:500;font-family:'Source Serif 4',Georgia,serif">Tilstander som er bygd</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px">
+      <sc-for list="{{ states }}" as="s" hint-placeholder-count="12">
+        <div style="background:#fff;border:1px solid #ebe6dd;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.45"><span style="font-weight:500;display:block">{{ s.name }}</span><span style="color:#5d564f">{{ s.where }}</span></div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const flow = [['Invitasjon', 'Ingerid setter opp; Innhenteren sender og purrer', 'Forespørsler', 'Invitert · Åpnet · Påmeldt i Checkin · Avslått · Ikke svart · Mangler e-post', '#2e7d4f'], ['Påmelding', 'Utstilleren', 'Checkin', 'Påmeldt · Betalt (fra Checkin)', '#2e7d4f'], ['Synk', 'Panelet, automatisk', 'Utstillere og behov → Synk (og Koblinger → Checkin)', 'Sist synkronisert · endringer siden sist', '#2e7d4f'], ['Behov samlet', 'Panelet; Innhenteren purrer på mangler', 'Utstillere og behov', 'Komplett · Mangler strøm · Mangler vann · Kurs uten tema', '#c4643f'], ['Leverandørlister', 'Sammenstilleren lager; Matthijs sender', 'Leverandørlister', 'Ikke laget · Laget · Sendt · endringer siden sist sendt', '#c4643f'], ['Festival', 'Staben', 'Stand / Nå-skjermen (senere)', 'Rigg og drift', '#8a837b']].map((f, i) => ({ n: String(i + 1), step: f[0], who: f[1], where: f[2], status: f[3], color: f[4] }));
+    const screens = [['Flytlinjen', 'Seks steg med tall og fargeprikk for utgaven. Klikk går til fanen eller til Forespørsler.', 'grønn · gul · grå'], ['Oversikt', 'Fire store tallkort, åtte behovskort med «vs. i fjor», strøm per sone mot kapasitet, Mangler med «Purr på disse», kjeden «Utstillere til festival».', 'sone ≥ 80 % gul, > 100 % rød'], ['Påmeldte', 'Tabell gruppert på sone, fem kolonner, filter. Rad åpner påmeldingsskuffen.', 'avmeldt gråstilt · ny i natt'], ['Påmeldingsskuffen', 'Alle behov i Checkin-rekkefølge, tidslinje, «Åpne i Checkin» (eneste vei til endring), «Se som utstiller», koblede oppgaver.', 'mangler strøm/vann/tema'], ['Strøm', 'Per sone og stand: type, kurser, kW, utstyr som kobles. Sum mot kapasitet. Sortering på kW eller standnummer.', 'ukjent kW i rødt'], ['Vann', 'Per sone: hvem, tilkobling, antall.', 'tilkobling ikke valgt'], ['Utstyr', 'Per stand: standtype, bord, stoler, kjøl, frys, gass. Sum per sone.', ''], ['Stand', 'Alle numre A1–A20, B1–B15, T1–T10. Ledige har nedtrekk, tildelte kan frigis. Uten standnummer i høyre kolonne. Sammenstillerens forslag «Godta for 6». Eksport til Ingerid.', '8 uten stand · alle tildelt'], ['Kurs og aktiviteter', '«Opprett kurs», «Spør om tema», «Koble til restaurant». Status Interessert → Kontaktet.', 'tema mangler'], ['Leverandørlister', 'Fire faste kort + Ny liste. Lag/Oppdater, Se (forhåndsvisning med markerte endringer), Send (e-postprogram + «Ja, jeg sendte den»). Frist som oppgave.', 'endringer siden sist · uten e-post · ukjente verdier'], ['Endringer', 'Synkloggen for utgaven, filter på felt og «berører sendt liste».', ''], ['Synk', 'Feltkobling Checkin → panel med status, hva som skjer ved synk, feil i klartekst, Checkin-rammen som referanse, endringslogg.', 'Enhet må avklares · Ikke koblet'], ['Rapport', 'Én side: påmelding, stand, strøm, vann og utstyr, kurs, leverandørlister – alle med «vs. i fjor». Evaluererens fem endringer med kildelenker. PDF, regneark, Utkast.', 'Foreløpig før frist'], ['Din side (utstiller)', 'Mobilvisning: påmelding og betaling, behovene med «Endre i Checkin», standplass, kurs/aktivitet, «Kursdetaljer».', 'mangler strøm · stand ikke tildelt'], ['Forespørsler → Invitasjon', 'Ny forespørselstype i fire trinn: mottakerbrikker, e-post på mobil, frist og purreplan, forløp. Status per utstiller under brikken «Invitasjon 2027».', '3 uten e-post · påmeldt uten invitasjon'], ['Evaluering og Styrerapport', 'Fem nøkkeltall med kilde Checkin (2026 → 2027) i Evaluering, én linje i Styrerapporten.', '']].map(s => ({ name: s[0], what: s[1], states: s[2] }));
+    const scripts = [['64', 'Send invitasjon', 'Ingerid', 'Forespørsler → Invitasjon → brikkene «Alle fra 2026» + «Fra 2025 som ikke var med i 2026» → Innhenteren: 3 mangler e-post → «Legg til e-post nå» → e-posten på mobil → frist 15. mai og purreplan → forløp → «Send til 37/45» → raden i Forespørsler, Invitert øker på flytlinjen.'], ['65', 'Påmelding kommer inn', 'Ingerid', 'Utstillere og behov → «Synkroniser nå» → Ålvik Gardsmat påmeldt (ny i natt) → Påmeldt 39, Strøm ikke oppgitt +1 → Forespørsler → Invitasjon 2027: Ålvik har «Påmeldt i Checkin» → Påmeldte → rad → skuffen → «Åpne i Checkin».'], ['66', 'Mangler', 'Ingerid', 'Oversikt → «5 påmeldte har ikke oppgitt strøm» → «Purr på disse» → Purret · venter på svar (angre i 10 s).'], ['67', 'Kapasitet', 'Matthijs', 'Oversikt → Sone B 92 % → Sammenstillerens linje → Strøm → sorter på kW → Stand → frigi B1 (Fitjar Lam) → velg et A-nummer i «Uten standnummer» → B faller til 77 %, linjen oppdateres.'], ['68', 'Standtildeling', 'Ingerid', 'Stand → Sammenstillerens forslag → «Godta for 6» → to tildeles manuelt fra nedtrekk → Påmeldte → Fjordlaks → «Se som utstiller» → Din side viser A16.'], ['69', 'Kurs fra påmelding', 'Maria', 'Kurs og aktiviteter → Voss Spekemat «Spekemat fra Voss» → «Opprett kurs» → status Kontaktet, Innhenteren sender «Kursdetaljer» → Din side for Voss viser skjemaet.'], ['70', 'Leverandørliste med endringer', 'Matthijs', 'Leverandørlister → Strøm «Sendt 24. aug. · 3 endringer» → «Oppdater liste» → v2 med markerte rader → Innhenteren: «Lag utkast» → «Send» → e-post med PDF og regneark → «Åpne i e-postprogrammet» → «Ja, jeg sendte den» → «Sendt i dag».'], ['71', 'Rapport og i fjor', 'Alexandra', '«Rapport for denne utgaven» → seks deler med vs. i fjor → «Spør Evaluereren» → fem endringer med kilde → «Se nøkkeltallene i Evaluering» → 2026 og 2027 side om side.']].map(m => ({ n: m[0], title: m[1], who: m[2], steps: m[3] }));
+    const fields = [['Om dere', 'Bedrift, org.nr., kontaktperson, telefon, e-post', 'Aktør', 'Matcher på org.nr. → e-post → navn; treff uten org.nr. flagges', 'Koblet', '#2e7d4f'], ['Om dere', 'Kategori, kort beskrivelse, logo', 'Aktør · kategori, profil', 'valg → liste; logo lagres som fil', 'Koblet', '#2e7d4f'], ['Standplass', 'Standtype (3 × 3 · 3 × 6 · egen bod · matbil)', 'Behov · stand · type', 'valg', 'Koblet', '#2e7d4f'], ['Standplass', 'Ønsket sone · antall dager', 'Behov · stand · ønsket sone, dager', 'valg; tildelt nummer settes i panelet', 'Koblet', '#2e7d4f'], ['Strøm', 'Trenger strøm · type 230/400 V · antall kurser', 'Behov · strøm', 'valg og antall', 'Koblet', '#2e7d4f'], ['Strøm', 'Anslått effekt', 'Behov · strøm · kW', 'kW; A × V regnes om og vises som begge; tomt → «ukjent», aldri i sum', 'Enhet må avklares', '#8a6a1c'], ['Strøm', 'Utstyr som skal kobles', 'Behov · strøm · merknad', 'fritekst → merknad', 'Koblet', '#2e7d4f'], ['Vann', 'Trenger vann · tilkobling kran/avløp', 'Behov · vann', 'antall tilkoblinger (kran + avløp = 2); ja uten valg flagges', 'Koblet', '#2e7d4f'], ['Utstyr', 'Bord · stoler · kjøleskap · fryser · gass', 'Behov · utstyr', 'antall per vare', 'Koblet', '#2e7d4f'], ['Utstyr', 'Ekstra belysning', 'Behov · utstyr · belysning', 'antall', 'Ikke koblet (nytt felt)', '#b3261e'], ['Kurs og aktiviteter', 'Kurs i kursteltet · tema', 'Kurs og aktiviteter · interessert, tema', 'ja/nei + tekst; ja uten tema flagges', 'Koblet', '#2e7d4f'], ['Kurs og aktiviteter', 'Aktivitet på festivalrestaurant · hva', 'Kurs og aktiviteter · restaurant', 'ja/nei + tekst', 'Koblet', '#2e7d4f'], ['Praktisk', 'Matsikkerhet bekreftet · fakturaadresse · merknad', 'Påmelding · praktisk', 'avkrysning, tekst', 'Koblet', '#2e7d4f'], ['Betaling', 'Standleie betalt', 'Påmelding · Betalt', 'status fra Checkin; panelet gjør ingenting med den', 'Må verifiseres', '#8a6a1c']].map(f => ({ part: f[0], from: f[1], to: f[2], rule: f[3], status: f[4], color: f[5] }));
+    const states = [['Invitert uten e-post', 'Invitasjon trinn 1 · Forespørsler (Hardanger Saft)'], ['Påmeldt uten invitasjon', 'Forespørsler (Bergen Havn Kafé · sjekk aktør) · synklogg'], ['Checkin utilgjengelig', 'Synk → feil · synklogg 18. sep.'], ['Felt som forsvant i Checkin', 'Synk → feil (eksempel)'], ['Sone nær/over kapasitet', 'Oversikt og Strøm (B 92 %)'], ['Liste med ukjente verdier', 'Leverandørlister → Strøm (5 stand uten kW)'], ['Liste med endringer etter sending', 'Leverandørlister → Strøm (3 endringer)'], ['Leverandør uten e-post', 'Leverandørlister → Kjøl og frys (Kulde Vest)'], ['Ny versjon mot forrige', 'Forhåndsvisning etter «Oppdater liste»'], ['Din side som mangler strøm', 'Fjordlaks Hardanger'], ['Standplass ikke tildelt', 'Din side før tildeling'], ['Avmeldt i Checkin', 'Påmeldte (Kvam Sider, gråstilt)'], ['Rapport før fristen', 'Rapport: «Foreløpig – 38 påmeldt av 60 invitert»']].map(s => ({ name: s[0], where: s[1] }));
+    return { flow, screens, scripts, fields, states };
+  }
+}
+</script>
+</body>
+</html>
